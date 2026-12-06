@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://georgebuilds.com/</loc>
-    <lastmod>2026-05-06</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -39,6 +39,16 @@
     <image:image>
       <image:loc>https://georgebuilds.com/carlos/branding/carlos-portrait.png</image:loc>
       <image:title>carlos — pure-Go TUI agent</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://georgebuilds.com/knopher/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://georgebuilds.com/knopher/og.png</image:loc>
+      <image:title>knopher — Go CLI for OKF v0.3 markdown wikis</image:title>
     </image:image>
   </url>
 </urlset>

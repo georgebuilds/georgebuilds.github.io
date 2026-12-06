@@ -736,6 +736,7 @@
       .tool-card.streaming.t3 { animation-delay: 700ms; }
       .tool-card.streaming.t4 { animation-delay: 840ms; }
       .tool-card.streaming.t5 { animation-delay: 980ms; }
+      .tool-card.streaming.t6 { animation-delay: 1120ms; }
       @keyframes card-stream { to { opacity: 1; transform: none; } }
 
       /* ── Kino icon: antlers overflow the 56×56 frame ─────────────────────
@@ -1878,7 +1879,7 @@
           <span class="bracket bl"></span><span class="bracket br"></span>
           <div class="panel-header">
             <h2 class="panel-label" id="lbl-tools" data-i18n="panel.tools.label">tools</h2>
-            <span class="panel-meta"><span class="dot amber"></span><span data-i18n="panel.tools.meta">5 items</span></span>
+            <span class="panel-meta"><span class="dot amber"></span><span data-i18n="panel.tools.meta">6 items</span></span>
           </div>
           <div class="panel-body">
             <a class="tool-card streaming t1" href="https://georgebuilds.github.io/anneal/" target="_blank" rel="noopener" data-tool="anneal" aria-haspopup="dialog">
@@ -1941,6 +1942,18 @@
                   <span class="btn tool-launch" data-i18n="pkg.launch.repo">repo ↗</span>
                 </div>
                 <p class="tool-tag" data-i18n-html="tool.packrat.tag">a tui archival tool — mirror git repos, ipfs snapshots, osm regions, wikipedia, rss feeds, and huggingface models from one toml manifest.</p>
+              </div>
+            </a>
+
+            <a class="tool-card streaming t6" href="https://georgebuilds.github.io/knopher/" target="_blank" rel="noopener" data-tool="knopher" aria-haspopup="dialog">
+              <img class="tool-icon" src="assets/knopher.svg" alt="knopher mark" loading="lazy" />
+              <div class="tool-main">
+                <div class="tool-row">
+                  <span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span>
+                  <h3 class="tool-name">knopher</h3>
+                  <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
+                </div>
+                <p class="tool-tag" data-i18n-html="tool.knopher.tag">a zero-dep go cli for okf v0.3 markdown wikis — bm25f search, bounded agent context packs, link graphs, and validation straight from disk.</p>
               </div>
             </a>
 
@@ -2313,7 +2326,7 @@
               "off the clock i make small tools for myself and ship them. the agentic-coding era turned the habit into an addiction. the cargo bay's overflowing. " +
               '<em>this is the dock.</em>',
             'panel.tools.label': 'tools',
-            'panel.tools.meta': '5 items',
+            'panel.tools.meta': '6 items',
             'panel.toys.label': 'toys',
             'panel.toys.meta': '1 item',
             'tool.status.deployed': 'deployed',
@@ -2348,6 +2361,11 @@
             'tool.packrat.tagline': 'a TUI archival tool.',
             'tool.packrat.desc':
               'maintain local mirrors of everything you depend on from a single TOML manifest. supports Git repos, IPFS snapshots, OpenStreetMap regions, Wikipedia pages, RSS/Atom feeds, and HuggingFace model repos. built for personal disaster recovery and offline-first resilience.',
+            'tool.knopher.tag':
+              'a zero-dep go cli for okf v0.3 markdown wikis — bm25f search, bounded agent context packs, link graphs, and validation straight from disk.',
+            'tool.knopher.tagline': 'a zero-dependency Go CLI for OKF v0.3 markdown wikis.',
+            'tool.knopher.desc':
+              'search, read, traverse, and validate Open Knowledge Format (OKF v0.3) Markdown knowledge bundles straight from disk — no daemon, config file, or prebuilt index. ships <code>knopher</code> and <code>knp</code> (v0.1.0) via Homebrew or <code>go install</code>.',
             'tool.modal.launch': 'launch ↗',
             'tool.modal.preview': 'preview ↗',
             'tool.modal.repo': 'repo ↗',
@@ -2411,7 +2429,7 @@
               'fuera de horario hago pequeñas herramientas para mí y las publico. la era del agentic-coding convirtió el hábito en adicción. la bodega de carga rebosa. ' +
               '<em>este es el muelle.</em>',
             'panel.tools.label': 'herramientas',
-            'panel.tools.meta': '5 elementos',
+            'panel.tools.meta': '6 elementos',
             'panel.toys.label': 'juguetes',
             'panel.toys.meta': '1 elemento',
             'tool.status.deployed': 'desplegado',
@@ -2446,6 +2464,11 @@
             'tool.packrat.tagline': 'una herramienta de archivo TUI.',
             'tool.packrat.desc':
               'mantén espejos locales de todo lo que necesitas desde un solo manifiesto TOML. soporta repos Git, instantáneas IPFS, regiones OpenStreetMap, páginas Wikipedia, feeds RSS/Atom y repos de modelos HuggingFace. pensado para recuperación ante desastres y resiliencia offline.',
+            'tool.knopher.tag':
+              'una cli en go sin dependencias para wikis markdown okf v0.3 — búsqueda bm25f, paquetes de contexto para agentes, grafos de enlaces y validación directo del disco.',
+            'tool.knopher.tagline': 'una CLI en Go sin dependencias para wikis markdown OKF v0.3.',
+            'tool.knopher.desc':
+              'busca, lee, recorre y valida paquetes de conocimiento Markdown en formato Open Knowledge Format (OKF v0.3) directo del disco — sin demonio, archivo de configuración ni índice previo. instala <code>knopher</code> y <code>knp</code> (v0.1.0) con Homebrew o <code>go install</code>.',
             'tool.modal.launch': 'iniciar ↗',
             'tool.modal.preview': 'vista previa ↗',
             'tool.modal.repo': 'repo ↗',
@@ -3091,6 +3114,20 @@
           status: { labelKey: 'tool.status.deployed', kind: 'green' },
           repo: { label: 'github.com/georgebuilds/anneal', href: 'https://github.com/georgebuilds/anneal' },
           launch: { labelKey: 'tool.modal.launch', href: 'https://georgebuilds.github.io/anneal/' },
+        },
+        knopher: {
+          name: 'knopher',
+          channel: 'knopher',
+          freq: '142.47',
+          img: 'assets/knopher.svg',
+          portraitLabel: 'knopher',
+          taglineKey: 'tool.knopher.tagline',
+          descKey: 'tool.knopher.desc',
+          stack: ['Go 1.27+', 'Zero Deps', 'CGO_ENABLED=0', 'OKF v0.3', 'BM25F'],
+          license: 'MIT',
+          status: { labelKey: 'tool.status.deployed', kind: 'green' },
+          repo: { label: 'github.com/georgebuilds/knopher', href: 'https://github.com/georgebuilds/knopher' },
+          launch: { labelKey: 'tool.modal.launch', href: 'https://georgebuilds.github.io/knopher/' },
         },
       };
 
