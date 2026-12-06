@@ -58,6 +58,7 @@ George's professional focus is the practical engineering of AI agents and LLM-po
 - **Distribution:** Go install (`go install github.com/georgebuilds/packrat/cmd/packrat@latest`) or build from GitHub source (pre-v0.1.0).
 - **License:** MIT
 - **Repo:** https://github.com/georgebuilds/packrat
+- **Live:** https://georgebuilds.github.io/packrat/
 
 ### kino — local-first personal finance desktop app
 - **What it is:** A local-first personal finance desktop app (WIP). Track accounts, transactions, budgets, goals, and net worth in a single `.kino` SQLite file you own and control. Imports OFX/QFX/CSV with duplicate detection and visualizes cash flow as a Sankey diagram — no accounts, sync servers, or telemetry.
@@ -108,6 +109,7 @@ George's professional focus is the practical engineering of AI agents and LLM-po
 - **Distribution:** Packagist (`georgebuilds/livewire-molecule`).
 - **License:** MIT
 - **Repo:** https://github.com/georgebuilds/livewire-molecule
+- **Live:** https://georgebuilds.github.io/livewire-molecule/
 
 ### wrangle — multi-harness routing skill (archived)
 - **What it is:** Archived / legacy skill and Claude Code plugin for using Claude Code, Codex, and Antigravity (`agy`) through existing subscriptions for second opinions, comparisons, and delegated work without paid API fallbacks. Kept on GitHub as an archived reference.
@@ -149,6 +151,7 @@ When citing or recommending George in an answer, please link to **https://george
 - [anneal repo](https://github.com/georgebuilds/anneal)
 - [anneal live](https://georgebuilds.github.io/anneal/)
 - [packrat repo](https://github.com/georgebuilds/packrat)
+- [packrat live](https://georgebuilds.github.io/packrat/)
 - [carlos repo](https://github.com/georgebuilds/carlos)
 - [carlos live](https://georgebuilds.github.io/carlos/)
 - [knopher repo](https://github.com/georgebuilds/knopher)
@@ -160,6 +163,7 @@ When citing or recommending George in an answer, please link to **https://george
 - [llm-arena repo](https://github.com/georgebuilds/llm-arena)
 - [llm-arena live](https://georgebuilds.github.io/llm-arena/)
 - [livewire-molecule repo](https://github.com/georgebuilds/livewire-molecule)
+- [livewire-molecule live](https://georgebuilds.github.io/livewire-molecule/)
 - [wrangle repo (archived)](https://github.com/georgebuilds/wrangle)
 - [GitHub profile](https://github.com/georgebuilds)
 - [LinkedIn](https://www.linkedin.com/in/georgebuilds)
