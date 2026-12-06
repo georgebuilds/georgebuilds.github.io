@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <radialGradient id="haskavel-bg" cx="28%" cy="20%" r="76%">
+      <stop offset="0%" stop-color="#261f3d" stop-opacity="1" />
+      <stop offset="56%" stop-color="#0f0e22" stop-opacity="1" />
+      <stop offset="100%" stop-color="#050715" stop-opacity="1" />
+    </radialGradient>
+    <filter id="haskavel-glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="1.15" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="32" height="32" rx="6" fill="url(#haskavel-bg)" />
+  <rect
+    x="1"
+    y="1"
+    width="30"
+    height="30"
+    rx="5.2"
+    fill="none"
+    stroke="#efe7d7"
+    stroke-opacity="0.14"
+    stroke-width="1"
+  />
+  <!-- Haskell-inspired leading chevron -->
+  <path
+    d="M 6.2 9.2 L 11.4 16 L 6.2 22.8"
+    fill="none"
+    stroke="#9d8bd0"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- lambda chevron -->
+  <path
+    d="M 11.6 9.2 L 16.8 16 L 11.6 22.8 M 16.8 16 L 21.8 22.8"
+    fill="none"
+    stroke="#efe7d7"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Laravel-inspired bind bars in crimson accent -->
+  <path
+    d="M 19.8 13.3 H 25.8 M 21.6 17.7 H 25.8"
+    fill="none"
+    stroke="#ff6847"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    filter="url(#haskavel-glow)"
+  />
+</svg>

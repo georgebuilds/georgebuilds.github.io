@@ -51,4 +51,16 @@
       <image:title>knopher — Go CLI for OKF v0.3 markdown wikis</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://georgebuilds.com/haskavel/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://georgebuilds.com/camavel/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

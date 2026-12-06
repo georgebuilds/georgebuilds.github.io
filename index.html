@@ -712,6 +712,27 @@
         box-shadow: 0 0 6px var(--accent-glow);
         animation: pulse 1.6s ease-in-out infinite;
       }
+      .status-archived {
+        color: var(--muted);
+        background: rgba(142, 134, 117, 0.08);
+        border-color: rgba(142, 134, 117, 0.28);
+      }
+      .status-archived .dot {
+        background: var(--soft);
+      }
+      .tool-card.is-archived {
+        border-style: dashed;
+        border-color: rgba(239, 231, 215, 0.11);
+        background: rgba(239, 231, 215, 0.014);
+      }
+      .tool-card.is-archived .tool-name { color: var(--muted); }
+      .tool-card.is-archived .tool-icon {
+        opacity: 0.78;
+        filter: saturate(0.7);
+        transition: opacity 0.18s, filter 0.18s;
+      }
+      .tool-card.is-archived:hover .tool-name { color: var(--bone); }
+      .tool-card.is-archived:hover .tool-icon { opacity: 1; filter: none; }
       .tool-name { font-weight: 700; font-size: 14px; letter-spacing: -0.01em; margin: 0; }
       /* Anthropic brand-orange callout — used inline within tool descriptions */
       .anthropic {
@@ -737,6 +758,9 @@
       .tool-card.streaming.t4 { animation-delay: 840ms; }
       .tool-card.streaming.t5 { animation-delay: 980ms; }
       .tool-card.streaming.t6 { animation-delay: 1120ms; }
+      .tool-card.streaming.t7 { animation-delay: 1260ms; }
+      .tool-card.streaming.t8 { animation-delay: 1400ms; }
+      .tool-card.streaming.t9 { animation-delay: 1540ms; }
       @keyframes card-stream { to { opacity: 1; transform: none; } }
 
       /* ── Kino icon: antlers overflow the 56×56 frame ─────────────────────
@@ -1482,8 +1506,10 @@
       .codec-chip .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--soft); }
       .codec-chip .dot.green { background: var(--green); box-shadow: 0 0 6px var(--green-glow); }
       .codec-chip .dot.amber { background: var(--accent); box-shadow: 0 0 6px var(--accent-glow); animation: pulse 1.6s ease-in-out infinite; }
+      .codec-chip .dot.muted { background: var(--soft); }
       .codec-chip.green-fg { color: #a9dca8; border-color: rgba(111, 191, 115, 0.22); background: rgba(111, 191, 115, 0.06); }
       .codec-chip.amber-fg { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); }
+      .codec-chip.muted-fg { color: var(--muted); border-color: rgba(142, 134, 117, 0.28); background: rgba(142, 134, 117, 0.08); }
 
       .codec-info { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
       .codec-name {
@@ -1879,7 +1905,7 @@
           <span class="bracket bl"></span><span class="bracket br"></span>
           <div class="panel-header">
             <h2 class="panel-label" id="lbl-tools" data-i18n="panel.tools.label">tools</h2>
-            <span class="panel-meta"><span class="dot amber"></span><span data-i18n="panel.tools.meta">6 items</span></span>
+            <span class="panel-meta"><span class="dot amber"></span><span data-i18n="panel.tools.meta">9 items</span></span>
           </div>
           <div class="panel-body">
             <a class="tool-card streaming t1" href="https://georgebuilds.github.io/anneal/" target="_blank" rel="noopener" data-tool="anneal" aria-haspopup="dialog">
@@ -1953,7 +1979,43 @@
                   <h3 class="tool-name">knopher</h3>
                   <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
                 </div>
-                <p class="tool-tag" data-i18n-html="tool.knopher.tag">a zero-dep go cli for okf v0.3 markdown wikis — bm25f search, bounded agent context packs, link graphs, and validation straight from disk.</p>
+                <p class="tool-tag" data-i18n-html="tool.knopher.tag">a zero-dep go cli for okf v0.3 markdown wikis — multi-root bm25f search, bounded agent context packs, link graphs, and validation straight from disk.</p>
+              </div>
+            </a>
+
+            <a class="tool-card streaming t7" href="https://georgebuilds.github.io/haskavel/" target="_blank" rel="noopener" data-tool="haskavel" aria-haspopup="dialog">
+              <img class="tool-icon" src="assets/haskavel.svg" alt="haskavel mark" loading="lazy" />
+              <div class="tool-main">
+                <div class="tool-row">
+                  <span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span>
+                  <h3 class="tool-name">haskavel</h3>
+                  <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
+                </div>
+                <p class="tool-tag" data-i18n-html="tool.haskavel.tag">an mit-licensed, laravel-inspired full-stack web framework for haskell — typed servant routes, inertia v3 + vue 3, dual sqlite/postgres, and durable queues.</p>
+              </div>
+            </a>
+
+            <a class="tool-card streaming t8" href="https://georgebuilds.github.io/camavel/" target="_blank" rel="noopener" data-tool="camavel" aria-haspopup="dialog">
+              <img class="tool-icon" src="assets/camavel.svg" alt="camavel mark" loading="lazy" />
+              <div class="tool-main">
+                <div class="tool-row">
+                  <span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span>
+                  <h3 class="tool-name">camavel</h3>
+                  <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
+                </div>
+                <p class="tool-tag" data-i18n-html="tool.camavel.tag">an mit-licensed, laravel-inspired full-stack web framework for ocaml — direct-style eio, gadt routes, melange contracts, and inertia v3 + vue 3.</p>
+              </div>
+            </a>
+
+            <a class="tool-card is-archived streaming t9" href="https://github.com/georgebuilds/wrangle" target="_blank" rel="noopener" data-tool="wrangle" aria-haspopup="dialog">
+              <img class="tool-icon" src="assets/wrangle.svg" alt="wrangle mark" loading="lazy" />
+              <div class="tool-main">
+                <div class="tool-row">
+                  <span class="tool-status status-archived"><span class="dot"></span><span data-i18n="tool.status.archived">archived</span></span>
+                  <h3 class="tool-name">wrangle</h3>
+                  <span class="btn tool-launch" data-i18n="pkg.launch.repo">repo ↗</span>
+                </div>
+                <p class="tool-tag" data-i18n-html="tool.wrangle.tag">archived — legacy multi-harness skill for routing claude code, codex, and antigravity through existing subscriptions.</p>
               </div>
             </a>
 
@@ -2326,11 +2388,12 @@
               "off the clock i make small tools for myself and ship them. the agentic-coding era turned the habit into an addiction. the cargo bay's overflowing. " +
               '<em>this is the dock.</em>',
             'panel.tools.label': 'tools',
-            'panel.tools.meta': '6 items',
+            'panel.tools.meta': '9 items',
             'panel.toys.label': 'toys',
             'panel.toys.meta': '1 item',
             'tool.status.deployed': 'deployed',
             'tool.status.inbound': 'inbound',
+            'tool.status.archived': 'archived',
             'tool.launch.open': 'open ↗',
             'tool.degu.tag':
               'a media browser that lives next to your media — tags &amp; thumbnails travel with the drive.',
@@ -2362,10 +2425,25 @@
             'tool.packrat.desc':
               'maintain local mirrors of everything you depend on from a single TOML manifest. supports Git repos, IPFS snapshots, OpenStreetMap regions, Wikipedia pages, RSS/Atom feeds, and HuggingFace model repos. built for personal disaster recovery and offline-first resilience.',
             'tool.knopher.tag':
-              'a zero-dep go cli for okf v0.3 markdown wikis — bm25f search, bounded agent context packs, link graphs, and validation straight from disk.',
+              'a zero-dep go cli for okf v0.3 markdown wikis — multi-root bm25f search, bounded agent context packs, link graphs, and validation straight from disk.',
             'tool.knopher.tagline': 'a zero-dependency Go CLI for OKF v0.3 markdown wikis.',
             'tool.knopher.desc':
-              'search, read, traverse, and validate Open Knowledge Format (OKF v0.3) Markdown knowledge bundles straight from disk — no daemon, config file, or prebuilt index. ships <code>knopher</code> and <code>knp</code> (v0.1.0) via Homebrew or <code>go install</code>.',
+              'search, read, traverse, and validate Open Knowledge Format (OKF v0.3) Markdown knowledge bundles straight from disk — no daemon, config file, or prebuilt index. ships <code>knopher</code> and <code>knp</code> (v0.2.0) with repeatable <code>--root</code> multi-root search via Homebrew or <code>go install</code>.',
+            'tool.haskavel.tag':
+              'an mit-licensed, laravel-inspired full-stack web framework for haskell — typed servant routes, inertia v3 + vue 3, dual sqlite/postgres, and durable queues.',
+            'tool.haskavel.tagline': 'an MIT-licensed, Laravel-inspired full-stack web framework for Haskell.',
+            'tool.haskavel.desc':
+              'familiar Laravel ergonomics backed by GHC static guarantees (Public Beta v0.1). ships cycle-free Servant named routes, shared Haskell/TypeScript contracts, Inertia v3 + Vue 3 and Hamlet/HTMX frontends, single-connection SQLite &amp; PostgreSQL 16 transactions, durable queues, cron scheduling, and a supervised <code>haskavel dev</code> loop.',
+            'tool.camavel.tag':
+              'an mit-licensed, laravel-inspired full-stack web framework for ocaml — direct-style eio, gadt routes, melange contracts, and inertia v3 + vue 3.',
+            'tool.camavel.tagline': 'an MIT-licensed, Laravel-inspired full-stack web framework for OCaml.',
+            'tool.camavel.desc':
+              'Laravel-inspired full-stack web ergonomics on OCaml 5.5 and direct-style Eio (pre-1.0 alpha). pairs access-indexed GADT routes, dual-mode Melange/TypeScript contracts, cancellation-safe Caqti 3.1 transactions over SQLite 3 &amp; PostgreSQL 16, Inertia v3 + Vue 3 or zero-PPX <code>Camavel_html</code> + HTMX, and a hot-reloading <code>camavel dev</code> supervisor.',
+            'tool.wrangle.tag':
+              'archived — legacy multi-harness skill for routing claude code, codex, and antigravity through existing subscriptions.',
+            'tool.wrangle.tagline': 'archived multi-harness routing skill for coding agents.',
+            'tool.wrangle.desc':
+              'legacy Python stdlib skill and Claude Code plugin for delegating second opinions and comparisons across Claude Code, Codex, and Antigravity (<code>agy</code>) using existing subscriptions without paid API fallbacks. kept on GitHub as an archived reference.',
             'tool.modal.launch': 'launch ↗',
             'tool.modal.preview': 'preview ↗',
             'tool.modal.repo': 'repo ↗',
@@ -2429,11 +2507,12 @@
               'fuera de horario hago pequeñas herramientas para mí y las publico. la era del agentic-coding convirtió el hábito en adicción. la bodega de carga rebosa. ' +
               '<em>este es el muelle.</em>',
             'panel.tools.label': 'herramientas',
-            'panel.tools.meta': '6 elementos',
+            'panel.tools.meta': '9 elementos',
             'panel.toys.label': 'juguetes',
             'panel.toys.meta': '1 elemento',
             'tool.status.deployed': 'desplegado',
             'tool.status.inbound': 'en camino',
+            'tool.status.archived': 'archivado',
             'tool.launch.open': 'abrir ↗',
             'tool.degu.tag':
               'un navegador de medios que vive junto a tus archivos — etiquetas y miniaturas viajan con el disco.',
@@ -2465,10 +2544,25 @@
             'tool.packrat.desc':
               'mantén espejos locales de todo lo que necesitas desde un solo manifiesto TOML. soporta repos Git, instantáneas IPFS, regiones OpenStreetMap, páginas Wikipedia, feeds RSS/Atom y repos de modelos HuggingFace. pensado para recuperación ante desastres y resiliencia offline.',
             'tool.knopher.tag':
-              'una cli en go sin dependencias para wikis markdown okf v0.3 — búsqueda bm25f, paquetes de contexto para agentes, grafos de enlaces y validación directo del disco.',
+              'una cli en go sin dependencias para wikis markdown okf v0.3 — búsqueda bm25f multi-raíz, paquetes de contexto para agentes, grafos de enlaces y validación directo del disco.',
             'tool.knopher.tagline': 'una CLI en Go sin dependencias para wikis markdown OKF v0.3.',
             'tool.knopher.desc':
-              'busca, lee, recorre y valida paquetes de conocimiento Markdown en formato Open Knowledge Format (OKF v0.3) directo del disco — sin demonio, archivo de configuración ni índice previo. instala <code>knopher</code> y <code>knp</code> (v0.1.0) con Homebrew o <code>go install</code>.',
+              'busca, lee, recorre y valida paquetes de conocimiento Markdown en formato Open Knowledge Format (OKF v0.3) directo del disco — sin demonio, archivo de configuración ni índice previo. instala <code>knopher</code> y <code>knp</code> (v0.2.0) con búsqueda multi-raíz <code>--root</code> vía Homebrew o <code>go install</code>.',
+            'tool.haskavel.tag':
+              'un framework web full-stack para haskell inspirado en laravel con licencia mit — rutas servant tipadas, inertia v3 + vue 3, sqlite/postgres y colas durables.',
+            'tool.haskavel.tagline': 'un framework web full-stack en Haskell inspirado en Laravel (MIT).',
+            'tool.haskavel.desc':
+              'ergonomía familiar al estilo Laravel con las garantías estáticas de GHC (Beta Pública v0.1). incluye rutas nombradas con Servant, contratos compartidos Haskell/TypeScript, frontends Inertia v3 + Vue 3 y Hamlet/HTMX, transacciones SQLite y PostgreSQL 16, colas durables, scheduler y <code>haskavel dev</code>.',
+            'tool.camavel.tag':
+              'un framework web full-stack para ocaml inspirado en laravel con licencia mit — eio directo, rutas gadt, contratos melange e inertia v3 + vue 3.',
+            'tool.camavel.tagline': 'un framework web full-stack en OCaml inspirado en Laravel (MIT).',
+            'tool.camavel.desc':
+              'ergonomía full-stack inspirada en Laravel sobre OCaml 5.5 y Eio en estilo directo (alfa pre-1.0). combina rutas GADT con control de acceso, contratos duales Melange/TypeScript, transacciones seguras sobre SQLite 3 y PostgreSQL 16 con Caqti 3.1, Inertia v3 + Vue 3 o <code>Camavel_html</code> + HTMX, y supervisor <code>camavel dev</code>.',
+            'tool.wrangle.tag':
+              'archivado — skill heredado para enrutar claude code, codex y antigravity usando suscripciones existentes.',
+            'tool.wrangle.tagline': 'skill archivado de enrutamiento multi-harness para agentes.',
+            'tool.wrangle.desc':
+              'skill heredado en Python (solo stdlib) y plugin de Claude Code para pedir segundas opiniones y comparaciones entre Claude Code, Codex y Antigravity (<code>agy</code>) mediante suscripciones existentes sin recurrir a APIs de pago. conservado en GitHub como archivo histórico.',
             'tool.modal.launch': 'iniciar ↗',
             'tool.modal.preview': 'vista previa ↗',
             'tool.modal.repo': 'repo ↗',
@@ -3068,7 +3162,7 @@
           taglineKey: 'tool.kino.tagline',
           descKey: 'tool.kino.desc',
           stack: ['Go 1.25', 'Wails v2', 'Vue 3', 'TypeScript', 'Vite', 'Tailwind v4', 'SQLite'],
-          license: 'MIT',
+          license: 'AGPL-3.0',
           status: { labelKey: 'tool.status.inbound', kind: 'amber' },
           repo: { label: 'github.com/georgebuilds/kino', href: 'https://github.com/georgebuilds/kino' },
           launch: { labelKey: 'tool.modal.preview', href: 'https://georgebuilds.github.io/kino/' },
@@ -3123,11 +3217,53 @@
           portraitLabel: 'knopher',
           taglineKey: 'tool.knopher.tagline',
           descKey: 'tool.knopher.desc',
-          stack: ['Go 1.27+', 'Zero Deps', 'CGO_ENABLED=0', 'OKF v0.3', 'BM25F'],
+          stack: ['Go 1.27+', 'Zero Deps', 'CGO_ENABLED=0', 'OKF v0.3', 'BM25F', 'Multi-Root'],
           license: 'MIT',
           status: { labelKey: 'tool.status.deployed', kind: 'green' },
           repo: { label: 'github.com/georgebuilds/knopher', href: 'https://github.com/georgebuilds/knopher' },
           launch: { labelKey: 'tool.modal.launch', href: 'https://georgebuilds.github.io/knopher/' },
+        },
+        haskavel: {
+          name: 'haskavel',
+          channel: 'haskavel',
+          freq: '142.74',
+          img: 'assets/haskavel.svg',
+          portraitLabel: 'haskavel',
+          taglineKey: 'tool.haskavel.tagline',
+          descKey: 'tool.haskavel.desc',
+          stack: ['Haskell', 'GHC 9.10', 'Servant', 'Inertia v3', 'Vue 3', 'HTMX', 'SQLite', 'PostgreSQL 16'],
+          license: 'MIT',
+          status: { labelKey: 'tool.status.deployed', kind: 'green' },
+          repo: { label: 'github.com/georgebuilds/haskavel', href: 'https://github.com/georgebuilds/haskavel' },
+          launch: { labelKey: 'tool.modal.launch', href: 'https://georgebuilds.github.io/haskavel/' },
+        },
+        camavel: {
+          name: 'camavel',
+          channel: 'camavel',
+          freq: '143.01',
+          img: 'assets/camavel.svg',
+          portraitLabel: 'camavel',
+          taglineKey: 'tool.camavel.tagline',
+          descKey: 'tool.camavel.desc',
+          stack: ['OCaml 5.5', 'Eio', 'Dune', 'Caqti 3.1', 'Melange', 'Inertia v3', 'Vue 3', 'PostgreSQL 16'],
+          license: 'MIT',
+          status: { labelKey: 'tool.status.deployed', kind: 'green' },
+          repo: { label: 'github.com/georgebuilds/camavel', href: 'https://github.com/georgebuilds/camavel' },
+          launch: { labelKey: 'tool.modal.launch', href: 'https://georgebuilds.github.io/camavel/' },
+        },
+        wrangle: {
+          name: 'wrangle',
+          channel: 'wrangle',
+          freq: '143.28',
+          img: 'assets/wrangle.svg',
+          portraitLabel: 'wrangle',
+          taglineKey: 'tool.wrangle.tagline',
+          descKey: 'tool.wrangle.desc',
+          stack: ['Python 3.9+', 'Stdlib Only', 'Claude Code', 'Codex', 'Antigravity', 'Archived'],
+          license: 'MIT',
+          status: { labelKey: 'tool.status.archived', kind: 'muted' },
+          repo: { label: 'github.com/georgebuilds/wrangle', href: 'https://github.com/georgebuilds/wrangle' },
+          launch: { labelKey: 'tool.modal.repo', href: 'https://github.com/georgebuilds/wrangle' },
         },
       };
 
@@ -3153,6 +3289,7 @@
         chip.querySelector('.status-label').textContent = i18n.t(t.status.labelKey);
         chip.classList.toggle('green-fg', t.status.kind === 'green');
         chip.classList.toggle('amber-fg', t.status.kind === 'amber');
+        chip.classList.toggle('muted-fg', t.status.kind === 'muted');
         const stackEl = document.getElementById('tool-modal-stack');
         stackEl.innerHTML = t.stack
           .map((s) => `<span class="chip">${s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])}</span>`)
