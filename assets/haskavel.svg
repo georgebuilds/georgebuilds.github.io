@@ -1,55 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <defs>
-    <radialGradient id="haskavel-bg" cx="28%" cy="20%" r="76%">
-      <stop offset="0%" stop-color="#261f3d" stop-opacity="1" />
-      <stop offset="56%" stop-color="#0f0e22" stop-opacity="1" />
-      <stop offset="100%" stop-color="#050715" stop-opacity="1" />
-    </radialGradient>
-    <filter id="haskavel-glow" x="-80%" y="-80%" width="260%" height="260%">
-      <feGaussianBlur stdDeviation="1.15" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-  </defs>
-  <rect width="32" height="32" rx="6" fill="url(#haskavel-bg)" />
-  <rect
-    x="1"
-    y="1"
-    width="30"
-    height="30"
-    rx="5.2"
-    fill="none"
-    stroke="#efe7d7"
-    stroke-opacity="0.14"
-    stroke-width="1"
-  />
-  <!-- Haskell-inspired leading chevron -->
-  <path
-    d="M 6.2 9.2 L 11.4 16 L 6.2 22.8"
-    fill="none"
-    stroke="#9d8bd0"
-    stroke-width="2.4"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-  <!-- lambda chevron -->
-  <path
-    d="M 11.6 9.2 L 16.8 16 L 11.6 22.8 M 16.8 16 L 21.8 22.8"
-    fill="none"
-    stroke="#efe7d7"
-    stroke-width="2.4"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-  <!-- Laravel-inspired bind bars in crimson accent -->
-  <path
-    d="M 19.8 13.3 H 25.8 M 21.6 17.7 H 25.8"
-    fill="none"
-    stroke="#ff6847"
-    stroke-width="2.2"
-    stroke-linecap="round"
-    filter="url(#haskavel-glow)"
-  />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 405" fill="none">
+  <path fill="#c4aaf5" fill-rule="evenodd" d="M8 8L124.1 202.7L8.5 397.4L94.2 397.4L167.2 275.4L240.6 397.4L326.5 397.4L95.1 8Z"/>
+  <path fill="#7854ba" fill-rule="evenodd" d="M171.1 95.9L230.1 195.3L230.1 119.1L249.2 107.9L269.5 119.2L269.5 243.1L331.7 279.1L504 170.2L504 102L436.3 63.3L367.5 102.6L367.5 184L319.9 212.4L319.9 90.4L249.2 50.2Z M417.6 153.8L454 131.8L435.9 120.9L417.6 131.3Z M348 393L504 302.6L504 193.9L447.4 228.5L447.4 270.5L331.6 336.9L306.3 322.7Z"/>
+  <path fill="#a07ae3" fill-rule="evenodd" d="M171.1 95.9L230.1 195.3L230.1 119.1L249.2 107.9L269.5 119.2L319.9 90.4L249.2 50.2Z M269.5 243.1L331.7 279.1L504 170.2L504 102Z"/>
 </svg>

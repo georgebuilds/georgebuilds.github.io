@@ -113,7 +113,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Geist:wght@400;500;600;700&family=Caveat:wght@500;700&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Geist:wght@400;500;600;700&family=Caveat:wght@500;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -461,11 +461,12 @@
       }
 
       /* top row — full size, opacity settle */
-      .panel.p1, .panel.p2, .panel.toys.p-toys, .panel.pkg.p-pkg, .panel.persona.p3, .panel.carlos.p-carlos {
+      .panel.p1, .panel.frameworks.p-fw, .panel.p2, .panel.toys.p-toys, .panel.pkg.p-pkg, .panel.persona.p3, .panel.carlos.p-carlos {
         opacity: 0;
         animation: panel-fade 360ms ease-out forwards;
       }
       .panel.p1 { animation-delay: 80ms; }
+      .panel.frameworks.p-fw { animation-delay: 150ms; }
       .panel.p2 { animation-delay: 200ms; }
       .panel.toys.p-toys { animation-delay: 270ms; }
       .panel.pkg.p-pkg  { animation-delay: 310ms; }
@@ -559,6 +560,10 @@
       .panel-meta .dot.teal { background: #4F7C8C; box-shadow: 0 0 5px rgba(79, 124, 140, 0.5); }
       .panel-meta .dot.mint { background: #6ABBA0; box-shadow: 0 0 5px rgba(106, 187, 160, 0.5); }
       .panel-meta .dot.navy { background: #6E8FC4; box-shadow: 0 0 6px rgba(110, 143, 196, 0.6); }
+      .panel-meta .dot.split {
+        background: linear-gradient(135deg, #e77200 0%, #e77200 50%, #a07ae3 50%, #a07ae3 100%);
+        box-shadow: 0 0 6px rgba(231, 114, 0, 0.65);
+      }
 
       .panel-body {
         padding: clamp(14px, 2vh, 18px) clamp(14px, 2vw, 20px);
@@ -759,8 +764,6 @@
       .tool-card.streaming.t5 { animation-delay: 980ms; }
       .tool-card.streaming.t6 { animation-delay: 1120ms; }
       .tool-card.streaming.t7 { animation-delay: 1260ms; }
-      .tool-card.streaming.t8 { animation-delay: 1400ms; }
-      .tool-card.streaming.t9 { animation-delay: 1540ms; }
       @keyframes card-stream { to { opacity: 1; transform: none; } }
 
       /* ── Kino icon: antlers overflow the 56×56 frame ─────────────────────
@@ -783,6 +786,362 @@
         box-shadow: none;
         background: transparent;
         border-radius: 0;
+      }
+
+      /* =============================================
+         FRAMEWORKS — diagonal-split "porthole" panel
+         Own-brand showcase pairing Camavel (warm OCaml ember + isometric grid)
+         and Haskavel (nocturnal amethyst + dot grid) across a live diagonal seam.
+         ============================================= */
+      .panel.frameworks .panel-body.frameworks-body {
+        padding: 10px;
+        gap: 0;
+      }
+      .split-porthole {
+        position: relative;
+        flex: 1;
+        min-height: 360px;
+        border-radius: 5px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 240, 225, 0.14);
+        background: #141016;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.07),
+          0 14px 32px -18px rgba(0, 0, 0, 0.85);
+      }
+      .split-bg {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        transition: clip-path 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      }
+      .split-bg-cam {
+        clip-path: polygon(0 0, 58% 0, 44% 100%, 0 100%);
+        background:
+          radial-gradient(280px 260px at 26% 30%, rgba(231, 114, 0, 0.28), transparent 72%),
+          radial-gradient(240px 220px at 14% 88%, rgba(245, 48, 3, 0.16), transparent 70%),
+          linear-gradient(155deg, #24150e 0%, #1a1110 56%, #140d0c 100%);
+      }
+      .split-bg-cam::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(30deg, rgba(231, 114, 0, 0.06) 1px, transparent 1px),
+          linear-gradient(150deg, rgba(216, 144, 24, 0.05) 1px, transparent 1px);
+        background-size: 32px 56px;
+        opacity: 0.9;
+      }
+      .split-bg-hask {
+        clip-path: polygon(58% 0, 100% 0, 100% 100%, 44% 100%);
+        background:
+          radial-gradient(280px 260px at 78% 30%, rgba(160, 122, 227, 0.26), transparent 72%),
+          radial-gradient(220px 200px at 88% 88%, rgba(93, 61, 145, 0.20), transparent 72%),
+          linear-gradient(205deg, #1b132b 0%, #141021 55%, #0e0b18 100%);
+      }
+      .split-bg-hask::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(circle at 1px 1px, rgba(196, 170, 245, 0.11) 1px, transparent 0);
+        background-size: 18px 18px;
+        opacity: 0.7;
+      }
+
+      /* Hover and keyboard focus bias shifts the diagonal seam smoothly */
+      .split-porthole:has(.half-cam:hover) .split-bg-cam,
+      .split-porthole:has(.half-cam:focus-visible) .split-bg-cam { clip-path: polygon(0 0, 61% 0, 47% 100%, 0 100%); }
+      .split-porthole:has(.half-cam:hover) .split-bg-hask,
+      .split-porthole:has(.half-cam:focus-visible) .split-bg-hask { clip-path: polygon(61% 0, 100% 0, 100% 100%, 47% 100%); }
+      .split-porthole:has(.half-cam:hover) .split-seam,
+      .split-porthole:has(.half-cam:focus-visible) .split-seam { transform: translateX(3%); }
+      .split-porthole:has(.half-cam:hover) .half-hask,
+      .split-porthole:has(.half-cam:focus-visible) .half-hask { opacity: 0.68; }
+
+      .split-porthole:has(.half-hask:hover) .split-bg-cam,
+      .split-porthole:has(.half-hask:focus-visible) .split-bg-cam { clip-path: polygon(0 0, 55% 0, 41% 100%, 0 100%); }
+      .split-porthole:has(.half-hask:hover) .split-bg-hask,
+      .split-porthole:has(.half-hask:focus-visible) .split-bg-hask { clip-path: polygon(55% 0, 100% 0, 100% 100%, 41% 100%); }
+      .split-porthole:has(.half-hask:hover) .split-seam,
+      .split-porthole:has(.half-hask:focus-visible) .split-seam { transform: translateX(-3%); }
+      .split-porthole:has(.half-hask:hover) .half-cam,
+      .split-porthole:has(.half-hask:focus-visible) .half-cam { opacity: 0.68; }
+
+      .split-seam {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 4;
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .split-top-rule {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        z-index: 5;
+        background: linear-gradient(90deg, #d89018 0%, #e77200 40%, #f53003 57%, #c4aaf5 59%, #845ec4 100%);
+      }
+
+      .split-halves {
+        position: relative;
+        z-index: 5;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        height: 100%;
+        min-height: 360px;
+      }
+      .half {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 20px 18px 18px;
+        text-decoration: none;
+        color: inherit;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+      .half:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -3px;
+        border-radius: 4px;
+      }
+      .half-cam:focus-visible { outline-color: #ffb76e; }
+      .half-hask:focus-visible { outline-color: #c4aaf5; }
+      .half-cam {
+        padding-right: 36px;
+        align-items: flex-start;
+        text-align: left;
+      }
+      .half-hask {
+        padding-left: 36px;
+        align-items: flex-end;
+        text-align: right;
+      }
+
+      .fw-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 8.5px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        padding: 3px 7px;
+        border-radius: 999px;
+        font-weight: 500;
+      }
+      .fw-kicker.cam {
+        color: #ffb876;
+        background: rgba(231, 114, 0, 0.15);
+        border: 1px solid rgba(231, 114, 0, 0.38);
+      }
+      .fw-kicker.hask {
+        color: #d6c2fa;
+        background: rgba(160, 122, 227, 0.16);
+        border: 1px solid rgba(196, 170, 245, 0.34);
+      }
+
+      .fw-logo-stage {
+        margin: 14px 0 10px;
+        height: 98px;
+        display: flex;
+        align-items: center;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .half-hask .fw-logo-stage { justify-content: flex-end; }
+      .half:hover .fw-logo-stage,
+      .half:focus-visible .fw-logo-stage {
+        transform: translateY(-3px) scale(1.04);
+      }
+      .fw-logo-stage.cam img {
+        height: 96px;
+        width: auto;
+        display: block;
+        filter: drop-shadow(0 12px 24px rgba(231, 114, 0, 0.32));
+      }
+      .fw-logo-stage.hask img {
+        height: 76px;
+        width: auto;
+        display: block;
+        filter: drop-shadow(0 12px 24px rgba(160, 122, 227, 0.36));
+      }
+
+      .fw-wordmark {
+        font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+        font-size: clamp(25px, 2.7vw, 32px);
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 1.02;
+        color: #f7efed;
+        margin: 0 0 8px;
+      }
+      .fw-wordmark span { color: #ff6847; }
+
+      .fw-desc {
+        font-size: 10.5px;
+        line-height: 1.56;
+        color: rgba(239, 231, 215, 0.8);
+        max-width: 23ch;
+        margin-bottom: 12px;
+      }
+      .half-hask .fw-desc {
+        color: rgba(232, 224, 248, 0.74);
+        margin-left: auto;
+      }
+
+      .fw-specs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-bottom: 16px;
+      }
+      .half-hask .fw-specs { justify-content: flex-end; }
+      .fw-chip {
+        font-size: 8.5px;
+        padding: 2.5px 6.5px;
+        border-radius: 3px;
+        letter-spacing: 0.04em;
+      }
+      .fw-chip.cam {
+        background: rgba(231, 114, 0, 0.12);
+        border: 1px solid rgba(231, 114, 0, 0.28);
+        color: #f4cfa4;
+      }
+      .fw-chip.hask {
+        background: rgba(160, 122, 227, 0.12);
+        border: 1px solid rgba(196, 170, 245, 0.25);
+        color: #d8c8f5;
+      }
+
+      .fw-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 7px 12px 6px;
+        border-radius: 4px;
+        transition: transform 0.15s, background 0.15s, border-color 0.15s;
+      }
+      @media (min-width: 900px) {
+        .half { padding: 26px 22px 24px; }
+        .half-cam { padding-right: 38px; }
+        .half-hask { padding-left: 38px; }
+        .fw-kicker { font-size: 9px; padding: 3.5px 8px; }
+        .fw-logo-stage { height: 120px; margin: 24px 0 16px; }
+        .fw-logo-stage.cam img { height: 116px; }
+        .fw-logo-stage.hask img { height: 90px; }
+        .fw-desc { font-size: 11px; line-height: 1.58; }
+        .fw-chip { font-size: 9px; padding: 3px 7px; }
+      }
+      .fw-cta.cam {
+        color: #21120a;
+        background: linear-gradient(180deg, #ffa048 0%, #e77200 100%);
+        border: 1px solid #ffb76e;
+        box-shadow: 0 6px 18px -6px rgba(231, 114, 0, 0.65);
+      }
+      .half-cam:hover .fw-cta.cam,
+      .half-cam:focus-visible .fw-cta.cam {
+        background: linear-gradient(180deg, #ffb266 0%, #f07e0e 100%);
+        transform: translateY(-1px);
+      }
+      .fw-cta.hask {
+        color: #e9dcff;
+        background: rgba(132, 94, 196, 0.24);
+        border: 1px solid rgba(196, 170, 245, 0.45);
+      }
+      .half-hask:hover .fw-cta.hask,
+      .half-hask:focus-visible .fw-cta.hask {
+        background: rgba(160, 122, 227, 0.36);
+        border-color: #c4aaf5;
+        transform: translateY(-1px);
+      }
+
+      @media (max-width: 540px) {
+        .split-porthole { min-height: 0; }
+        .split-bg, .split-seam { display: none; }
+        .split-top-rule {
+          background: linear-gradient(90deg, #d89018 0%, #e77200 55%, #f53003 100%);
+        }
+        .split-halves {
+          grid-template-columns: 1fr;
+          min-height: 0;
+        }
+        .half {
+          padding: 20px 18px 20px;
+          align-items: flex-start;
+          text-align: left;
+          overflow: hidden;
+        }
+        .half > * {
+          position: relative;
+          z-index: 1;
+        }
+        .half-cam {
+          background:
+            radial-gradient(240px 200px at 85% 24%, rgba(231, 114, 0, 0.28), transparent 72%),
+            radial-gradient(220px 180px at 14% 88%, rgba(245, 48, 3, 0.16), transparent 70%),
+            linear-gradient(155deg, #24150e 0%, #1a1110 56%, #140d0c 100%);
+        }
+        .half-cam::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          background-image:
+            linear-gradient(30deg, rgba(231, 114, 0, 0.06) 1px, transparent 1px),
+            linear-gradient(150deg, rgba(216, 144, 24, 0.05) 1px, transparent 1px);
+          background-size: 32px 56px;
+          opacity: 0.9;
+        }
+        .half-hask {
+          background:
+            radial-gradient(240px 200px at 85% 24%, rgba(160, 122, 227, 0.26), transparent 72%),
+            radial-gradient(200px 180px at 14% 88%, rgba(93, 61, 145, 0.20), transparent 72%),
+            linear-gradient(205deg, #1b132b 0%, #141021 55%, #0e0b18 100%);
+        }
+        .half-hask::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          background-image:
+            radial-gradient(circle at 1px 1px, rgba(196, 170, 245, 0.11) 1px, transparent 0);
+          background-size: 18px 18px;
+          opacity: 0.7;
+        }
+        .half-hask::after {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 2px;
+          pointer-events: none;
+          background: linear-gradient(90deg, #e77200 0%, #ffb15e 28%, #c4aaf5 62%, #845ec4 100%);
+        }
+        .half-hask .fw-logo-stage { justify-content: flex-start; }
+        .half-hask .fw-desc { margin-left: 0; }
+        .half-hask .fw-specs { justify-content: flex-start; }
+        .fw-wordmark { font-size: 28px; }
+        .fw-desc { max-width: 100%; }
+        .fw-logo-stage { height: 78px; margin: 12px 0 10px; }
+        .fw-logo-stage.cam img { height: 76px; }
+        .fw-logo-stage.hask img { height: 60px; }
+        .split-porthole:has(.half-cam:hover) .half-hask,
+        .split-porthole:has(.half-cam:focus-visible) .half-hask,
+        .split-porthole:has(.half-hask:hover) .half-cam,
+        .split-porthole:has(.half-hask:focus-visible) .half-cam {
+          opacity: 1;
+        }
       }
 
       /* =============================================
@@ -1786,22 +2145,22 @@
          ============================================= */
       @media (min-width: 900px) {
         .grid {
-          /* col 1: whoami → carlos (rows 2–3) → persona (rows 4–5)
-             col 2: tools → pkg → toys → access (spans rows 4–5)
-             two side-project portholes, equal weight: carlos's sandlot-noon
-             window above, persona's nighttime Hearth window below */
+          /* col 1: whoami (row 1) → frameworks (row 2) → carlos (rows 3–4) → persona (rows 5–6)
+             col 2: tools (rows 1–2) → pkg (row 3) → toys (row 4) → access (rows 5–6)
+             full width: articles (row 7) */
           grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-          grid-template-rows: minmax(0, auto) minmax(0, auto) minmax(0, auto) minmax(0, auto) minmax(0, auto) minmax(0, 1fr);
+          grid-template-rows: minmax(0, auto) minmax(0, 1fr) minmax(0, auto) minmax(0, auto) minmax(0, auto) minmax(0, auto) minmax(0, auto);
           grid-auto-rows: auto;
         }
         .whoami { grid-column: 1; grid-row: 1; }
-        .tools { grid-column: 2; grid-row: 1; }
-        .carlos { grid-column: 1; grid-row: 2 / 4; }
-        .pkg { grid-column: 2; grid-row: 2; }
-        .toys { grid-column: 2; grid-row: 3; }
-        .persona { grid-column: 1; grid-row: 4 / 6; }
-        .access { grid-column: 2; grid-row: 4 / 6; }
-        .articles { grid-column: 1 / -1; grid-row: 6; }
+        .frameworks { grid-column: 1; grid-row: 2; }
+        .tools { grid-column: 2; grid-row: 1 / 3; }
+        .carlos { grid-column: 1; grid-row: 3 / 5; }
+        .pkg { grid-column: 2; grid-row: 3; }
+        .toys { grid-column: 2; grid-row: 4; }
+        .persona { grid-column: 1; grid-row: 5 / 7; }
+        .access { grid-column: 2; grid-row: 5 / 7; }
+        .articles { grid-column: 1 / -1; grid-row: 7; }
       }
       @media (max-width: 620px) {
         .modal { padding: 0; }
@@ -1833,6 +2192,7 @@
           animation: none !important;
         }
         .bg-fade { opacity: 1; }
+        .panel { opacity: 1; }
         .panel.boot { transform: none; }
         .panel.boot > * { opacity: 1; }
         .stream { clip-path: inset(0); }
@@ -1843,6 +2203,7 @@
         .modal-backdrop { opacity: 1; }
         .modal-panel { transform: none; }
         .modal-panel > * { opacity: 1; }
+        .split-bg, .split-seam, .half, .fw-logo-stage, .fw-cta { transition: none !important; }
       }
     </style>
   </head>
@@ -1899,13 +2260,80 @@
           </div>
         </section>
 
+        <!-- frameworks — diagonal-split "porthole" panel: Camavel + Haskavel -->
+        <section class="panel frameworks p-fw" aria-labelledby="lbl-frameworks">
+          <span class="bracket tl"></span><span class="bracket tr"></span>
+          <span class="bracket bl"></span><span class="bracket br"></span>
+          <div class="panel-header">
+            <h2 class="panel-label" id="lbl-frameworks" data-i18n="panel.frameworks.label">frameworks</h2>
+            <span class="panel-meta"><span class="dot split"></span><span data-i18n="panel.frameworks.meta">ocaml + haskell · own brand</span></span>
+          </div>
+          <div class="panel-body frameworks-body">
+            <div class="split-porthole">
+              <div class="split-top-rule" aria-hidden="true"></div>
+              <div class="split-bg split-bg-cam" aria-hidden="true"></div>
+              <div class="split-bg split-bg-hask" aria-hidden="true"></div>
+              <svg class="split-seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="fw-seam-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffb15e" stop-opacity="0.75" />
+                    <stop offset="50%" stop-color="#f7efed" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#c4aaf5" stop-opacity="0.75" />
+                  </linearGradient>
+                </defs>
+                <line x1="58" y1="0" x2="44" y2="100" stroke="url(#fw-seam-grad)" stroke-width="0.6" vector-effect="non-scaling-stroke" />
+              </svg>
+
+              <div class="split-halves">
+                <a class="half half-cam" href="https://georgebuilds.github.io/camavel/" target="_blank" rel="noopener" data-framework="camavel">
+                  <div>
+                    <span class="fw-kicker cam" data-i18n="fw.camavel.kicker">ocaml 5 · flagship</span>
+                    <div class="fw-logo-stage cam">
+                      <img src="assets/camavel.svg" alt="Camavel logo" width="84" height="96" loading="lazy" />
+                    </div>
+                    <h3 class="fw-wordmark">Cam<span>avel</span></h3>
+                    <p class="fw-desc" data-i18n="fw.camavel.desc">direct-style eio, gadt routes, melange contracts, and inertia v3 + vue 3.</p>
+                  </div>
+                  <div>
+                    <div class="fw-specs">
+                      <span class="fw-chip cam">Eio</span>
+                      <span class="fw-chip cam">GADT</span>
+                      <span class="fw-chip cam">Inertia v3</span>
+                    </div>
+                    <span class="fw-cta cam" data-i18n="fw.cta">open docs ↗</span>
+                  </div>
+                </a>
+
+                <a class="half half-hask" href="https://georgebuilds.github.io/haskavel/" target="_blank" rel="noopener" data-framework="haskavel">
+                  <div>
+                    <span class="fw-kicker hask" data-i18n="fw.haskavel.kicker">haskell · sibling</span>
+                    <div class="fw-logo-stage hask">
+                      <img src="assets/haskavel.svg" alt="Haskavel logo" width="96" height="76" loading="lazy" />
+                    </div>
+                    <h3 class="fw-wordmark">Hask<span>avel</span></h3>
+                    <p class="fw-desc" data-i18n="fw.haskavel.desc">typed servant routes, single-connection TxM, durable queues, and inertia v3.</p>
+                  </div>
+                  <div>
+                    <div class="fw-specs">
+                      <span class="fw-chip hask">Servant</span>
+                      <span class="fw-chip hask">TxM</span>
+                      <span class="fw-chip hask">Hamlet / Vue</span>
+                    </div>
+                    <span class="fw-cta hask" data-i18n="fw.cta">open docs ↗</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- tools -->
         <section class="panel tools p2" aria-labelledby="lbl-tools">
           <span class="bracket tl"></span><span class="bracket tr"></span>
           <span class="bracket bl"></span><span class="bracket br"></span>
           <div class="panel-header">
             <h2 class="panel-label" id="lbl-tools" data-i18n="panel.tools.label">tools</h2>
-            <span class="panel-meta"><span class="dot amber"></span><span data-i18n="panel.tools.meta">9 items</span></span>
+            <span class="panel-meta"><span class="dot amber"></span><span data-i18n="panel.tools.meta">7 items</span></span>
           </div>
           <div class="panel-body">
             <a class="tool-card streaming t1" href="https://georgebuilds.github.io/anneal/" target="_blank" rel="noopener" data-tool="anneal" aria-haspopup="dialog">
@@ -1983,31 +2411,7 @@
               </div>
             </a>
 
-            <a class="tool-card streaming t7" href="https://georgebuilds.github.io/haskavel/" target="_blank" rel="noopener" data-tool="haskavel" aria-haspopup="dialog">
-              <img class="tool-icon" src="assets/haskavel.svg" alt="haskavel mark" loading="lazy" />
-              <div class="tool-main">
-                <div class="tool-row">
-                  <span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span>
-                  <h3 class="tool-name">haskavel</h3>
-                  <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
-                </div>
-                <p class="tool-tag" data-i18n-html="tool.haskavel.tag">an mit-licensed, laravel-inspired full-stack web framework for haskell — typed servant routes, inertia v3 + vue 3, dual sqlite/postgres, and durable queues.</p>
-              </div>
-            </a>
-
-            <a class="tool-card streaming t8" href="https://georgebuilds.github.io/camavel/" target="_blank" rel="noopener" data-tool="camavel" aria-haspopup="dialog">
-              <img class="tool-icon" src="assets/camavel.svg" alt="camavel mark" loading="lazy" />
-              <div class="tool-main">
-                <div class="tool-row">
-                  <span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span>
-                  <h3 class="tool-name">camavel</h3>
-                  <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
-                </div>
-                <p class="tool-tag" data-i18n-html="tool.camavel.tag">an mit-licensed, laravel-inspired full-stack web framework for ocaml — direct-style eio, gadt routes, melange contracts, and inertia v3 + vue 3.</p>
-              </div>
-            </a>
-
-            <a class="tool-card is-archived streaming t9" href="https://github.com/georgebuilds/wrangle" target="_blank" rel="noopener" data-tool="wrangle" aria-haspopup="dialog">
+            <a class="tool-card is-archived streaming t7" href="https://github.com/georgebuilds/wrangle" target="_blank" rel="noopener" data-tool="wrangle" aria-haspopup="dialog">
               <img class="tool-icon" src="assets/wrangle.svg" alt="wrangle mark" loading="lazy" />
               <div class="tool-main">
                 <div class="tool-row">
@@ -2387,8 +2791,17 @@
             'whoami.s2':
               "off the clock i make small tools for myself and ship them. the agentic-coding era turned the habit into an addiction. the cargo bay's overflowing. " +
               '<em>this is the dock.</em>',
+            'panel.frameworks.label': 'frameworks',
+            'panel.frameworks.meta': 'ocaml + haskell · own brand',
+            'fw.camavel.kicker': 'ocaml 5 · flagship',
+            'fw.camavel.desc':
+              'direct-style eio, gadt routes, melange contracts, and inertia v3 + vue 3.',
+            'fw.haskavel.kicker': 'haskell · sibling',
+            'fw.haskavel.desc':
+              'typed servant routes, single-connection TxM, durable queues, and inertia v3.',
+            'fw.cta': 'open docs ↗',
             'panel.tools.label': 'tools',
-            'panel.tools.meta': '9 items',
+            'panel.tools.meta': '7 items',
             'panel.toys.label': 'toys',
             'panel.toys.meta': '1 item',
             'tool.status.deployed': 'deployed',
@@ -2429,16 +2842,6 @@
             'tool.knopher.tagline': 'a zero-dependency Go CLI for OKF v0.3 markdown wikis.',
             'tool.knopher.desc':
               'search, read, traverse, and validate Open Knowledge Format (OKF v0.3) Markdown knowledge bundles straight from disk — no daemon, config file, or prebuilt index. ships <code>knopher</code> and <code>knp</code> (v0.2.0) with repeatable <code>--root</code> multi-root search via Homebrew or <code>go install</code>.',
-            'tool.haskavel.tag':
-              'an mit-licensed, laravel-inspired full-stack web framework for haskell — typed servant routes, inertia v3 + vue 3, dual sqlite/postgres, and durable queues.',
-            'tool.haskavel.tagline': 'an MIT-licensed, Laravel-inspired full-stack web framework for Haskell.',
-            'tool.haskavel.desc':
-              'familiar Laravel ergonomics backed by GHC static guarantees (Public Beta v0.1). ships cycle-free Servant named routes, shared Haskell/TypeScript contracts, Inertia v3 + Vue 3 and Hamlet/HTMX frontends, single-connection SQLite &amp; PostgreSQL 16 transactions, durable queues, cron scheduling, and a supervised <code>haskavel dev</code> loop.',
-            'tool.camavel.tag':
-              'an mit-licensed, laravel-inspired full-stack web framework for ocaml — direct-style eio, gadt routes, melange contracts, and inertia v3 + vue 3.',
-            'tool.camavel.tagline': 'an MIT-licensed, Laravel-inspired full-stack web framework for OCaml.',
-            'tool.camavel.desc':
-              'Laravel-inspired full-stack web ergonomics on OCaml 5.5 and direct-style Eio (pre-1.0 alpha). pairs access-indexed GADT routes, dual-mode Melange/TypeScript contracts, cancellation-safe Caqti 3.1 transactions over SQLite 3 &amp; PostgreSQL 16, Inertia v3 + Vue 3 or zero-PPX <code>Camavel_html</code> + HTMX, and a hot-reloading <code>camavel dev</code> supervisor.',
             'tool.wrangle.tag':
               'archived — legacy multi-harness skill for routing claude code, codex, and antigravity through existing subscriptions.',
             'tool.wrangle.tagline': 'archived multi-harness routing skill for coding agents.',
@@ -2506,8 +2909,17 @@
             'whoami.s2':
               'fuera de horario hago pequeñas herramientas para mí y las publico. la era del agentic-coding convirtió el hábito en adicción. la bodega de carga rebosa. ' +
               '<em>este es el muelle.</em>',
+            'panel.frameworks.label': 'frameworks',
+            'panel.frameworks.meta': 'ocaml + haskell · marca propia',
+            'fw.camavel.kicker': 'ocaml 5 · insignia',
+            'fw.camavel.desc':
+              'eio en estilo directo, rutas gadt, contratos melange e inertia v3 + vue 3.',
+            'fw.haskavel.kicker': 'haskell · hermano',
+            'fw.haskavel.desc':
+              'rutas servant tipadas, TxM en conexión única, colas durables e inertia v3.',
+            'fw.cta': 'ver docs ↗',
             'panel.tools.label': 'herramientas',
-            'panel.tools.meta': '9 elementos',
+            'panel.tools.meta': '7 elementos',
             'panel.toys.label': 'juguetes',
             'panel.toys.meta': '1 elemento',
             'tool.status.deployed': 'desplegado',
@@ -2548,16 +2960,6 @@
             'tool.knopher.tagline': 'una CLI en Go sin dependencias para wikis markdown OKF v0.3.',
             'tool.knopher.desc':
               'busca, lee, recorre y valida paquetes de conocimiento Markdown en formato Open Knowledge Format (OKF v0.3) directo del disco — sin demonio, archivo de configuración ni índice previo. instala <code>knopher</code> y <code>knp</code> (v0.2.0) con búsqueda multi-raíz <code>--root</code> vía Homebrew o <code>go install</code>.',
-            'tool.haskavel.tag':
-              'un framework web full-stack para haskell inspirado en laravel con licencia mit — rutas servant tipadas, inertia v3 + vue 3, sqlite/postgres y colas durables.',
-            'tool.haskavel.tagline': 'un framework web full-stack en Haskell inspirado en Laravel (MIT).',
-            'tool.haskavel.desc':
-              'ergonomía familiar al estilo Laravel con las garantías estáticas de GHC (Beta Pública v0.1). incluye rutas nombradas con Servant, contratos compartidos Haskell/TypeScript, frontends Inertia v3 + Vue 3 y Hamlet/HTMX, transacciones SQLite y PostgreSQL 16, colas durables, scheduler y <code>haskavel dev</code>.',
-            'tool.camavel.tag':
-              'un framework web full-stack para ocaml inspirado en laravel con licencia mit — eio directo, rutas gadt, contratos melange e inertia v3 + vue 3.',
-            'tool.camavel.tagline': 'un framework web full-stack en OCaml inspirado en Laravel (MIT).',
-            'tool.camavel.desc':
-              'ergonomía full-stack inspirada en Laravel sobre OCaml 5.5 y Eio en estilo directo (alfa pre-1.0). combina rutas GADT con control de acceso, contratos duales Melange/TypeScript, transacciones seguras sobre SQLite 3 y PostgreSQL 16 con Caqti 3.1, Inertia v3 + Vue 3 o <code>Camavel_html</code> + HTMX, y supervisor <code>camavel dev</code>.',
             'tool.wrangle.tag':
               'archivado — skill heredado para enrutar claude code, codex y antigravity usando suscripciones existentes.',
             'tool.wrangle.tagline': 'skill archivado de enrutamiento multi-harness para agentes.',
@@ -3097,6 +3499,13 @@
         });
       }
 
+      // ===== FRAMEWORKS CTA tracking =====
+      document.querySelectorAll('.split-porthole .half[data-framework]').forEach((fwLink) => {
+        fwLink.addEventListener('click', () => {
+          track.event('frameworks', 'open-docs', fwLink.dataset.framework);
+        });
+      });
+
       // hash routing: deep-link `#article/<slug>` opens the modal; clearing the hash
       // closes it. Supports back/forward navigation.
       const syncFromHash = () => {
@@ -3222,34 +3631,6 @@
           status: { labelKey: 'tool.status.deployed', kind: 'green' },
           repo: { label: 'github.com/georgebuilds/knopher', href: 'https://github.com/georgebuilds/knopher' },
           launch: { labelKey: 'tool.modal.launch', href: 'https://georgebuilds.github.io/knopher/' },
-        },
-        haskavel: {
-          name: 'haskavel',
-          channel: 'haskavel',
-          freq: '142.74',
-          img: 'assets/haskavel.svg',
-          portraitLabel: 'haskavel',
-          taglineKey: 'tool.haskavel.tagline',
-          descKey: 'tool.haskavel.desc',
-          stack: ['Haskell', 'GHC 9.10', 'Servant', 'Inertia v3', 'Vue 3', 'HTMX', 'SQLite', 'PostgreSQL 16'],
-          license: 'MIT',
-          status: { labelKey: 'tool.status.deployed', kind: 'green' },
-          repo: { label: 'github.com/georgebuilds/haskavel', href: 'https://github.com/georgebuilds/haskavel' },
-          launch: { labelKey: 'tool.modal.launch', href: 'https://georgebuilds.github.io/haskavel/' },
-        },
-        camavel: {
-          name: 'camavel',
-          channel: 'camavel',
-          freq: '143.01',
-          img: 'assets/camavel.svg',
-          portraitLabel: 'camavel',
-          taglineKey: 'tool.camavel.tagline',
-          descKey: 'tool.camavel.desc',
-          stack: ['OCaml 5.5', 'Eio', 'Dune', 'Caqti 3.1', 'Melange', 'Inertia v3', 'Vue 3', 'PostgreSQL 16'],
-          license: 'MIT',
-          status: { labelKey: 'tool.status.deployed', kind: 'green' },
-          repo: { label: 'github.com/georgebuilds/camavel', href: 'https://github.com/georgebuilds/camavel' },
-          launch: { labelKey: 'tool.modal.launch', href: 'https://georgebuilds.github.io/camavel/' },
         },
         wrangle: {
           name: 'wrangle',
