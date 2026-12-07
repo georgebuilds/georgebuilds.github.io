@@ -405,6 +405,9 @@
         grid-auto-rows: auto;
         gap: clamp(12px, 1.8vh, 18px);
       }
+      .grid-col {
+        display: contents;
+      }
 
       .panel {
         position: relative;
@@ -799,8 +802,6 @@
       }
       .split-porthole {
         position: relative;
-        flex: 1;
-        min-height: 360px;
         border-radius: 5px;
         overflow: hidden;
         border: 1px solid rgba(255, 240, 225, 0.14);
@@ -892,15 +893,13 @@
         z-index: 5;
         display: grid;
         grid-template-columns: 1fr 1fr;
-        height: 100%;
-        min-height: 360px;
       }
       .half {
         position: relative;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        padding: 20px 18px 18px;
+        padding: 15px 18px 15px;
         text-decoration: none;
         color: inherit;
         transition: opacity 0.25s ease, transform 0.25s ease;
@@ -946,8 +945,8 @@
       }
 
       .fw-logo-stage {
-        margin: 14px 0 10px;
-        height: 98px;
+        margin: 10px 0 8px;
+        height: 74px;
         display: flex;
         align-items: center;
         transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -958,13 +957,13 @@
         transform: translateY(-3px) scale(1.04);
       }
       .fw-logo-stage.cam img {
-        height: 96px;
+        height: 72px;
         width: auto;
         display: block;
         filter: drop-shadow(0 12px 24px rgba(231, 114, 0, 0.32));
       }
       .fw-logo-stage.hask img {
-        height: 76px;
+        height: 58px;
         width: auto;
         display: block;
         filter: drop-shadow(0 12px 24px rgba(160, 122, 227, 0.36));
@@ -972,21 +971,21 @@
 
       .fw-wordmark {
         font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-        font-size: clamp(25px, 2.7vw, 32px);
+        font-size: clamp(24px, 2.5vw, 30px);
         font-weight: 700;
         letter-spacing: -0.04em;
         line-height: 1.02;
         color: #f7efed;
-        margin: 0 0 8px;
+        margin: 0 0 6px;
       }
       .fw-wordmark span { color: #ff6847; }
 
       .fw-desc {
         font-size: 10.5px;
-        line-height: 1.56;
+        line-height: 1.5;
         color: rgba(239, 231, 215, 0.8);
-        max-width: 23ch;
-        margin-bottom: 12px;
+        max-width: 24ch;
+        margin-bottom: 10px;
       }
       .half-hask .fw-desc {
         color: rgba(232, 224, 248, 0.74);
@@ -997,7 +996,7 @@
         display: flex;
         flex-wrap: wrap;
         gap: 5px;
-        margin-bottom: 16px;
+        margin-bottom: 10px;
       }
       .half-hask .fw-specs { justify-content: flex-end; }
       .fw-chip {
@@ -1032,15 +1031,9 @@
         transition: transform 0.15s, background 0.15s, border-color 0.15s;
       }
       @media (min-width: 900px) {
-        .half { padding: 26px 22px 24px; }
-        .half-cam { padding-right: 38px; }
-        .half-hask { padding-left: 38px; }
-        .fw-kicker { font-size: 9px; padding: 3.5px 8px; }
-        .fw-logo-stage { height: 120px; margin: 24px 0 16px; }
-        .fw-logo-stage.cam img { height: 116px; }
-        .fw-logo-stage.hask img { height: 90px; }
-        .fw-desc { font-size: 11px; line-height: 1.58; }
-        .fw-chip { font-size: 9px; padding: 3px 7px; }
+        .half { padding: 16px 20px 16px; }
+        .half-cam { padding-right: 36px; }
+        .half-hask { padding-left: 36px; }
       }
       .fw-cta.cam {
         color: #21120a;
@@ -1066,14 +1059,12 @@
       }
 
       @media (max-width: 540px) {
-        .split-porthole { min-height: 0; }
         .split-bg, .split-seam { display: none; }
         .split-top-rule {
           background: linear-gradient(90deg, #d89018 0%, #e77200 55%, #f53003 100%);
         }
         .split-halves {
           grid-template-columns: 1fr;
-          min-height: 0;
         }
         .half {
           padding: 20px 18px 20px;
@@ -2143,24 +2134,34 @@
       /* =============================================
          responsive
          ============================================= */
+      @media (max-width: 899px) {
+        .whoami { order: 1; }
+        .frameworks { order: 2; }
+        .tools { order: 3; }
+        .pkg { order: 4; }
+        .toys { order: 5; }
+        .carlos { order: 6; }
+        .persona { order: 7; }
+        .access { order: 8; }
+        .articles { order: 9; }
+      }
       @media (min-width: 900px) {
         .grid {
-          /* col 1: whoami (row 1) → frameworks (row 2) → carlos (rows 3–4) → persona (rows 5–6)
-             col 2: tools (rows 1–2) → pkg (row 3) → toys (row 4) → access (rows 5–6)
-             full width: articles (row 7) */
+          /* Independent vertical flex stacks for Column 1 and Column 2 so panels
+             size naturally without stretching across shared row tracks.
+             col 1: whoami → frameworks → carlos → persona
+             col 2: tools → pkg → toys → access
+             full width: articles */
           grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-          grid-template-rows: minmax(0, auto) minmax(0, 1fr) minmax(0, auto) minmax(0, auto) minmax(0, auto) minmax(0, auto) minmax(0, auto);
-          grid-auto-rows: auto;
+          align-items: start;
         }
-        .whoami { grid-column: 1; grid-row: 1; }
-        .frameworks { grid-column: 1; grid-row: 2; }
-        .tools { grid-column: 2; grid-row: 1 / 3; }
-        .carlos { grid-column: 1; grid-row: 3 / 5; }
-        .pkg { grid-column: 2; grid-row: 3; }
-        .toys { grid-column: 2; grid-row: 4; }
-        .persona { grid-column: 1; grid-row: 5 / 7; }
-        .access { grid-column: 2; grid-row: 5 / 7; }
-        .articles { grid-column: 1 / -1; grid-row: 7; }
+        .grid-col {
+          display: flex;
+          flex-direction: column;
+          gap: clamp(12px, 1.8vh, 18px);
+          min-width: 0;
+        }
+        .articles { grid-column: 1 / -1; }
       }
       @media (max-width: 620px) {
         .modal { padding: 0; }
@@ -2233,326 +2234,330 @@
       </header>
 
       <main class="grid">
-        <!-- whoami -->
-        <section class="panel whoami p1" aria-labelledby="lbl-whoami">
-          <span class="bracket tl"></span><span class="bracket tr"></span>
-          <span class="bracket bl"></span><span class="bracket br"></span>
-          <div class="panel-header">
-            <h2 class="panel-label" id="lbl-whoami">whoami</h2>
-            <span class="panel-meta"><span class="dot green"></span>/usr/local/george</span>
-          </div>
-          <div class="panel-body">
-            <p class="prompt-line">
-              <span class="prompt">george@station:~$</span>
-              <span id="typed-cmd"></span><span class="caret" id="caret"></span>
-            </p>
-            <div class="bio">
-              <p class="stream s1" data-i18n-html="whoami.s1">
-                i'm <strong>george fernandez</strong> — senior software engineer at
-                <a href="https://ludus.com" target="_blank" rel="noopener">ludus</a>, building product
-                &amp; AI features, and the infrastructure underneath them.
-              </p>
-              <p class="stream s2" data-i18n-html="whoami.s2">
-                off the clock i make small tools for myself and ship them. the agentic-coding era turned the habit into an addiction. the cargo bay's overflowing.
-                <em>this is the dock.</em>
-              </p>
+        <div class="grid-col grid-col-left">
+          <!-- whoami -->
+          <section class="panel whoami p1" aria-labelledby="lbl-whoami">
+            <span class="bracket tl"></span><span class="bracket tr"></span>
+            <span class="bracket bl"></span><span class="bracket br"></span>
+            <div class="panel-header">
+              <h2 class="panel-label" id="lbl-whoami">whoami</h2>
+              <span class="panel-meta"><span class="dot green"></span>/usr/local/george</span>
             </div>
-          </div>
-        </section>
-
-        <!-- frameworks — diagonal-split "porthole" panel: Camavel + Haskavel -->
-        <section class="panel frameworks p-fw" aria-labelledby="lbl-frameworks">
-          <span class="bracket tl"></span><span class="bracket tr"></span>
-          <span class="bracket bl"></span><span class="bracket br"></span>
-          <div class="panel-header">
-            <h2 class="panel-label" id="lbl-frameworks" data-i18n="panel.frameworks.label">frameworks</h2>
-            <span class="panel-meta"><span class="dot split"></span><span data-i18n="panel.frameworks.meta">ocaml + haskell · own brand</span></span>
-          </div>
-          <div class="panel-body frameworks-body">
-            <div class="split-porthole">
-              <div class="split-top-rule" aria-hidden="true"></div>
-              <div class="split-bg split-bg-cam" aria-hidden="true"></div>
-              <div class="split-bg split-bg-hask" aria-hidden="true"></div>
-              <svg class="split-seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="fw-seam-grad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#ffb15e" stop-opacity="0.75" />
-                    <stop offset="50%" stop-color="#f7efed" stop-opacity="0.45" />
-                    <stop offset="100%" stop-color="#c4aaf5" stop-opacity="0.75" />
-                  </linearGradient>
-                </defs>
-                <line x1="58" y1="0" x2="44" y2="100" stroke="url(#fw-seam-grad)" stroke-width="0.6" vector-effect="non-scaling-stroke" />
-              </svg>
-
-              <div class="split-halves">
-                <a class="half half-cam" href="https://georgebuilds.github.io/camavel/" target="_blank" rel="noopener" data-framework="camavel">
-                  <div>
-                    <span class="fw-kicker cam" data-i18n="fw.camavel.kicker">ocaml 5 · flagship</span>
-                    <div class="fw-logo-stage cam">
-                      <img src="assets/camavel.svg" alt="Camavel logo" width="84" height="96" loading="lazy" />
-                    </div>
-                    <h3 class="fw-wordmark">Cam<span>avel</span></h3>
-                    <p class="fw-desc" data-i18n="fw.camavel.desc">direct-style eio, gadt routes, melange contracts, and inertia v3 + vue 3.</p>
-                  </div>
-                  <div>
-                    <div class="fw-specs">
-                      <span class="fw-chip cam">Eio</span>
-                      <span class="fw-chip cam">GADT</span>
-                      <span class="fw-chip cam">Inertia v3</span>
-                    </div>
-                    <span class="fw-cta cam" data-i18n="fw.cta">open docs ↗</span>
-                  </div>
-                </a>
-
-                <a class="half half-hask" href="https://georgebuilds.github.io/haskavel/" target="_blank" rel="noopener" data-framework="haskavel">
-                  <div>
-                    <span class="fw-kicker hask" data-i18n="fw.haskavel.kicker">haskell · sibling</span>
-                    <div class="fw-logo-stage hask">
-                      <img src="assets/haskavel.svg" alt="Haskavel logo" width="96" height="76" loading="lazy" />
-                    </div>
-                    <h3 class="fw-wordmark">Hask<span>avel</span></h3>
-                    <p class="fw-desc" data-i18n="fw.haskavel.desc">typed servant routes, single-connection TxM, durable queues, and inertia v3.</p>
-                  </div>
-                  <div>
-                    <div class="fw-specs">
-                      <span class="fw-chip hask">Servant</span>
-                      <span class="fw-chip hask">TxM</span>
-                      <span class="fw-chip hask">Hamlet / Vue</span>
-                    </div>
-                    <span class="fw-cta hask" data-i18n="fw.cta">open docs ↗</span>
-                  </div>
-                </a>
+            <div class="panel-body">
+              <p class="prompt-line">
+                <span class="prompt">george@station:~$</span>
+                <span id="typed-cmd"></span><span class="caret" id="caret"></span>
+              </p>
+              <div class="bio">
+                <p class="stream s1" data-i18n-html="whoami.s1">
+                  i'm <strong>george fernandez</strong> — senior software engineer at
+                  <a href="https://ludus.com" target="_blank" rel="noopener">ludus</a>, building product
+                  &amp; AI features, and the infrastructure underneath them.
+                </p>
+                <p class="stream s2" data-i18n-html="whoami.s2">
+                  off the clock i make small tools for myself and ship them. the agentic-coding era turned the habit into an addiction. the cargo bay's overflowing.
+                  <em>this is the dock.</em>
+                </p>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- tools -->
-        <section class="panel tools p2" aria-labelledby="lbl-tools">
-          <span class="bracket tl"></span><span class="bracket tr"></span>
-          <span class="bracket bl"></span><span class="bracket br"></span>
-          <div class="panel-header">
-            <h2 class="panel-label" id="lbl-tools" data-i18n="panel.tools.label">tools</h2>
-            <span class="panel-meta"><span class="dot amber"></span><span data-i18n="panel.tools.meta">7 items</span></span>
-          </div>
-          <div class="panel-body">
-            <a class="tool-card streaming t1" href="https://georgebuilds.github.io/anneal/" target="_blank" rel="noopener" data-tool="anneal" aria-haspopup="dialog">
-              <img class="tool-icon" src="assets/anneal.svg" alt="anneal mark" loading="lazy" />
-              <div class="tool-main">
-                <div class="tool-row">
-                  <span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span>
-                  <h3 class="tool-name">anneal</h3>
-                  <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
-                </div>
-                <p class="tool-tag" data-i18n-html="tool.anneal.tag">a go tensor compiler — autodiff and optimization as compiler passes over one immutable uop ir. trains on real gpu via webgpu.</p>
-              </div>
-            </a>
-
-            <a class="tool-card streaming t2" href="https://georgebuilds.github.io/degu/" target="_blank" rel="noopener" data-tool="degu" aria-haspopup="dialog">
-              <img class="tool-icon" src="assets/degu.png" alt="degu mascot" loading="lazy" />
-              <div class="tool-main">
-                <div class="tool-row">
-                  <span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span>
-                  <h3 class="tool-name">degu</h3>
-                  <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
-                </div>
-                <p class="tool-tag" data-i18n-html="tool.degu.tag">a media browser that lives next to your media — tags &amp; thumbnails travel with the drive.</p>
-              </div>
-            </a>
-
-            <a class="tool-card streaming t3" href="https://georgebuilds.github.io/kalos/" target="_blank" rel="noopener" data-tool="kalos" aria-haspopup="dialog">
-              <img class="tool-icon" src="assets/kalos.png" alt="kalos mascot" loading="lazy" />
-              <div class="tool-main">
-                <div class="tool-row">
-                  <span class="tool-status status-inbound"><span class="dot"></span><span data-i18n="tool.status.inbound">inbound</span></span>
-                  <h3 class="tool-name">kalos</h3>
-                  <span class="btn tool-launch" data-i18n="tool.launch.open">open ↗</span>
-                </div>
-                <p class="tool-tag" data-i18n-html="tool.kalos.tag">a self-hosted coding agent — dispatch a task, it opens the pr. now with <span class="anthropic">Claude Code</span>.</p>
-              </div>
-            </a>
-
-            <a class="tool-card streaming t4" href="https://georgebuilds.github.io/kino/" target="_blank" rel="noopener" data-tool="kino" aria-haspopup="dialog">
-              <!-- kino icon: wrapper provides the chip background; img overflows upward so antlers break the frame -->
-              <div class="tool-icon kino-frame" aria-hidden="true">
-                <img class="kino-img" src="assets/kino.png" alt="" loading="lazy" />
-              </div>
-              <div class="tool-main">
-                <div class="tool-row">
-                  <span class="tool-status status-inbound"><span class="dot"></span><span data-i18n="tool.status.inbound">inbound</span></span>
-                  <h3 class="tool-name">kino</h3>
-                  <span class="btn tool-launch" data-i18n="tool.launch.open">open ↗</span>
-                </div>
-                <p class="tool-tag" data-i18n-html="tool.kino.tag">a local-first finance tracker — import ofx/qfx, visualize cash flow as a sankey. your data stays yours.</p>
-              </div>
-            </a>
-
-            <a class="tool-card streaming t5" href="https://georgebuilds.github.io/packrat/" target="_blank" rel="noopener" data-tool="packrat" aria-haspopup="dialog">
-              <img class="tool-icon" src="assets/packrat.svg" alt="packrat mascot" loading="lazy" />
-              <div class="tool-main">
-                <div class="tool-row">
-                  <span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span>
-                  <h3 class="tool-name">packrat</h3>
-                  <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
-                </div>
-                <p class="tool-tag" data-i18n-html="tool.packrat.tag">a tui archival tool — mirror git repos, ipfs snapshots, osm regions, wikipedia, rss feeds, and huggingface models from one toml manifest.</p>
-              </div>
-            </a>
-
-            <a class="tool-card streaming t6" href="https://georgebuilds.github.io/knopher/" target="_blank" rel="noopener" data-tool="knopher" aria-haspopup="dialog">
-              <img class="tool-icon" src="assets/knopher.svg" alt="knopher mark" loading="lazy" />
-              <div class="tool-main">
-                <div class="tool-row">
-                  <span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span>
-                  <h3 class="tool-name">knopher</h3>
-                  <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
-                </div>
-                <p class="tool-tag" data-i18n-html="tool.knopher.tag">a zero-dep go cli for okf v0.3 markdown wikis — multi-root bm25f search, bounded agent context packs, link graphs, and validation straight from disk.</p>
-              </div>
-            </a>
-
-            <a class="tool-card is-archived streaming t7" href="https://github.com/georgebuilds/wrangle" target="_blank" rel="noopener" data-tool="wrangle" aria-haspopup="dialog">
-              <img class="tool-icon" src="assets/wrangle.svg" alt="wrangle mark" loading="lazy" />
-              <div class="tool-main">
-                <div class="tool-row">
-                  <span class="tool-status status-archived"><span class="dot"></span><span data-i18n="tool.status.archived">archived</span></span>
-                  <h3 class="tool-name">wrangle</h3>
-                  <span class="btn tool-launch" data-i18n="pkg.launch.repo">repo ↗</span>
-                </div>
-                <p class="tool-tag" data-i18n-html="tool.wrangle.tag">archived — legacy multi-harness skill for routing claude code, codex, and antigravity through existing subscriptions.</p>
-              </div>
-            </a>
-
-          </div>
-        </section>
-
-        <!-- pkg — open-source libraries and packages -->
-        <section class="panel pkg p-pkg" aria-labelledby="lbl-pkg">
-          <span class="bracket tl"></span><span class="bracket tr"></span>
-          <span class="bracket bl"></span><span class="bracket br"></span>
-          <div class="panel-header">
-            <h2 class="panel-label" id="lbl-pkg" data-i18n="panel.pkg.label">pkg</h2>
-            <span class="panel-meta"><span class="dot mint"></span><span data-i18n="panel.pkg.meta">1 published</span></span>
-          </div>
-          <div class="panel-body">
-            <a class="tool-card streaming t1" href="https://georgebuilds.github.io/livewire-molecule/" target="_blank" rel="noopener">
-              <img class="tool-icon" src="assets/livewire-molecule.svg" alt="livewire-molecule icon" loading="lazy" />
-              <div class="tool-main">
-                <div class="tool-row">
-                  <span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.published">published</span></span>
-                  <h3 class="tool-name">livewire-molecule</h3>
-                  <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
-                </div>
-                <p class="tool-tag" data-i18n="pkg.livewire.tag">a laravel livewire component for 3d molecular visualization — drop in a smiles or inchi string, get an interactive 3dmol.js viewer.</p>
-              </div>
-            </a>
-
-          </div>
-        </section>
-
-        <!-- toys -->
-        <section class="panel toys p-toys" aria-labelledby="lbl-toys">
-          <span class="bracket tl"></span><span class="bracket tr"></span>
-          <span class="bracket bl"></span><span class="bracket br"></span>
-          <div class="panel-header">
-            <h2 class="panel-label" id="lbl-toys" data-i18n="panel.toys.label">toys</h2>
-            <span class="panel-meta"><span class="dot teal"></span><span data-i18n="panel.toys.meta">1 item</span></span>
-          </div>
-          <div class="panel-body">
-            <a class="tool-card streaming t1" href="https://georgebuilds.github.io/llm-arena/" target="_blank" rel="noopener" data-tool="llm-arena" aria-haspopup="dialog">
-              <img class="tool-icon" src="assets/llm-arena.svg" alt="llm arena icon" loading="lazy" />
-              <div class="tool-main">
-                <div class="tool-row">
-                  <span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span>
-                  <h3 class="tool-name">llm arena</h3>
-                  <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
-                </div>
-                <p class="tool-tag" data-i18n-html="tool.llmarena.tag">pit two LLMs against each other — pick models, assign masks, let them spar.</p>
-              </div>
-            </a>
-          </div>
-        </section>
-
-        <!-- carlos — "porthole" panel: peer side project with its own brand
-             (sandlot sketchbook: cap-navy + cream paper + Caveat marker) -->
-        <section class="panel carlos p-carlos" aria-labelledby="lbl-carlos">
-          <span class="bracket tl"></span><span class="bracket tr"></span>
-          <span class="bracket bl"></span><span class="bracket br"></span>
-          <div class="panel-header">
-            <h2 class="panel-label" id="lbl-carlos" data-i18n="panel.carlos.label">on deck</h2>
-            <span class="panel-meta"><span class="dot navy"></span><span data-i18n="panel.carlos.meta">alpha · own brand</span></span>
-          </div>
-          <div class="panel-body carlos-body">
-            <div class="carlos-porthole">
-              <!-- hand-drawn cloud doodle, upper-left of the porthole -->
-              <svg class="carlos-cloud" viewBox="0 0 120 50" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14 36 Q6 32 10 24 Q12 16 22 18 Q26 8 38 12 Q46 4 58 12 Q70 6 76 18 Q88 14 92 26 Q102 26 100 36 Q92 42 80 38 Q70 46 56 40 Q44 44 32 38 Q22 42 14 36 Z" />
-              </svg>
-              <div class="carlos-content">
-                <span class="carlos-wordmark-row">
-                  <span class="carlos-mark" aria-hidden="true">🧢</span>
-                  <span class="carlos-wordmark">carlos</span>
-                </span>
-                <svg class="carlos-rule" viewBox="0 0 96 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-                  <path d="M2 5 Q12 1 24 4 T48 4 T72 4 T94 4" />
+          <!-- frameworks — diagonal-split "porthole" panel: Camavel + Haskavel -->
+          <section class="panel frameworks p-fw" aria-labelledby="lbl-frameworks">
+            <span class="bracket tl"></span><span class="bracket tr"></span>
+            <span class="bracket bl"></span><span class="bracket br"></span>
+            <div class="panel-header">
+              <h2 class="panel-label" id="lbl-frameworks" data-i18n="panel.frameworks.label">frameworks</h2>
+              <span class="panel-meta"><span class="dot split"></span><span data-i18n="panel.frameworks.meta">ocaml + haskell · own brand</span></span>
+            </div>
+            <div class="panel-body frameworks-body">
+              <div class="split-porthole">
+                <div class="split-top-rule" aria-hidden="true"></div>
+                <div class="split-bg split-bg-cam" aria-hidden="true"></div>
+                <div class="split-bg split-bg-hask" aria-hidden="true"></div>
+                <svg class="split-seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="fw-seam-grad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#ffb15e" stop-opacity="0.75" />
+                      <stop offset="50%" stop-color="#f7efed" stop-opacity="0.45" />
+                      <stop offset="100%" stop-color="#c4aaf5" stop-opacity="0.75" />
+                    </linearGradient>
+                  </defs>
+                  <line x1="58" y1="0" x2="44" y2="100" stroke="url(#fw-seam-grad)" stroke-width="0.6" vector-effect="non-scaling-stroke" />
                 </svg>
-                <p class="carlos-tagline" data-i18n="carlos.tagline">the most committed coding agent.</p>
-                <p class="carlos-blurb" data-i18n="carlos.blurb">a pure-go tui agent. single binary, no cgo. frames keep work tidy, memory lives in plain markdown, sub-agents do the heavy lifting. runs on macos and linux.</p>
-                <a class="carlos-cta" href="https://georgebuilds.github.io/carlos/" target="_blank" rel="noopener">
-                  <span data-i18n="carlos.cta">step outside</span> <span class="arrow">↗</span>
-                </a>
-                <p class="carlos-meta" data-i18n="carlos.meta">open source · pure go · georgebuilds.github.io/carlos</p>
-              </div>
-              <img class="carlos-mascot" src="assets/carlos.png" alt="carlos mascot — a kid in a navy ball cap with a white C" loading="lazy" />
-            </div>
-          </div>
-        </section>
 
-        <!-- persona — "porthole" panel: side project with its own brand (Hearth) -->
-        <section class="panel persona p3" aria-labelledby="lbl-persona">
-          <span class="bracket tl"></span><span class="bracket tr"></span>
-          <span class="bracket bl"></span><span class="bracket br"></span>
-          <div class="panel-header">
-            <h2 class="panel-label" id="lbl-persona" data-i18n="panel.persona.label">also building</h2>
-            <span class="panel-meta"><span class="dot peach"></span><span data-i18n="panel.persona.meta">private beta · own brand</span></span>
-          </div>
-          <div class="panel-body persona-body">
-            <div class="persona-porthole">
-              <div class="persona-glow" aria-hidden="true"></div>
-              <div class="persona-content">
-                <span class="persona-wordmark">Persona</span>
-                <p class="persona-tagline" data-i18n="persona.tagline">Characters who remember.</p>
-                <p class="persona-blurb" data-i18n="persona.blurb">a local-first ai roleplaying app — build a city, populate it with a cast that has personalities, relationships, and persistent memory across every chat, group room, and scene.</p>
-                <a class="persona-cta" href="https://playpersona.app" target="_blank" rel="noopener">
-                  <span data-i18n="persona.cta">step inside</span> <span class="arrow">↗</span>
-                </a>
-                <p class="persona-meta" data-i18n="persona.meta">side project · own world · playpersona.app</p>
+                <div class="split-halves">
+                  <a class="half half-cam" href="https://georgebuilds.github.io/camavel/" target="_blank" rel="noopener" data-framework="camavel">
+                    <div>
+                      <span class="fw-kicker cam" data-i18n="fw.camavel.kicker">ocaml 5 · flagship</span>
+                      <div class="fw-logo-stage cam">
+                        <img src="assets/camavel.svg" alt="Camavel logo" width="84" height="96" loading="lazy" />
+                      </div>
+                      <h3 class="fw-wordmark">Cam<span>avel</span></h3>
+                      <p class="fw-desc" data-i18n="fw.camavel.desc">direct-style eio, gadt routes, melange contracts, and inertia v3 + vue 3.</p>
+                    </div>
+                    <div>
+                      <div class="fw-specs">
+                        <span class="fw-chip cam">Eio</span>
+                        <span class="fw-chip cam">GADT</span>
+                        <span class="fw-chip cam">Inertia v3</span>
+                      </div>
+                      <span class="fw-cta cam" data-i18n="fw.cta">open docs ↗</span>
+                    </div>
+                  </a>
+
+                  <a class="half half-hask" href="https://georgebuilds.github.io/haskavel/" target="_blank" rel="noopener" data-framework="haskavel">
+                    <div>
+                      <span class="fw-kicker hask" data-i18n="fw.haskavel.kicker">haskell · sibling</span>
+                      <div class="fw-logo-stage hask">
+                        <img src="assets/haskavel.svg" alt="Haskavel logo" width="96" height="76" loading="lazy" />
+                      </div>
+                      <h3 class="fw-wordmark">Hask<span>avel</span></h3>
+                      <p class="fw-desc" data-i18n="fw.haskavel.desc">typed servant routes, single-connection TxM, durable queues, and inertia v3.</p>
+                    </div>
+                    <div>
+                      <div class="fw-specs">
+                        <span class="fw-chip hask">Servant</span>
+                        <span class="fw-chip hask">TxM</span>
+                        <span class="fw-chip hask">Hamlet / Vue</span>
+                      </div>
+                      <span class="fw-cta hask" data-i18n="fw.cta">open docs ↗</span>
+                    </div>
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- access node (terminal launcher) -->
-        <section class="panel access boot p4" aria-labelledby="lbl-access">
-          <span class="bracket tl"></span><span class="bracket tr"></span>
-          <span class="bracket bl"></span><span class="bracket br"></span>
-          <div class="panel-header">
-            <h2 class="panel-label" id="lbl-access" data-i18n="panel.access.label">access node</h2>
-            <span class="panel-meta"><span class="dot green"></span><span data-i18n="panel.access.meta">tty0 · idle</span></span>
-          </div>
-          <div class="panel-body">
-            <div class="access-meta" aria-hidden="true">
-              <div class="row"><span data-i18n="access.row.session">session</span><span class="v" data-i18n="access.row.session.val">offline</span></div>
-              <div class="row"><span data-i18n="access.row.commands">commands</span><span class="v">17</span></div>
-              <div class="row"><span data-i18n="access.row.auth">auth</span><span class="v" data-i18n="access.row.auth.val">login →</span></div>
-              <div class="row"><span data-i18n="access.row.shortcut">shortcut</span><span class="v" data-i18n="access.row.shortcut.val">backtick</span></div>
+          <!-- carlos — "porthole" panel: peer side project with its own brand
+               (sandlot sketchbook: cap-navy + cream paper + Caveat marker) -->
+          <section class="panel carlos p-carlos" aria-labelledby="lbl-carlos">
+            <span class="bracket tl"></span><span class="bracket tr"></span>
+            <span class="bracket bl"></span><span class="bracket br"></span>
+            <div class="panel-header">
+              <h2 class="panel-label" id="lbl-carlos" data-i18n="panel.carlos.label">on deck</h2>
+              <span class="panel-meta"><span class="dot navy"></span><span data-i18n="panel.carlos.meta">alpha · own brand</span></span>
             </div>
-            <div class="access-cta">
-              <button type="button" class="btn primary lg" id="open-terminal" data-i18n="access.cta">open terminal ↗</button>
-              <span class="hint"><span data-i18n="access.hint.before">or press</span> <kbd>`</kbd></span>
+            <div class="panel-body carlos-body">
+              <div class="carlos-porthole">
+                <!-- hand-drawn cloud doodle, upper-left of the porthole -->
+                <svg class="carlos-cloud" viewBox="0 0 120 50" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 36 Q6 32 10 24 Q12 16 22 18 Q26 8 38 12 Q46 4 58 12 Q70 6 76 18 Q88 14 92 26 Q102 26 100 36 Q92 42 80 38 Q70 46 56 40 Q44 44 32 38 Q22 42 14 36 Z" />
+                </svg>
+                <div class="carlos-content">
+                  <span class="carlos-wordmark-row">
+                    <span class="carlos-mark" aria-hidden="true">🧢</span>
+                    <span class="carlos-wordmark">carlos</span>
+                  </span>
+                  <svg class="carlos-rule" viewBox="0 0 96 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <path d="M2 5 Q12 1 24 4 T48 4 T72 4 T94 4" />
+                  </svg>
+                  <p class="carlos-tagline" data-i18n="carlos.tagline">the most committed coding agent.</p>
+                  <p class="carlos-blurb" data-i18n="carlos.blurb">a pure-go tui agent. single binary, no cgo. frames keep work tidy, memory lives in plain markdown, sub-agents do the heavy lifting. runs on macos and linux.</p>
+                  <a class="carlos-cta" href="https://georgebuilds.github.io/carlos/" target="_blank" rel="noopener">
+                    <span data-i18n="carlos.cta">step outside</span> <span class="arrow">↗</span>
+                  </a>
+                  <p class="carlos-meta" data-i18n="carlos.meta">open source · pure go · georgebuilds.github.io/carlos</p>
+                </div>
+                <img class="carlos-mascot" src="assets/carlos.png" alt="carlos mascot — a kid in a navy ball cap with a white C" loading="lazy" />
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+
+          <!-- persona — "porthole" panel: side project with its own brand (Hearth) -->
+          <section class="panel persona p3" aria-labelledby="lbl-persona">
+            <span class="bracket tl"></span><span class="bracket tr"></span>
+            <span class="bracket bl"></span><span class="bracket br"></span>
+            <div class="panel-header">
+              <h2 class="panel-label" id="lbl-persona" data-i18n="panel.persona.label">also building</h2>
+              <span class="panel-meta"><span class="dot peach"></span><span data-i18n="panel.persona.meta">private beta · own brand</span></span>
+            </div>
+            <div class="panel-body persona-body">
+              <div class="persona-porthole">
+                <div class="persona-glow" aria-hidden="true"></div>
+                <div class="persona-content">
+                  <span class="persona-wordmark">Persona</span>
+                  <p class="persona-tagline" data-i18n="persona.tagline">Characters who remember.</p>
+                  <p class="persona-blurb" data-i18n="persona.blurb">a local-first ai roleplaying app — build a city, populate it with a cast that has personalities, relationships, and persistent memory across every chat, group room, and scene.</p>
+                  <a class="persona-cta" href="https://playpersona.app" target="_blank" rel="noopener">
+                    <span data-i18n="persona.cta">step inside</span> <span class="arrow">↗</span>
+                  </a>
+                  <p class="persona-meta" data-i18n="persona.meta">side project · own world · playpersona.app</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="grid-col grid-col-right">
+          <!-- tools -->
+          <section class="panel tools p2" aria-labelledby="lbl-tools">
+            <span class="bracket tl"></span><span class="bracket tr"></span>
+            <span class="bracket bl"></span><span class="bracket br"></span>
+            <div class="panel-header">
+              <h2 class="panel-label" id="lbl-tools" data-i18n="panel.tools.label">tools</h2>
+              <span class="panel-meta"><span class="dot amber"></span><span data-i18n="panel.tools.meta">7 items</span></span>
+            </div>
+            <div class="panel-body">
+              <a class="tool-card streaming t1" href="https://georgebuilds.github.io/anneal/" target="_blank" rel="noopener" data-tool="anneal" aria-haspopup="dialog">
+                <img class="tool-icon" src="assets/anneal.svg" alt="anneal mark" loading="lazy" />
+                <div class="tool-main">
+                  <div class="tool-row">
+                    <span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span>
+                    <h3 class="tool-name">anneal</h3>
+                    <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
+                  </div>
+                  <p class="tool-tag" data-i18n-html="tool.anneal.tag">a go tensor compiler — autodiff and optimization as compiler passes over one immutable uop ir. trains on real gpu via webgpu.</p>
+                </div>
+              </a>
+
+              <a class="tool-card streaming t2" href="https://georgebuilds.github.io/degu/" target="_blank" rel="noopener" data-tool="degu" aria-haspopup="dialog">
+                <img class="tool-icon" src="assets/degu.png" alt="degu mascot" loading="lazy" />
+                <div class="tool-main">
+                  <div class="tool-row">
+                    <span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span>
+                    <h3 class="tool-name">degu</h3>
+                    <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
+                  </div>
+                  <p class="tool-tag" data-i18n-html="tool.degu.tag">a media browser that lives next to your media — tags &amp; thumbnails travel with the drive.</p>
+                </div>
+              </a>
+
+              <a class="tool-card streaming t3" href="https://georgebuilds.github.io/kalos/" target="_blank" rel="noopener" data-tool="kalos" aria-haspopup="dialog">
+                <img class="tool-icon" src="assets/kalos.png" alt="kalos mascot" loading="lazy" />
+                <div class="tool-main">
+                  <div class="tool-row">
+                    <span class="tool-status status-inbound"><span class="dot"></span><span data-i18n="tool.status.inbound">inbound</span></span>
+                    <h3 class="tool-name">kalos</h3>
+                    <span class="btn tool-launch" data-i18n="tool.launch.open">open ↗</span>
+                  </div>
+                  <p class="tool-tag" data-i18n-html="tool.kalos.tag">a self-hosted coding agent — dispatch a task, it opens the pr. now with <span class="anthropic">Claude Code</span>.</p>
+                </div>
+              </a>
+
+              <a class="tool-card streaming t4" href="https://georgebuilds.github.io/kino/" target="_blank" rel="noopener" data-tool="kino" aria-haspopup="dialog">
+                <!-- kino icon: wrapper provides the chip background; img overflows upward so antlers break the frame -->
+                <div class="tool-icon kino-frame" aria-hidden="true">
+                  <img class="kino-img" src="assets/kino.png" alt="" loading="lazy" />
+                </div>
+                <div class="tool-main">
+                  <div class="tool-row">
+                    <span class="tool-status status-inbound"><span class="dot"></span><span data-i18n="tool.status.inbound">inbound</span></span>
+                    <h3 class="tool-name">kino</h3>
+                    <span class="btn tool-launch" data-i18n="tool.launch.open">open ↗</span>
+                  </div>
+                  <p class="tool-tag" data-i18n-html="tool.kino.tag">a local-first finance tracker — import ofx/qfx, visualize cash flow as a sankey. your data stays yours.</p>
+                </div>
+              </a>
+
+              <a class="tool-card streaming t5" href="https://georgebuilds.github.io/packrat/" target="_blank" rel="noopener" data-tool="packrat" aria-haspopup="dialog">
+                <img class="tool-icon" src="assets/packrat.svg" alt="packrat mascot" loading="lazy" />
+                <div class="tool-main">
+                  <div class="tool-row">
+                    <span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span>
+                    <h3 class="tool-name">packrat</h3>
+                    <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
+                  </div>
+                  <p class="tool-tag" data-i18n-html="tool.packrat.tag">a tui archival tool — mirror git repos, ipfs snapshots, osm regions, wikipedia, rss feeds, and huggingface models from one toml manifest.</p>
+                </div>
+              </a>
+
+              <a class="tool-card streaming t6" href="https://georgebuilds.github.io/knopher/" target="_blank" rel="noopener" data-tool="knopher" aria-haspopup="dialog">
+                <img class="tool-icon" src="assets/knopher.svg" alt="knopher mark" loading="lazy" />
+                <div class="tool-main">
+                  <div class="tool-row">
+                    <span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span>
+                    <h3 class="tool-name">knopher</h3>
+                    <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
+                  </div>
+                  <p class="tool-tag" data-i18n-html="tool.knopher.tag">a zero-dep go cli for okf v0.3 markdown wikis — multi-root bm25f search, bounded agent context packs, link graphs, and validation straight from disk.</p>
+                </div>
+              </a>
+
+              <a class="tool-card is-archived streaming t7" href="https://github.com/georgebuilds/wrangle" target="_blank" rel="noopener" data-tool="wrangle" aria-haspopup="dialog">
+                <img class="tool-icon" src="assets/wrangle.svg" alt="wrangle mark" loading="lazy" />
+                <div class="tool-main">
+                  <div class="tool-row">
+                    <span class="tool-status status-archived"><span class="dot"></span><span data-i18n="tool.status.archived">archived</span></span>
+                    <h3 class="tool-name">wrangle</h3>
+                    <span class="btn tool-launch" data-i18n="pkg.launch.repo">repo ↗</span>
+                  </div>
+                  <p class="tool-tag" data-i18n-html="tool.wrangle.tag">archived — legacy multi-harness skill for routing claude code, codex, and antigravity through existing subscriptions.</p>
+                </div>
+              </a>
+
+            </div>
+          </section>
+
+          <!-- pkg — open-source libraries and packages -->
+          <section class="panel pkg p-pkg" aria-labelledby="lbl-pkg">
+            <span class="bracket tl"></span><span class="bracket tr"></span>
+            <span class="bracket bl"></span><span class="bracket br"></span>
+            <div class="panel-header">
+              <h2 class="panel-label" id="lbl-pkg" data-i18n="panel.pkg.label">pkg</h2>
+              <span class="panel-meta"><span class="dot mint"></span><span data-i18n="panel.pkg.meta">1 published</span></span>
+            </div>
+            <div class="panel-body">
+              <a class="tool-card streaming t1" href="https://georgebuilds.github.io/livewire-molecule/" target="_blank" rel="noopener">
+                <img class="tool-icon" src="assets/livewire-molecule.svg" alt="livewire-molecule icon" loading="lazy" />
+                <div class="tool-main">
+                  <div class="tool-row">
+                    <span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.published">published</span></span>
+                    <h3 class="tool-name">livewire-molecule</h3>
+                    <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
+                  </div>
+                  <p class="tool-tag" data-i18n="pkg.livewire.tag">a laravel livewire component for 3d molecular visualization — drop in a smiles or inchi string, get an interactive 3dmol.js viewer.</p>
+                </div>
+              </a>
+
+            </div>
+          </section>
+
+          <!-- toys -->
+          <section class="panel toys p-toys" aria-labelledby="lbl-toys">
+            <span class="bracket tl"></span><span class="bracket tr"></span>
+            <span class="bracket bl"></span><span class="bracket br"></span>
+            <div class="panel-header">
+              <h2 class="panel-label" id="lbl-toys" data-i18n="panel.toys.label">toys</h2>
+              <span class="panel-meta"><span class="dot teal"></span><span data-i18n="panel.toys.meta">1 item</span></span>
+            </div>
+            <div class="panel-body">
+              <a class="tool-card streaming t1" href="https://georgebuilds.github.io/llm-arena/" target="_blank" rel="noopener" data-tool="llm-arena" aria-haspopup="dialog">
+                <img class="tool-icon" src="assets/llm-arena.svg" alt="llm arena icon" loading="lazy" />
+                <div class="tool-main">
+                  <div class="tool-row">
+                    <span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span>
+                    <h3 class="tool-name">llm arena</h3>
+                    <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
+                  </div>
+                  <p class="tool-tag" data-i18n-html="tool.llmarena.tag">pit two LLMs against each other — pick models, assign masks, let them spar.</p>
+                </div>
+              </a>
+            </div>
+          </section>
+
+          <!-- access node (terminal launcher) -->
+          <section class="panel access boot p4" aria-labelledby="lbl-access">
+            <span class="bracket tl"></span><span class="bracket tr"></span>
+            <span class="bracket bl"></span><span class="bracket br"></span>
+            <div class="panel-header">
+              <h2 class="panel-label" id="lbl-access" data-i18n="panel.access.label">access node</h2>
+              <span class="panel-meta"><span class="dot green"></span><span data-i18n="panel.access.meta">tty0 · idle</span></span>
+            </div>
+            <div class="panel-body">
+              <div class="access-meta" aria-hidden="true">
+                <div class="row"><span data-i18n="access.row.session">session</span><span class="v" data-i18n="access.row.session.val">offline</span></div>
+                <div class="row"><span data-i18n="access.row.commands">commands</span><span class="v">17</span></div>
+                <div class="row"><span data-i18n="access.row.auth">auth</span><span class="v" data-i18n="access.row.auth.val">login →</span></div>
+                <div class="row"><span data-i18n="access.row.shortcut">shortcut</span><span class="v" data-i18n="access.row.shortcut.val">backtick</span></div>
+              </div>
+              <div class="access-cta">
+                <button type="button" class="btn primary lg" id="open-terminal" data-i18n="access.cta">open terminal ↗</button>
+                <span class="hint"><span data-i18n="access.hint.before">or press</span> <kbd>`</kbd></span>
+              </div>
+            </div>
+          </section>
+        </div>
 
         <!-- articles -->
         <section class="panel articles boot p5" aria-labelledby="lbl-articles">
