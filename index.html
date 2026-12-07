@@ -14,7 +14,7 @@
     <!-- defense-in-depth content security policy -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://analytics.georgebuilds.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://analytics.georgebuilds.com; connect-src 'self' https://eth.llamarpc.com https://ethereum-rpc.publicnode.com https://rpc.ankr.com https://analytics.georgebuilds.com; frame-ancestors 'none'; base-uri 'self'; form-action 'none'"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://analytics.georgebuilds.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://eth.llamarpc.com https://ethereum-rpc.publicnode.com https://rpc.ankr.com https://analytics.georgebuilds.com; frame-ancestors 'none'; base-uri 'self'; form-action 'none'"
     />
     <meta
       name="keywords"
@@ -116,6 +116,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Geist:wght@400;500;600;700&family=Caveat:wght@500;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
+    <script defer src="https://analytics.georgebuilds.com/b.js" data-site="9kwyx1"></script>
     <style>
       *,
       *::before,
@@ -3088,53 +3089,7 @@
       window.i18n = i18n;
     </script>
 
-    <!-- Matomo · analytics.georgebuilds.com · site id 6 -->
     <script>
-      (function () {
-        var _paq = (window._paq = window._paq || []);
-        // tracker methods like setCustomDimension must be queued before trackPageView
-        _paq.push(['enableLinkTracking']);
-        _paq.push(['trackPageView']);
-        var u = 'https://analytics.georgebuilds.com/';
-        _paq.push(['setTrackerUrl', u + 'matomo.php']);
-        _paq.push(['setSiteId', '6']);
-        var d = document,
-          g = d.createElement('script'),
-          s = d.getElementsByTagName('script')[0];
-        g.async = true;
-        g.src = u + 'matomo.js';
-        s.parentNode.insertBefore(g, s);
-      })();
-    </script>
-
-    <script>
-      // ===== ANALYTICS HELPER =====
-      // Thin facade over Matomo's _paq queue. Use throughout the site instead of
-      // pushing _paq directly — gives us one place to evolve the tracking surface.
-      // pageView() is for "virtual" navigations (modal-as-page, hash routing).
-      // event() is for clicks/actions; (category, action, name?, value?).
-      // Geo tracking is automatic from the visitor IP, server-side.
-      const track = (() => {
-        const q = () => (window._paq = window._paq || []);
-        return {
-          pageView: ({ url, title } = {}) => {
-            const _q = q();
-            if (url) _q.push(['setCustomUrl', url]);
-            if (title) _q.push(['setDocumentTitle', title]);
-            _q.push(['trackPageView']);
-          },
-          event: (category, action, name, value) => {
-            const args = ['trackEvent', category, action];
-            if (name !== undefined && name !== null) args.push(String(name));
-            if (value !== undefined && value !== null) args.push(value);
-            q().push(args);
-          },
-          link: (url, type) => {
-            q().push(['trackLink', url, type || 'link']);
-          },
-        };
-      })();
-
       // ===== STARS =====
       (() => {
         const sky = document.querySelector('.stars');
@@ -3346,7 +3301,7 @@
         modal.setAttribute('aria-hidden', 'false');
         document.body.classList.add('modal-open');
         updateInert();
-        track.event('terminal', 'open');
+        window.passerby?.event('terminal', 'open');
         // focus the input after the bloom; small delay reads more naturally
         setTimeout(() => replInput.focus(), 60);
         if (!modalOpenedOnce) {
@@ -3375,7 +3330,7 @@
       modalClose.addEventListener('click', closeModal);
       modalBackdrop.addEventListener('click', closeModal);
 
-      // ===== ARTICLE MODAL (long-form reading + hash routing for Matomo) =====
+      // ===== ARTICLE MODAL (long-form reading + hash routing) =====
       const articleModal = document.getElementById('article-modal');
       const articleModalBackdrop = document.getElementById('article-modal-backdrop');
       const articleModalClose = document.getElementById('article-modal-close');
@@ -3401,12 +3356,12 @@
       };
 
       // Article opens fire two analytics signals: a virtual page view (so the article
-      // shows up in Matomo's Pages report with its own URL/title) AND a typed event
+      // shows up in passerby's Pages report with its own URL/title) AND a typed event
       // (so it shows up in the Events report under the "article" category).
       const trackArticleView = (slug, meta) => {
         const url = location.origin + location.pathname + '#article/' + slug;
-        track.pageView({ url, title: meta.title + ' — georgebuilds' });
-        track.event('article', 'open', slug);
+        window.passerby?.pageView(url, meta.title + ' — georgebuilds');
+        window.passerby?.event('article', 'open', slug);
       };
 
       const populateArticleModal = (slug) => {
@@ -3461,7 +3416,7 @@
         articleModal.setAttribute('aria-hidden', 'false');
         document.body.classList.add('modal-open');
         updateInert();
-        // sync URL hash so the open article is shareable + Matomo-trackable
+        // sync URL hash so the open article is shareable + trackable
         if (!opts.fromHash) setHash('#article/' + slug);
         trackArticleView(slug, ARTICLES[slug]);
         setTimeout(() => articleModalBody.focus(), 80);
@@ -3500,14 +3455,14 @@
       const personaCta = document.querySelector('.persona-cta');
       if (personaCta) {
         personaCta.addEventListener('click', () => {
-          track.event('persona', 'step-inside');
+          window.passerby?.event('persona', 'step-inside');
         });
       }
 
       // ===== FRAMEWORKS CTA tracking =====
       document.querySelectorAll('.split-porthole .half[data-framework]').forEach((fwLink) => {
         fwLink.addEventListener('click', () => {
-          track.event('frameworks', 'open-docs', fwLink.dataset.framework);
+          window.passerby?.event('frameworks', 'open-docs', fwLink.dataset.framework);
         });
       });
 
@@ -3706,7 +3661,7 @@
         }
         toolModal.setAttribute('data-tool-key', key);
         updateInert();
-        track.event('tool', 'open', key);
+        window.passerby?.event('tool', 'open', key);
         setTimeout(() => toolModalLaunch.focus(), 80);
       };
       const closeToolModal = () => {
@@ -3734,10 +3689,10 @@
       });
       toolModalClose.addEventListener('click', closeToolModal);
       toolModalBackdrop.addEventListener('click', closeToolModal);
-      // explicit launch tracking (more reliable than enableLinkTracking for target=_blank)
+      // explicit launch tracking (same-host tool URLs are not outbound links)
       toolModalLaunch.addEventListener('click', () => {
         const key = toolModal.getAttribute('data-tool-key');
-        track.event('tool', 'launch', key || 'unknown');
+        window.passerby?.event('tool', 'launch', key || 'unknown');
       });
 
       // ===== global key handler (esc + backtick) =====
@@ -4084,10 +4039,10 @@
         const [name, ...args] = line.split(/\s+/);
         const cmd = COMMANDS[name.toLowerCase()];
         if (!cmd) {
-          track.event('terminal', 'command-unknown', name.toLowerCase());
+          window.passerby?.event('terminal', 'command-unknown', name.toLowerCase());
           return print(`command not found: ${esc(name)}. try \`help\`.`, 'err');
         }
-        track.event('terminal', 'command', name.toLowerCase());
+        window.passerby?.event('terminal', 'command', name.toLowerCase());
         cmd.run(args);
       };
 
