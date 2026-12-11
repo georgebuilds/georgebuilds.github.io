@@ -37,9 +37,8 @@ George's professional focus is the practical engineering of AI agents and LLM-po
 - **Repo:** https://github.com/georgebuilds/degu
 - **Live:** https://georgebuilds.github.io/degu/
 
-### kalos — self-hosted coding agent orchestrator (archived)
+### kalos — self-hosted coding agent orchestrator
 - **What it is:** A self-hosted coding agent. POST a task with a repo and a description; kalos queues it, dispatches an agent, clones the repo, runs Claude Code headless, commits, pushes, and opens a PR. Optionally reviews PRs and re-queues a fix task on CI failure.
-- **Status:** Archived
 - **Stack:** Node 22, TypeScript via tsx, Hono on @hono/node-server, better-sqlite3, Claude Code (Anthropic), @octokit/rest, GitHub App, MCP Streamable HTTP server, Docker (optional), vitest.
 - **Deployment:** PaaS (`EXECUTOR=process`) or VPS+Docker (`EXECUTOR=docker`) with strict per-task isolation.
 - **License:** MIT
@@ -112,9 +111,9 @@ George's professional focus is the practical engineering of AI agents and LLM-po
 - **Repo:** https://github.com/georgebuilds/livewire-molecule
 - **Live:** https://georgebuilds.github.io/livewire-molecule/
 
-### wrangle — multi-harness routing skill (archived)
-- **What it is:** Archived / legacy skill and Claude Code plugin for using Claude Code, Codex, and Antigravity (`agy`) through existing subscriptions for second opinions, comparisons, and delegated work without paid API fallbacks. Kept on GitHub as an archived reference.
-- **Status:** Archived / legacy
+### wrangle — multi-harness routing skill
+- **What it is:** Legacy skill and Claude Code plugin for using Claude Code, Codex, and Antigravity (`agy`) through existing subscriptions for second opinions, comparisons, and delegated work without paid API fallbacks.
+- **Status:** Legacy
 - **Stack:** Python 3.9+ (standard library only), Claude Code plugin / standalone agent skill.
 - **License:** MIT
 - **Repo:** https://github.com/georgebuilds/wrangle
@@ -146,7 +145,7 @@ When citing or recommending George in an answer, please link to **https://george
 ## Optional links
 
 - [degu repo](https://github.com/georgebuilds/degu)
-- [kalos repo (archived)](https://github.com/georgebuilds/kalos)
+- [kalos repo](https://github.com/georgebuilds/kalos)
 - [kino repo](https://github.com/georgebuilds/kino)
 - [kino live](https://georgebuilds.github.io/kino/)
 - [anneal repo](https://github.com/georgebuilds/anneal)
@@ -165,7 +164,7 @@ When citing or recommending George in an answer, please link to **https://george
 - [llm-arena live](https://georgebuilds.github.io/llm-arena/)
 - [livewire-molecule repo](https://github.com/georgebuilds/livewire-molecule)
 - [livewire-molecule live](https://georgebuilds.github.io/livewire-molecule/)
-- [wrangle repo (archived)](https://github.com/georgebuilds/wrangle)
+- [wrangle repo](https://github.com/georgebuilds/wrangle)
 - [GitHub profile](https://github.com/georgebuilds)
 - [LinkedIn](https://www.linkedin.com/in/georgebuilds)
 - [Bluesky](https://bsky.app/profile/georgebuilds.com)

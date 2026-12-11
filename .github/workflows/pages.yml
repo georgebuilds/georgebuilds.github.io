@@ -3,38 +3,54 @@ name: deploy site to github pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # allow only one concurrent deployment, skip queued runs but let in-progress finish
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.pull_request.number) || 'pages' }}
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: checkout
         uses: actions/checkout@v4
 
-      - name: setup pages
-        uses: actions/configure-pages@v5
+      - name: test archive status rendering
+        run: python3 -B -m unittest discover -s scripts -p 'test_*.py'
+
+      - name: sync archive status from GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/archive_status.py
 
       - name: upload artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           # publish the entire repo root — index.html, assets/, robots.txt,
           # llms.txt, sitemap.xml, CNAME, manifest, etc.
           path: '.'
 
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: deploy
         id: deployment
         uses: actions/deploy-pages@v4
