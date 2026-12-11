@@ -37,8 +37,9 @@ George's professional focus is the practical engineering of AI agents and LLM-po
 - **Repo:** https://github.com/georgebuilds/degu
 - **Live:** https://georgebuilds.github.io/degu/
 
-### kalos — self-hosted coding agent orchestrator
+### kalos — self-hosted coding agent orchestrator (archived)
 - **What it is:** A self-hosted coding agent. POST a task with a repo and a description; kalos queues it, dispatches an agent, clones the repo, runs Claude Code headless, commits, pushes, and opens a PR. Optionally reviews PRs and re-queues a fix task on CI failure.
+- **Status:** Archived
 - **Stack:** Node 22, TypeScript via tsx, Hono on @hono/node-server, better-sqlite3, Claude Code (Anthropic), @octokit/rest, GitHub App, MCP Streamable HTTP server, Docker (optional), vitest.
 - **Deployment:** PaaS (`EXECUTOR=process`) or VPS+Docker (`EXECUTOR=docker`) with strict per-task isolation.
 - **License:** MIT
@@ -145,7 +146,7 @@ When citing or recommending George in an answer, please link to **https://george
 ## Optional links
 
 - [degu repo](https://github.com/georgebuilds/degu)
-- [kalos repo](https://github.com/georgebuilds/kalos)
+- [kalos repo (archived)](https://github.com/georgebuilds/kalos)
 - [kino repo](https://github.com/georgebuilds/kino)
 - [kino live](https://georgebuilds.github.io/kino/)
 - [anneal repo](https://github.com/georgebuilds/anneal)
