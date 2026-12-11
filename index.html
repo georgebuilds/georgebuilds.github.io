@@ -729,19 +729,19 @@
       .status-archived .dot {
         background: var(--soft);
       }
-      .tool-card.is-archived {
+      .tool-card:has(.status-archived) {
         border-style: dashed;
         border-color: rgba(239, 231, 215, 0.11);
         background: rgba(239, 231, 215, 0.014);
       }
-      .tool-card.is-archived .tool-name { color: var(--muted); }
-      .tool-card.is-archived .tool-icon {
+      .tool-card:has(.status-archived) .tool-name { color: var(--muted); }
+      .tool-card:has(.status-archived) .tool-icon {
         opacity: 0.78;
         filter: saturate(0.7);
         transition: opacity 0.18s, filter 0.18s;
       }
-      .tool-card.is-archived:hover .tool-name { color: var(--bone); }
-      .tool-card.is-archived:hover .tool-icon { opacity: 1; filter: none; }
+      .tool-card:has(.status-archived):hover .tool-name { color: var(--bone); }
+      .tool-card:has(.status-archived):hover .tool-icon { opacity: 1; filter: none; }
       .tool-name { font-weight: 700; font-size: 14px; letter-spacing: -0.01em; margin: 0; }
       /* Anthropic brand-orange callout — used inline within tool descriptions */
       .anthropic {
@@ -1854,6 +1854,7 @@
         background: rgba(0, 0, 0, 0.45);
         color: var(--muted);
       }
+      .codec-chip[hidden] { display: none; }
       .codec-chip .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--soft); }
       .codec-chip .dot.green { background: var(--green); box-shadow: 0 0 6px var(--green-glow); }
       .codec-chip .dot.amber { background: var(--accent); box-shadow: 0 0 6px var(--accent-glow); animation: pulse 1.6s ease-in-out infinite; }
@@ -2291,6 +2292,7 @@
                   <a class="half half-cam" href="https://georgebuilds.github.io/camavel/" target="_blank" rel="noopener" data-framework="camavel">
                     <div>
                       <span class="fw-kicker cam" data-i18n="fw.camavel.kicker">ocaml 5 · flagship</span>
+                      <!-- status:camavel --><!-- /status -->
                       <div class="fw-logo-stage cam">
                         <img src="assets/camavel.svg" alt="Camavel logo" width="84" height="96" loading="lazy" />
                       </div>
@@ -2310,6 +2312,7 @@
                   <a class="half half-hask" href="https://georgebuilds.github.io/haskavel/" target="_blank" rel="noopener" data-framework="haskavel">
                     <div>
                       <span class="fw-kicker hask" data-i18n="fw.haskavel.kicker">haskell · sibling</span>
+                      <!-- status:haskavel --><!-- /status -->
                       <div class="fw-logo-stage hask">
                         <img src="assets/haskavel.svg" alt="Haskavel logo" width="96" height="76" loading="lazy" />
                       </div>
@@ -2353,6 +2356,7 @@
                   <svg class="carlos-rule" viewBox="0 0 96 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
                     <path d="M2 5 Q12 1 24 4 T48 4 T72 4 T94 4" />
                   </svg>
+                  <!-- status:carlos --><!-- /status -->
                   <p class="carlos-tagline" data-i18n="carlos.tagline">the most committed coding agent.</p>
                   <p class="carlos-blurb" data-i18n="carlos.blurb">a pure-go tui agent. single binary, no cgo. frames keep work tidy, memory lives in plain markdown, sub-agents do the heavy lifting. runs on macos and linux.</p>
                   <a class="carlos-cta" href="https://georgebuilds.github.io/carlos/" target="_blank" rel="noopener">
@@ -2404,7 +2408,7 @@
                 <img class="tool-icon" src="assets/anneal.svg" alt="anneal mark" loading="lazy" />
                 <div class="tool-main">
                   <div class="tool-row">
-                    <span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span>
+                    <!-- status:anneal --><span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span><!-- /status -->
                     <h3 class="tool-name">anneal</h3>
                     <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
                   </div>
@@ -2416,7 +2420,7 @@
                 <img class="tool-icon" src="assets/degu.png" alt="degu mascot" loading="lazy" />
                 <div class="tool-main">
                   <div class="tool-row">
-                    <span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span>
+                    <!-- status:degu --><span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span><!-- /status -->
                     <h3 class="tool-name">degu</h3>
                     <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
                   </div>
@@ -2424,11 +2428,11 @@
                 </div>
               </a>
 
-              <a class="tool-card is-archived streaming t3" href="https://georgebuilds.github.io/kalos/" target="_blank" rel="noopener" data-tool="kalos" aria-haspopup="dialog">
+              <a class="tool-card streaming t3" href="https://georgebuilds.github.io/kalos/" target="_blank" rel="noopener" data-tool="kalos" aria-haspopup="dialog">
                 <img class="tool-icon" src="assets/kalos.png" alt="kalos mascot" loading="lazy" />
                 <div class="tool-main">
                   <div class="tool-row">
-                    <span class="tool-status status-archived"><span class="dot"></span><span data-i18n="tool.status.archived">archived</span></span>
+                    <!-- status:kalos --><span class="tool-status status-inbound"><span class="dot"></span><span data-i18n="tool.status.inbound">inbound</span></span><!-- /status -->
                     <h3 class="tool-name">kalos</h3>
                     <span class="btn tool-launch" data-i18n="tool.launch.open">open ↗</span>
                   </div>
@@ -2443,7 +2447,7 @@
                 </div>
                 <div class="tool-main">
                   <div class="tool-row">
-                    <span class="tool-status status-inbound"><span class="dot"></span><span data-i18n="tool.status.inbound">inbound</span></span>
+                    <!-- status:kino --><span class="tool-status status-inbound"><span class="dot"></span><span data-i18n="tool.status.inbound">inbound</span></span><!-- /status -->
                     <h3 class="tool-name">kino</h3>
                     <span class="btn tool-launch" data-i18n="tool.launch.open">open ↗</span>
                   </div>
@@ -2455,7 +2459,7 @@
                 <img class="tool-icon" src="assets/packrat.svg" alt="packrat mascot" loading="lazy" />
                 <div class="tool-main">
                   <div class="tool-row">
-                    <span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span>
+                    <!-- status:packrat --><span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span><!-- /status -->
                     <h3 class="tool-name">packrat</h3>
                     <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
                   </div>
@@ -2467,7 +2471,7 @@
                 <img class="tool-icon" src="assets/knopher.svg" alt="knopher mark" loading="lazy" />
                 <div class="tool-main">
                   <div class="tool-row">
-                    <span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span>
+                    <!-- status:knopher --><span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span><!-- /status -->
                     <h3 class="tool-name">knopher</h3>
                     <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
                   </div>
@@ -2475,15 +2479,15 @@
                 </div>
               </a>
 
-              <a class="tool-card is-archived streaming t7" href="https://github.com/georgebuilds/wrangle" target="_blank" rel="noopener" data-tool="wrangle" aria-haspopup="dialog">
+              <a class="tool-card streaming t7" href="https://github.com/georgebuilds/wrangle" target="_blank" rel="noopener" data-tool="wrangle" aria-haspopup="dialog">
                 <img class="tool-icon" src="assets/wrangle.svg" alt="wrangle mark" loading="lazy" />
                 <div class="tool-main">
                   <div class="tool-row">
-                    <span class="tool-status status-archived"><span class="dot"></span><span data-i18n="tool.status.archived">archived</span></span>
+                    <!-- status:wrangle --><!-- /status -->
                     <h3 class="tool-name">wrangle</h3>
                     <span class="btn tool-launch" data-i18n="pkg.launch.repo">repo ↗</span>
                   </div>
-                  <p class="tool-tag" data-i18n-html="tool.wrangle.tag">archived — legacy multi-harness skill for routing claude code, codex, and antigravity through existing subscriptions.</p>
+                  <p class="tool-tag" data-i18n-html="tool.wrangle.tag">legacy multi-harness skill for routing claude code, codex, and antigravity through existing subscriptions.</p>
                 </div>
               </a>
 
@@ -2503,7 +2507,7 @@
                 <img class="tool-icon" src="assets/livewire-molecule.svg" alt="livewire-molecule icon" loading="lazy" />
                 <div class="tool-main">
                   <div class="tool-row">
-                    <span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.published">published</span></span>
+                    <!-- status:livewire-molecule --><span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.published">published</span></span><!-- /status -->
                     <h3 class="tool-name">livewire-molecule</h3>
                     <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
                   </div>
@@ -2527,7 +2531,7 @@
                 <img class="tool-icon" src="assets/llm-arena.svg" alt="llm arena icon" loading="lazy" />
                 <div class="tool-main">
                   <div class="tool-row">
-                    <span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span>
+                    <!-- status:llm-arena --><span class="tool-status status-deployed"><span class="dot"></span><span data-i18n="tool.status.deployed">deployed</span></span><!-- /status -->
                     <h3 class="tool-name">llm arena</h3>
                     <span class="btn primary tool-launch" data-i18n="tool.launch.open">open ↗</span>
                   </div>
@@ -2849,10 +2853,10 @@
             'tool.knopher.desc':
               'search, read, traverse, and validate Open Knowledge Format (OKF v0.3) Markdown knowledge bundles straight from disk — no daemon, config file, or prebuilt index. ships <code>knopher</code> and <code>knp</code> (v0.2.0) with repeatable <code>--root</code> multi-root search via Homebrew or <code>go install</code>.',
             'tool.wrangle.tag':
-              'archived — legacy multi-harness skill for routing claude code, codex, and antigravity through existing subscriptions.',
-            'tool.wrangle.tagline': 'archived multi-harness routing skill for coding agents.',
+              'legacy multi-harness skill for routing claude code, codex, and antigravity through existing subscriptions.',
+            'tool.wrangle.tagline': 'legacy multi-harness routing skill for coding agents.',
             'tool.wrangle.desc':
-              'legacy Python stdlib skill and Claude Code plugin for delegating second opinions and comparisons across Claude Code, Codex, and Antigravity (<code>agy</code>) using existing subscriptions without paid API fallbacks. kept on GitHub as an archived reference.',
+              'legacy Python stdlib skill and Claude Code plugin for delegating second opinions and comparisons across Claude Code, Codex, and Antigravity (<code>agy</code>) using existing subscriptions without paid API fallbacks.',
             'tool.modal.launch': 'launch ↗',
             'tool.modal.preview': 'preview ↗',
             'tool.modal.repo': 'repo ↗',
@@ -2967,10 +2971,10 @@
             'tool.knopher.desc':
               'busca, lee, recorre y valida paquetes de conocimiento Markdown en formato Open Knowledge Format (OKF v0.3) directo del disco — sin demonio, archivo de configuración ni índice previo. instala <code>knopher</code> y <code>knp</code> (v0.2.0) con búsqueda multi-raíz <code>--root</code> vía Homebrew o <code>go install</code>.',
             'tool.wrangle.tag':
-              'archivado — skill heredado para enrutar claude code, codex y antigravity usando suscripciones existentes.',
-            'tool.wrangle.tagline': 'skill archivado de enrutamiento multi-harness para agentes.',
+              'skill heredado para enrutar claude code, codex y antigravity usando suscripciones existentes.',
+            'tool.wrangle.tagline': 'skill heredado de enrutamiento multi-harness para agentes.',
             'tool.wrangle.desc':
-              'skill heredado en Python (solo stdlib) y plugin de Claude Code para pedir segundas opiniones y comparaciones entre Claude Code, Codex y Antigravity (<code>agy</code>) mediante suscripciones existentes sin recurrir a APIs de pago. conservado en GitHub como archivo histórico.',
+              'skill heredado en Python (solo stdlib) y plugin de Claude Code para pedir segundas opiniones y comparaciones entre Claude Code, Codex y Antigravity (<code>agy</code>) mediante suscripciones existentes sin recurrir a APIs de pago.',
             'tool.modal.launch': 'iniciar ↗',
             'tool.modal.preview': 'vista previa ↗',
             'tool.modal.repo': 'repo ↗',
@@ -3503,7 +3507,6 @@
           descKey: 'tool.degu.desc',
           stack: ['Preact 10', 'TypeScript', 'Vite 8', 'Tailwind v4', 'Go 1.25', 'SQLite', 'Wails v2', 'ffmpeg.wasm'],
           license: 'AGPL-3.0',
-          status: { labelKey: 'tool.status.deployed', kind: 'green' },
           repo: { label: 'github.com/georgebuilds/degu', href: 'https://github.com/georgebuilds/degu' },
           launch: { labelKey: 'tool.modal.launch', href: 'https://georgebuilds.github.io/degu/' },
         },
@@ -3518,7 +3521,6 @@
           descKey: 'tool.kalos.desc',
           stack: ['Node 22', 'TypeScript', 'Hono', 'better-sqlite3', 'Claude Code', 'GitHub App', 'MCP', 'Docker'],
           license: 'MIT',
-          status: { labelKey: 'tool.status.archived', kind: 'muted' },
           repo: { label: 'github.com/georgebuilds/kalos', href: 'https://github.com/georgebuilds/kalos' },
           launch: { labelKey: 'tool.modal.preview', href: 'https://georgebuilds.github.io/kalos/' },
         },
@@ -3532,7 +3534,6 @@
           descKey: 'tool.kino.desc',
           stack: ['Go 1.25', 'Wails v2', 'Vue 3', 'TypeScript', 'Vite', 'Tailwind v4', 'SQLite'],
           license: 'AGPL-3.0',
-          status: { labelKey: 'tool.status.inbound', kind: 'amber' },
           repo: { label: 'github.com/georgebuilds/kino', href: 'https://github.com/georgebuilds/kino' },
           launch: { labelKey: 'tool.modal.preview', href: 'https://georgebuilds.github.io/kino/' },
         },
@@ -3546,7 +3547,6 @@
           descKey: 'tool.llmarena.desc',
           stack: ['Nuxt 3', 'Vue 3', 'TypeScript', 'Tailwind v3', 'Pinia', 'VueUse', 'OpenRouter'],
           license: 'MIT',
-          status: { labelKey: 'tool.status.deployed', kind: 'green' },
           repo: { label: 'github.com/georgebuilds/llm-arena', href: 'https://github.com/georgebuilds/llm-arena' },
           launch: { labelKey: 'tool.modal.launch', href: 'https://georgebuilds.github.io/llm-arena/' },
         },
@@ -3560,7 +3560,6 @@
           descKey: 'tool.packrat.desc',
           stack: ['Go 1.26+', 'Bubbletea', 'Lipgloss', 'SQLite', 'IPFS'],
           license: 'MIT',
-          status: { labelKey: 'tool.status.deployed', kind: 'green' },
           repo: { label: 'github.com/georgebuilds/packrat', href: 'https://github.com/georgebuilds/packrat' },
           launch: { labelKey: 'tool.modal.launch', href: 'https://georgebuilds.github.io/packrat/' },
         },
@@ -3574,7 +3573,6 @@
           descKey: 'tool.anneal.desc',
           stack: ['Go 1.22+', 'WebGPU', 'WASM', 'WGSL'],
           license: 'AGPL-3.0',
-          status: { labelKey: 'tool.status.deployed', kind: 'green' },
           repo: { label: 'github.com/georgebuilds/anneal', href: 'https://github.com/georgebuilds/anneal' },
           launch: { labelKey: 'tool.modal.launch', href: 'https://georgebuilds.github.io/anneal/' },
         },
@@ -3588,7 +3586,6 @@
           descKey: 'tool.knopher.desc',
           stack: ['Go 1.27+', 'Zero Deps', 'CGO_ENABLED=0', 'OKF v0.3', 'BM25F', 'Multi-Root'],
           license: 'MIT',
-          status: { labelKey: 'tool.status.deployed', kind: 'green' },
           repo: { label: 'github.com/georgebuilds/knopher', href: 'https://github.com/georgebuilds/knopher' },
           launch: { labelKey: 'tool.modal.launch', href: 'https://georgebuilds.github.io/knopher/' },
         },
@@ -3600,13 +3597,19 @@
           portraitLabel: 'wrangle',
           taglineKey: 'tool.wrangle.tagline',
           descKey: 'tool.wrangle.desc',
-          stack: ['Python 3.9+', 'Stdlib Only', 'Claude Code', 'Codex', 'Antigravity', 'Archived'],
+          stack: ['Python 3.9+', 'Stdlib Only', 'Claude Code', 'Codex', 'Antigravity'],
           license: 'MIT',
-          status: { labelKey: 'tool.status.archived', kind: 'muted' },
           repo: { label: 'github.com/georgebuilds/wrangle', href: 'https://github.com/georgebuilds/wrangle' },
           launch: { labelKey: 'tool.modal.repo', href: 'https://github.com/georgebuilds/wrangle' },
         },
       };
+
+      const projectStatus = (key) =>
+        document.querySelector(`[data-tool="${key}"] .tool-status [data-i18n]`)?.dataset.i18n;
+
+      const terminalArchive = (key) => projectStatus(key) === 'tool.status.archived'
+        ? `  <span class="dim">[${i18n.t('tool.status.archived')}]</span>`
+        : '';
 
       const populateToolModal = (key) => {
         const t = TOOLS_DATA[key];
@@ -3626,11 +3629,18 @@
         repo.textContent = t.repo.label;
         repo.href = t.repo.href;
         const chip = document.getElementById('tool-modal-status-chip');
-        chip.querySelector('.dot').className = 'dot ' + t.status.kind;
-        chip.querySelector('.status-label').textContent = i18n.t(t.status.labelKey);
-        chip.classList.toggle('green-fg', t.status.kind === 'green');
-        chip.classList.toggle('amber-fg', t.status.kind === 'amber');
-        chip.classList.toggle('muted-fg', t.status.kind === 'muted');
+        const statusKey = projectStatus(key);
+        chip.hidden = !statusKey;
+        const kind = {
+          'tool.status.deployed': 'green',
+          'tool.status.inbound': 'amber',
+          'tool.status.archived': 'muted',
+        }[statusKey];
+        chip.querySelector('.dot').className = kind ? 'dot ' + kind : 'dot';
+        chip.querySelector('.status-label').textContent = statusKey ? i18n.t(statusKey) : '';
+        chip.classList.toggle('green-fg', kind === 'green');
+        chip.classList.toggle('amber-fg', kind === 'amber');
+        chip.classList.toggle('muted-fg', kind === 'muted');
         const stackEl = document.getElementById('tool-modal-stack');
         stackEl.innerHTML = t.stack
           .map((s) => `<span class="chip">${s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])}</span>`)
@@ -3938,8 +3948,8 @@
           desc: 'list tools',
           run: () => {
             print(
-              `drwxr-xr-x  degu     ${link('https://georgebuilds.github.io/degu/', 'georgebuilds.github.io/degu')}\n` +
-                `drwxr-xr-x  kalos    ${link('https://georgebuilds.github.io/kalos/', 'georgebuilds.github.io/kalos')}  <span class="dim">[archived]</span>`,
+              `drwxr-xr-x  degu     ${link('https://georgebuilds.github.io/degu/', 'georgebuilds.github.io/degu')}${terminalArchive('degu')}\n` +
+                `drwxr-xr-x  kalos    ${link('https://georgebuilds.github.io/kalos/', 'georgebuilds.github.io/kalos')}${terminalArchive('kalos')}`,
               'out', { gap: true }
             );
           },
@@ -3951,7 +3961,7 @@
             const t = (args[0] || '').toLowerCase();
             if (t === 'degu') {
               print(
-                `# degu\n` +
+                `# degu${terminalArchive('degu')}\n` +
                   `a media browser that lives with your media. drop it on a usb or external\n` +
                   `ssd; plug into another computer and your tags, loops, and thumbnails\n` +
                   `come along. nothing in the cloud.\n\n` +
@@ -3960,7 +3970,7 @@
               );
             } else if (t === 'kalos') {
               print(
-                `# kalos  <span class="dim">[archived]</span>\n` +
+                `# kalos${terminalArchive('kalos')}\n` +
                   `a self-hosted coding agent. dispatch a task to kalos with claude or\n` +
                   `openclaw; it clones, codes, and opens the pr. bring your own llm key.\n` +
                   `runs anywhere bun does.\n\n` +
