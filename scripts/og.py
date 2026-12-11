@@ -260,7 +260,7 @@ def main():
         print(f"Warning: illustration not found: {e}")
 
     # bottom-right meta
-    meta_text = "live: degu · inbound: kalos"
+    meta_text = "live: degu · archived: kalos"
     meta_w = draw.textlength(meta_text, font=f_meta)
     draw.text((W - 80 - meta_w, H - 64), meta_text, font=f_meta, fill=SOFT)
 

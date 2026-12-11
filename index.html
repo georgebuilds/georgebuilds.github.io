@@ -2424,11 +2424,11 @@
                 </div>
               </a>
 
-              <a class="tool-card streaming t3" href="https://georgebuilds.github.io/kalos/" target="_blank" rel="noopener" data-tool="kalos" aria-haspopup="dialog">
+              <a class="tool-card is-archived streaming t3" href="https://georgebuilds.github.io/kalos/" target="_blank" rel="noopener" data-tool="kalos" aria-haspopup="dialog">
                 <img class="tool-icon" src="assets/kalos.png" alt="kalos mascot" loading="lazy" />
                 <div class="tool-main">
                   <div class="tool-row">
-                    <span class="tool-status status-inbound"><span class="dot"></span><span data-i18n="tool.status.inbound">inbound</span></span>
+                    <span class="tool-status status-archived"><span class="dot"></span><span data-i18n="tool.status.archived">archived</span></span>
                     <h3 class="tool-name">kalos</h3>
                     <span class="btn tool-launch" data-i18n="tool.launch.open">open ↗</span>
                   </div>
@@ -3518,7 +3518,7 @@
           descKey: 'tool.kalos.desc',
           stack: ['Node 22', 'TypeScript', 'Hono', 'better-sqlite3', 'Claude Code', 'GitHub App', 'MCP', 'Docker'],
           license: 'MIT',
-          status: { labelKey: 'tool.status.inbound', kind: 'amber' },
+          status: { labelKey: 'tool.status.archived', kind: 'muted' },
           repo: { label: 'github.com/georgebuilds/kalos', href: 'https://github.com/georgebuilds/kalos' },
           launch: { labelKey: 'tool.modal.preview', href: 'https://georgebuilds.github.io/kalos/' },
         },
@@ -3939,7 +3939,7 @@
           run: () => {
             print(
               `drwxr-xr-x  degu     ${link('https://georgebuilds.github.io/degu/', 'georgebuilds.github.io/degu')}\n` +
-                `drwxr-xr-x  kalos    ${link('https://georgebuilds.github.io/kalos/', 'georgebuilds.github.io/kalos')}  <span class="dim">[inbound]</span>`,
+                `drwxr-xr-x  kalos    ${link('https://georgebuilds.github.io/kalos/', 'georgebuilds.github.io/kalos')}  <span class="dim">[archived]</span>`,
               'out', { gap: true }
             );
           },
@@ -3960,7 +3960,7 @@
               );
             } else if (t === 'kalos') {
               print(
-                `# kalos  <span class="dim">[inbound]</span>\n` +
+                `# kalos  <span class="dim">[archived]</span>\n` +
                   `a self-hosted coding agent. dispatch a task to kalos with claude or\n` +
                   `openclaw; it clones, codes, and opens the pr. bring your own llm key.\n` +
                   `runs anywhere bun does.\n\n` +
