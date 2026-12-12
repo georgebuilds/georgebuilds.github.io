@@ -5,6 +5,7 @@ import json
 import re
 import subprocess
 import time
+from html.parser import HTMLParser
 from pathlib import Path
 
 
@@ -15,6 +16,34 @@ BADGE = (
 BADGE_SLOT = re.compile(r"<!-- status:([\w-]+) -->(.*?)<!-- /status -->")
 PROJECT = re.compile(r"^### .+\n(?:(?!^#)[^\n]*\n)*", re.MULTILINE)
 REPO = re.compile(r"^- \*\*Repo:\*\* https://github\.com/([\w.-]+/([\w.-]+))$", re.MULTILINE)
+
+
+class StatusSlots(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.projects = []
+        self.slugs = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in ("a", "div"):
+            return
+        attrs = dict(attrs)
+        project = attrs.get("data-tool") or attrs.get("data-framework") or attrs.get("data-archive-project")
+        self.projects.append((tag, project))
+
+    def handle_endtag(self, tag):
+        if tag in ("a", "div") and self.projects and self.projects[-1][0] == tag:
+            self.projects.pop()
+
+    def handle_comment(self, data):
+        marker = re.fullmatch(r" status:([\w-]+) ", data)
+        if not marker:
+            return
+        slug = marker[1]
+        owner = next((project for _, project in reversed(self.projects) if project), None)
+        if slug != owner:
+            raise ValueError(f"Homepage status slot {slug} belongs to project {owner}")
+        self.slugs.append(slug)
 
 
 def projects(notes):
@@ -57,8 +86,11 @@ def render(site, lookup=github_archived):
     html = homepage.read_text(encoding="utf-8")
     notes = summary.read_text(encoding="utf-8")
     repos = projects(notes)
+    slot_owners = StatusSlots()
+    slot_owners.feed(html)
+    slot_owners.close()
     slots = BADGE_SLOT.findall(html)
-    if not repos or sorted(slug for slug, _ in slots) != sorted(repos):
+    if not repos or sorted(slug for slug, _ in slots) != sorted(repos) or sorted(slot_owners.slugs) != sorted(repos):
         raise ValueError("Homepage status slots must match the curated repository entries in llms.txt")
 
     # Resolve the entire snapshot before writing anything. Failed builds leave the
