@@ -2836,7 +2836,8 @@
             'tool.llmarena.tag': 'pit two LLMs against each other — pick models, assign masks, let them spar.',
             'tool.llmarena.tagline': 'a combat arena for language models.',
             'tool.llmarena.desc':
-              'pick two models, assign each a persona mask (adversary, scholar, trickster...), drop in a prompt, and watch them spar. judge the bout on clarity, wit, rigor, and more.',
+              'pick two models, assign each a persona mask (adversary, scholar, trickster...), drop in a prompt, and watch them spar. judge the bout on clarity, wit, rigor, and more. the source code is public.',
+            'tool.llmarena.license': 'none declared',
             'tool.anneal.tag':
               'a go tensor compiler — autodiff and optimization as compiler passes over one immutable uop ir. trains on real gpu via webgpu.',
             'tool.anneal.tagline': 'a Go tensor compiler.',
@@ -2954,7 +2955,8 @@
             'tool.llmarena.tag': 'enfrenta a dos LLMs entre sí — elige modelos, asigna máscaras, déjalos pelear.',
             'tool.llmarena.tagline': 'una arena de combate para modelos de lenguaje.',
             'tool.llmarena.desc':
-              'elige dos modelos, asigna a cada uno una máscara de personaje (adversario, erudito, embaucador...), lanza un prompt y mira cómo se enfrentan. juzga el combate por claridad, ingenio, rigor y más.',
+              'elige dos modelos, asigna a cada uno una máscara de personaje (adversario, erudito, embaucador...), lanza un prompt y mira cómo se enfrentan. juzga el combate por claridad, ingenio, rigor y más. el código fuente es público.',
+            'tool.llmarena.license': 'sin licencia declarada',
             'tool.anneal.tag':
               'un compilador de tensores en go — autodiff y optimización como pasadas del compilador sobre una ir inmutable. entrena en gpu real vía webgpu.',
             'tool.anneal.tagline': 'un compilador de tensores en Go.',
@@ -3560,7 +3562,7 @@
           taglineKey: 'tool.llmarena.tagline',
           descKey: 'tool.llmarena.desc',
           stack: ['Nuxt 3', 'Vue 3', 'TypeScript', 'Tailwind v3', 'Pinia', 'VueUse', 'OpenRouter'],
-          license: 'MIT',
+          licenseKey: 'tool.llmarena.license',
           repo: { label: 'github.com/georgebuilds/llm-arena', href: 'https://github.com/georgebuilds/llm-arena' },
           launch: { labelKey: 'tool.modal.launch', href: 'https://georgebuilds.github.io/llm-arena/' },
         },
@@ -3638,7 +3640,7 @@
         document.getElementById('tool-modal-tagline').textContent = i18n.t(t.taglineKey);
         // desc is trusted markup (see TOOLS_DATA comments)
         document.getElementById('tool-modal-desc').innerHTML = i18n.t(t.descKey);
-        document.getElementById('tool-modal-license').textContent = t.license;
+        document.getElementById('tool-modal-license').textContent = t.licenseKey ? i18n.t(t.licenseKey) : t.license;
         const repo = document.getElementById('tool-modal-repo');
         repo.textContent = t.repo.label;
         repo.href = t.repo.href;
