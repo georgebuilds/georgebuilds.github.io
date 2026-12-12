@@ -100,6 +100,7 @@ George's professional focus is the practical engineering of AI agents and LLM-po
 ### llm-arena — combat arena for language models
 - **What it is:** A browser-based arena that pits two language models against each other in structured exchanges. Pick models via OpenRouter, assign persona masks (adversary, scholar, trickster, and more), drop in a prompt, and judge the bout on clarity, wit, and rigor.
 - **Stack:** Nuxt 3, Vue 3, TypeScript, Tailwind CSS, Pinia, VueUse, OpenRouter.
+- **Source:** Public repository with no license declared.
 - **Repo:** https://github.com/georgebuilds/llm-arena
 - **Live:** https://georgebuilds.github.io/llm-arena/
 
