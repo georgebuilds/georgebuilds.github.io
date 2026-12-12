@@ -3,8 +3,7 @@
 
 Output: assets/og.png (1200x630, the OG/Twitter standard).
 On-brand with the site: night-sky gradient, faint stars, corner brackets,
-amber accent, kalos + degu illustrations. Career positioning emphasizes
-agentic systems / AI workflow / LLM wrangling.
+amber accent, and Carlos and Degu illustrations.
 """
 
 import os
@@ -141,8 +140,8 @@ def try_font(paths_with_index, size):
 
 
 # Menlo.ttc indexing on macOS: 0=Regular, 1=Bold, 2=Italic, 3=BoldItalic
-MENLO_REG = [("/System/Library/Fonts/Menlo.ttc", 0), "/System/Library/Fonts/Monaco.ttf", "/System/Library/Fonts/Supplemental/Andale Mono.ttf"]
-MENLO_BOLD = [("/System/Library/Fonts/Menlo.ttc", 1), "/System/Library/Fonts/Supplemental/Courier New Bold.ttf"]
+MONO_REG = [("/System/Library/Fonts/Menlo.ttc", 0), "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"]
+MONO_BOLD = [("/System/Library/Fonts/Menlo.ttc", 1), "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"]
 
 
 def main():
@@ -162,13 +161,12 @@ def main():
     draw_corner_bracket(draw, W - margin, H - margin, -1, -1, blen, bthick, bcolor)
 
     # === fonts ===
-    f_brand = try_font(MENLO_BOLD, 96)
-    f_role = try_font(MENLO_BOLD, 28)
-    f_tag_big = try_font(MENLO_BOLD, 44)
-    f_tag_med = try_font(MENLO_REG, 26)
-    f_small = try_font(MENLO_REG, 20)
-    f_url = try_font(MENLO_BOLD, 22)
-    f_meta = try_font(MENLO_REG, 16)
+    f_brand = try_font(MONO_BOLD, 96)
+    f_role = try_font(MONO_BOLD, 28)
+    f_tag_big = try_font(MONO_BOLD, 37)
+    f_small = try_font(MONO_REG, 20)
+    f_url = try_font(MONO_BOLD, 22)
+    f_meta = try_font(MONO_REG, 16)
 
     # === LEFT SIDE: text ===
     text_x = 80
@@ -179,27 +177,25 @@ def main():
     draw.text((text_x + brand_w, brand_y), ".", font=f_brand, fill=AMBER)
 
     # rule line under brand
-    rule_y = brand_y + 102
+    rule_y = brand_y + 116
     draw.rectangle([text_x, rule_y, text_x + 60, rule_y + 3], fill=AMBER)
 
     # role / subtitle line
     role_y = rule_y + 18
-    draw.text((text_x, role_y), "GEORGE BUILDS", font=f_role, fill=BONE)
-    george_w = draw.textlength("GEORGE BUILDS", font=f_role)
-    draw.text((text_x + george_w + 14, role_y + 4), "/  AGENT WRANGLER", font=f_small, fill=AMBER)
+    draw.text((text_x, role_y), "INDEPENDENT SOFTWARE STUDIO", font=f_role, fill=AMBER)
 
     # primary tagline — three short lines, no overlap with right-side illustrations
     tag_y = role_y + 52
     line_h = 50
-    draw.text((text_x, tag_y),                  "agentic systems",   font=f_tag_big, fill=BONE)
-    draw.text((text_x, tag_y +  line_h),        "llm workflows",     font=f_tag_big, fill=BONE)
-    draw.text((text_x, tag_y +  line_h * 2),    "ai infrastructure", font=f_tag_big, fill=BONE)
+    draw.text((text_x, tag_y), "local-first apps", font=f_tag_big, fill=BONE)
+    draw.text((text_x, tag_y + line_h), "developer tools", font=f_tag_big, fill=BONE)
+    draw.text((text_x, tag_y + line_h * 2), "open-source frameworks", font=f_tag_big, fill=BONE)
 
     # tool list (bottom-left)
     list_y = tag_y + line_h * 3 + 18
     items = [
         ("degu",   "drive-resident media browser"),
-        ("kalos",  "self-hosted coding agent · ships prs"),
+        ("carlos", "terminal coding agent"),
     ]
     for i, (name, tag) in enumerate(items):
         y = list_y + i * 24
@@ -211,9 +207,9 @@ def main():
     url_y = H - 56
     draw.text((text_x, url_y), "georgebuilds.com", font=f_url, fill=BONE)
 
-    # === RIGHT SIDE: kalos + degu illustrations ===
+    # === RIGHT SIDE: Carlos and Degu illustrations ===
     try:
-        kalos = Image.open(os.path.join(ASSETS, "kalos.png")).convert("RGBA")
+        carlos = Image.open(os.path.join(ASSETS, "carlos.png")).convert("RGBA")
         degu = Image.open(os.path.join(ASSETS, "degu.png")).convert("RGBA")
 
         # target height — sized so they sit clear of the left-side text column
@@ -222,17 +218,17 @@ def main():
         def fit_h(im, h):
             return im.resize((max(1, int(im.width * h / im.height)), h), Image.LANCZOS)
 
-        kalos_r = fit_h(kalos, icon_h)
+        carlos_r = fit_h(carlos, icon_h)
         degu_r = fit_h(degu, icon_h)
 
         # right side, slightly overlapping for compositional interest
         right_margin = 70
         gap = -32  # negative = overlap
-        # kalos in front (right), degu behind (left, slightly higher)
-        kalos_x = W - right_margin - kalos_r.width
-        kalos_y = (H - icon_h) // 2 + 10
-        degu_x = kalos_x - degu_r.width - gap
-        degu_y = kalos_y - 30
+        # Carlos in front (right), Degu behind (left, slightly higher)
+        carlos_x = W - right_margin - carlos_r.width
+        carlos_y = (H - icon_h) // 2 + 10
+        degu_x = carlos_x - degu_r.width - gap
+        degu_y = carlos_y - 30
 
         # cast a soft shadow under each card
         def shadow(im, offset=(8, 12), blur=14, alpha=140):
@@ -244,17 +240,17 @@ def main():
 
         sh1 = shadow(degu_r)
         img.alpha_composite(sh1, (degu_x - 30 + 8, degu_y - 30 + 12))
-        sh2 = shadow(kalos_r)
-        img.alpha_composite(sh2, (kalos_x - 30 + 8, kalos_y - 30 + 12))
+        sh2 = shadow(carlos_r)
+        img.alpha_composite(sh2, (carlos_x - 30 + 8, carlos_y - 30 + 12))
 
         img.alpha_composite(degu_r, (degu_x, degu_y))
-        img.alpha_composite(kalos_r, (kalos_x, kalos_y))
+        img.alpha_composite(carlos_r, (carlos_x, carlos_y))
 
         # tiny labels under each
         label_font = f_meta
         d2 = ImageDraw.Draw(img, "RGBA")
         d2.text((degu_x + degu_r.width // 2 - 18, degu_y + degu_r.height + 6), "DEGU", font=label_font, fill=MUTED)
-        d2.text((kalos_x + kalos_r.width // 2 - 24, kalos_y + kalos_r.height + 6), "KALOS", font=label_font, fill=MUTED)
+        d2.text((carlos_x + carlos_r.width // 2 - 28, carlos_y + carlos_r.height + 6), "CARLOS", font=label_font, fill=MUTED)
 
     except FileNotFoundError as e:
         print(f"Warning: illustration not found: {e}")

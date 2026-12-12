@@ -1,7 +1,7 @@
 {
-  "name": "georgebuilds — George Fernandez",
+  "name": "George Builds",
   "short_name": "georgebuilds",
-  "description": "George Fernandez — Senior Software Engineer & Agent Wrangler. Building agentic systems, LLM workflows, and AI infrastructure.",
+  "description": "George Builds makes local-first apps, developer tools, and open-source frameworks. An independent software studio led by George Fernandez.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
