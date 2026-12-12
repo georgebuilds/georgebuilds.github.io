@@ -2,75 +2,75 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://georgebuilds.com/</loc>
+    <loc>https://georgebuilds.github.io/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://georgebuilds.com/assets/og.png</image:loc>
+      <image:loc>https://georgebuilds.github.io/assets/og.png</image:loc>
       <image:title>georgebuilds — agentic systems, LLM workflows, AI infrastructure</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://georgebuilds.com/degu/</loc>
+    <loc>https://georgebuilds.github.io/degu/</loc>
     <lastmod>2026-05-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://georgebuilds.com/degu/apple-touch-icon.png</image:loc>
+      <image:loc>https://georgebuilds.github.io/degu/apple-touch-icon.png</image:loc>
       <image:title>degu — local-first media browser</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://georgebuilds.com/kalos/</loc>
+    <loc>https://georgebuilds.github.io/kalos/</loc>
     <lastmod>2026-05-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://georgebuilds.com/kalos/favicon.svg</image:loc>
+      <image:loc>https://georgebuilds.github.io/kalos/favicon.svg</image:loc>
       <image:title>kalos — self-hosted coding agent</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://georgebuilds.com/carlos/</loc>
+    <loc>https://georgebuilds.github.io/carlos/</loc>
     <lastmod>2026-06-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://georgebuilds.com/carlos/branding/carlos-portrait.png</image:loc>
+      <image:loc>https://georgebuilds.github.io/carlos/branding/carlos-portrait.png</image:loc>
       <image:title>carlos — pure-Go TUI agent</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://georgebuilds.com/knopher/</loc>
+    <loc>https://georgebuilds.github.io/knopher/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://georgebuilds.com/knopher/og.png</image:loc>
+      <image:loc>https://georgebuilds.github.io/knopher/og.png</image:loc>
       <image:title>knopher — Go CLI for OKF v0.3 markdown wikis</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://georgebuilds.com/haskavel/</loc>
+    <loc>https://georgebuilds.github.io/haskavel/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://georgebuilds.com/camavel/</loc>
+    <loc>https://georgebuilds.github.io/camavel/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://georgebuilds.com/packrat/</loc>
+    <loc>https://georgebuilds.github.io/packrat/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://georgebuilds.com/livewire-molecule/</loc>
+    <loc>https://georgebuilds.github.io/livewire-molecule/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

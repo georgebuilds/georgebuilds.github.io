@@ -4,4 +4,4 @@
 Contact: mailto:george@georgebuilds.com
 Expires: 2027-05-06T00:00:00Z
 Preferred-Languages: en
-Canonical: https://georgebuilds.com/.well-known/security.txt
+Canonical: https://georgebuilds.github.io/.well-known/security.txt

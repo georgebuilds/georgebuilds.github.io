@@ -27,6 +27,9 @@ jobs:
       - name: test archive status rendering
         run: python3 -B -m unittest discover -s scripts -p 'test_*.py'
 
+      - name: test homepage behavior
+        run: node --test scripts/test_homepage.cjs
+
       - name: sync archive status from GitHub
         env:
           GH_TOKEN: ${{ github.token }}

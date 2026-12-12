@@ -1,4 +1,4 @@
-# georgebuilds.com — open to AI crawlers and search engines.
+# georgebuilds.github.io — open to AI crawlers and search engines.
 # Want to be discovered, indexed, and cited.
 
 User-agent: *
@@ -51,4 +51,4 @@ Allow: /
 User-agent: Diffbot
 Allow: /
 
-Sitemap: https://georgebuilds.com/sitemap.xml
+Sitemap: https://georgebuilds.github.io/sitemap.xml

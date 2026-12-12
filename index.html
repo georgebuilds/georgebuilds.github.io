@@ -2348,7 +2348,7 @@
                 <svg class="carlos-cloud" viewBox="0 0 120 50" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M14 36 Q6 32 10 24 Q12 16 22 18 Q26 8 38 12 Q46 4 58 12 Q70 6 76 18 Q88 14 92 26 Q102 26 100 36 Q92 42 80 38 Q70 46 56 40 Q44 44 32 38 Q22 42 14 36 Z" />
                 </svg>
-                <div class="carlos-content">
+                <div class="carlos-content" data-archive-project="carlos">
                   <span class="carlos-wordmark-row">
                     <span class="carlos-mark" aria-hidden="true">🧢</span>
                     <span class="carlos-wordmark">carlos</span>
@@ -2503,7 +2503,7 @@
               <span class="panel-meta"><span class="dot mint"></span><span data-i18n="panel.pkg.meta">1 published</span></span>
             </div>
             <div class="panel-body">
-              <a class="tool-card streaming t1" href="https://georgebuilds.github.io/livewire-molecule/" target="_blank" rel="noopener">
+              <a class="tool-card streaming t1" href="https://georgebuilds.github.io/livewire-molecule/" target="_blank" rel="noopener" data-archive-project="livewire-molecule">
                 <img class="tool-icon" src="assets/livewire-molecule.svg" alt="livewire-molecule icon" loading="lazy" />
                 <div class="tool-main">
                   <div class="tool-row">
@@ -3163,34 +3163,48 @@
         ];
         let last = null;
         let pollHandle = null;
+        let polling = false;
         const poll = async () => {
-          for (const url of endpoints) {
-            try {
+          if (document.hidden || polling) return;
+          polling = true;
+          try {
+            for (const url of endpoints) {
+              if (document.hidden) return;
               const ctl = new AbortController();
               const t = setTimeout(() => ctl.abort(), 4000);
-              const r = await fetch(url, {
-                method: 'POST',
-                headers: { 'content-type': 'application/json' },
-                body: JSON.stringify({ jsonrpc: '2.0', method: 'eth_blockNumber', params: [], id: 1 }),
-                signal: ctl.signal,
-              });
-              clearTimeout(t);
-              if (!r.ok) continue;
-              const j = await r.json();
-              if (!j || !j.result) continue;
-              const n = parseInt(j.result, 16);
-              if (!Number.isFinite(n) || n === last) return;
-              last = n;
-              val.textContent = fmt.format(n);
-              val.classList.remove('tick');
-              void val.offsetWidth;
-              val.classList.add('tick');
-              return;
-            } catch {}
+              try {
+                const r = await fetch(url, {
+                  method: 'POST',
+                  headers: { 'content-type': 'application/json' },
+                  body: JSON.stringify({ jsonrpc: '2.0', method: 'eth_blockNumber', params: [], id: 1 }),
+                  signal: ctl.signal,
+                });
+                if (!r.ok) continue;
+                const j = await r.json();
+                if (document.hidden) return;
+                if (typeof j?.result !== 'string' || !/^0x[\da-f]+$/i.test(j.result)) continue;
+                const n = Number(j.result);
+                if (!Number.isSafeInteger(n)) continue;
+                if (n === last) return;
+                last = n;
+                val.textContent = fmt.format(n);
+                val.classList.remove('tick');
+                void val.offsetWidth;
+                val.classList.add('tick');
+                return;
+              } catch {
+                // Try the next endpoint after a request or response-body failure.
+              } finally {
+                clearTimeout(t);
+                ctl.abort();
+              }
+            }
+          } finally {
+            polling = false;
           }
         };
         const start = () => {
-          if (pollHandle) return;
+          if (document.hidden || pollHandle) return;
           pollHandle = setInterval(poll, 12_000);
         };
         const stop = () => {
@@ -3402,8 +3416,8 @@
       const setHash = (target) => {
         if (location.hash === target) return;
         try {
-          if (history && typeof history.replaceState === 'function') {
-            history.replaceState(null, '', target || location.pathname + location.search);
+          if (typeof window.history?.replaceState === 'function') {
+            window.history.replaceState(null, '', target || location.pathname + location.search);
             return;
           }
         } catch (_) {}
@@ -4047,13 +4061,13 @@
         print(`<span class="prompt">george@station:~$</span> ${esc(line)}`, 'in');
         if (!line) return;
         const [name, ...args] = line.split(/\s+/);
-        const cmd = COMMANDS[name.toLowerCase()];
-        if (!cmd) {
-          window.passerby?.event('terminal', 'command-unknown', name.toLowerCase());
+        const command = name.toLowerCase();
+        if (!Object.prototype.hasOwnProperty.call(COMMANDS, command)) {
+          window.passerby?.event('terminal', 'command-unknown');
           return print(`command not found: ${esc(name)}. try \`help\`.`, 'err');
         }
-        window.passerby?.event('terminal', 'command', name.toLowerCase());
-        cmd.run(args);
+        window.passerby?.event('terminal', 'command', command);
+        COMMANDS[command].run(args);
       };
 
       // ===== BOOT SEQUENCE (first modal open) =====
