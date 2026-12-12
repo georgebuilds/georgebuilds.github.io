@@ -75,3 +75,24 @@ test('block polling retains its deadline through body parsing and avoids overlap
   assert.equal(deadlines.size, 0);
   assert.equal(val.textContent, '42');
 });
+
+test('block polling aborts a failed response before trying the fallback', async () => {
+  const requests = [];
+  const val = { textContent: '', classList: { add() {}, remove() {} } };
+  const context = {
+    AbortController,
+    document: { hidden: false, getElementById: () => val, addEventListener() {} },
+    setInterval: () => 1,
+    setTimeout: () => 1,
+    clearTimeout() {},
+    fetch: async (_url, options) => {
+      requests.push(options.signal);
+      if (requests.length === 1) return { ok: false };
+      return { ok: true, json: async () => ({ result: requests[0].aborted ? '0x2a' : '0x2b' }) };
+    },
+  };
+  vm.runInNewContext(section('// ===== ETH BLOCK', '// ===== UTILITIES'), context);
+  await new Promise(setImmediate);
+  assert.equal(requests.length, 2);
+  assert.equal(val.textContent, '42');
+});

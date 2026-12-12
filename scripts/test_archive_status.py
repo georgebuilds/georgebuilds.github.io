@@ -75,6 +75,18 @@ class ArchiveStatusTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "status slot"):
             render(self.site, lambda repo: self.fail(f"Unexpected lookup of {repo}"))
 
+    def test_slot_cannot_close_outside_owning_card(self):
+        html = re.sub(
+            r"(<!-- status:kalos -->.*?)<!-- /status -->(.*?</a>)",
+            lambda match: match[1] + match[2].replace("\n", "") + "<!-- /status -->",
+            self.sources["index.html"],
+            flags=re.DOTALL,
+        )
+        self.assertNotEqual(html, self.sources["index.html"])
+        (self.site / "index.html").write_text(html, encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "status slot"):
+            render(self.site, lambda repo: self.fail(f"Unexpected lookup of {repo}"))
+
     @patch("archive_status.time.sleep")
     @patch("archive_status.subprocess.check_output")
     def test_retry_then_accept_explicit_unarchive(self, request, sleep):

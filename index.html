@@ -3196,6 +3196,7 @@
                 // Try the next endpoint after a request or response-body failure.
               } finally {
                 clearTimeout(t);
+                ctl.abort();
               }
             }
           } finally {

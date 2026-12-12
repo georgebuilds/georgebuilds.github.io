@@ -23,6 +23,7 @@ class StatusSlots(HTMLParser):
         super().__init__()
         self.projects = []
         self.slugs = []
+        self.open_slot = None
 
     def handle_starttag(self, tag, attrs):
         if tag not in ("a", "div"):
@@ -37,13 +38,19 @@ class StatusSlots(HTMLParser):
 
     def handle_comment(self, data):
         marker = re.fullmatch(r" status:([\w-]+) ", data)
-        if not marker:
+        if not marker and data != " /status ":
             return
-        slug = marker[1]
-        owner = next((project for _, project in reversed(self.projects) if project), None)
-        if slug != owner:
-            raise ValueError(f"Homepage status slot {slug} belongs to project {owner}")
-        self.slugs.append(slug)
+        owner = next((entry for entry in reversed(self.projects) if entry[1]), None)
+        if marker:
+            slug = marker[1]
+            if self.open_slot or not owner or slug != owner[1]:
+                raise ValueError(f"Homepage status slot {slug} must open inside its project")
+            self.open_slot = owner
+        else:
+            if not self.open_slot or owner is not self.open_slot:
+                raise ValueError("Homepage status slot must close inside its owning project")
+            self.slugs.append(owner[1])
+            self.open_slot = None
 
 
 def projects(notes):
@@ -90,7 +97,13 @@ def render(site, lookup=github_archived):
     slot_owners.feed(html)
     slot_owners.close()
     slots = BADGE_SLOT.findall(html)
-    if not repos or sorted(slug for slug, _ in slots) != sorted(repos) or sorted(slot_owners.slugs) != sorted(repos):
+    expected = sorted(repos)
+    if (
+        not expected
+        or slot_owners.open_slot
+        or sorted(slug for slug, _ in slots) != expected
+        or sorted(slot_owners.slugs) != expected
+    ):
         raise ValueError("Homepage status slots must match the curated repository entries in llms.txt")
 
     # Resolve the entire snapshot before writing anything. Failed builds leave the
