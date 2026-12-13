@@ -107,7 +107,7 @@ html[lang="en"] .persona-guides[lang="es"],html[lang="es"] .persona-guides[lang=
 .about .founder-link {display:inline-block;margin-top:6px;font-size:13px;color:var(--night-muted);padding-block:5px}
 .founder-brand {display:inline-flex;gap:8px;align-items:center;font:700 20px/1 var(--display)}
 .publisher {display:inline-flex;min-height:44px;align-items:center;font:600 16px/1 var(--mono);text-decoration:none}
-.publisher span {white-space:nowrap;overflow:hidden;transition:max-width .3s ease}
+.publisher span {white-space:nowrap;overflow:clip visible;transition:max-width .3s ease}
 .publisher .short {max-width:3ch}
 .publisher .full {max-width:0}
 .publisher:is(:hover,:focus-visible) .short {max-width:0}
