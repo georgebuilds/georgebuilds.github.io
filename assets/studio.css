@@ -80,9 +80,6 @@ h2 {font:730 clamp(32px,4vw,49px)/1.05 var(--display);letter-spacing:-.045em}
 #persona {scroll-margin-top:1rem}
 .persona-memory {max-width:44ch;color:var(--soft);font-size:14px}
 #persona summary {width:fit-content;min-height:32px;padding-block:6px;font-size:14px;font-weight:600;cursor:pointer}
-.persona-installers {padding-inline-start:1rem}
-.persona-installers a {min-height:32px}
-.persona-installers small {color:var(--soft);font:12px var(--mono)}
 .persona-backup p,.persona-backup dl {font-size:13px;color:var(--soft)}
 .persona-backup dt {font-weight:600;margin-top:6px}
 .persona-backup dd {margin:0;overflow-wrap:anywhere}
