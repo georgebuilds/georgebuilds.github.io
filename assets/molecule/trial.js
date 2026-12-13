@@ -1,66 +1,100 @@
-// Adapted from Livewire Molecule's MIT-licensed Camavel example.
-const loadButton = document.querySelector('#load-aspirin');
-const container = document.querySelector('#aspirin-model');
-const styleControl = document.querySelector('#aspirin-style');
-const status = document.querySelector('#aspirin-status');
-const styles = {
+// Adapted from Livewire Molecule’s MIT-licensed Camavel example.
+const model = document.getElementById('aspirin-model');
+const modelStyle = document.getElementById('aspirin-style');
+const styleControl = document.getElementById('aspirin-style-control');
+const posterLink = document.querySelector('.specimen-activate');
+const viewerStatus = document.getElementById('aspirin-status');
+const moleculeStyles = {
   'ball-and-stick': { stick: {}, sphere: { scale: 0.3 } },
   stick: { stick: {} },
   sphere: { sphere: {} },
 };
+const viewerMessages = {
+  idle: ['', ''],
+  loading: ['Loading the molecule…', 'Cargando la molécula…'],
+  ready: ['Drag or use the arrow keys to rotate.', 'Arrastra o usa las flechas para girar.'],
+  failed: ['3D could not load here. Open the full viewer above.', 'No se pudo cargar el modelo 3D. Abre el visor completo arriba.'],
+};
 let viewer;
-loadButton.hidden = false;
+let viewerState = 'idle';
+const modelSize = new ResizeObserver(() => viewer?.resize());
 
-function message(key) {
-  status.dataset.i18n = key;
-  status.textContent = window.i18n.t(key);
+function showViewerStatus(state) {
+  viewerState = state;
+  viewerStatus.textContent = viewerMessages[state][document.documentElement.lang === 'es' ? 1 : 0];
 }
 
-function fail() {
-  viewer?.destroy();
+function restorePoster() {
+  const moveFocus = document.activeElement === model || styleControl.contains(document.activeElement);
+  modelSize.disconnect();
+  const failedViewer = viewer;
   viewer = undefined;
-  container.hidden = true;
-  styleControl.parentElement.hidden = true;
-  loadButton.hidden = false;
-  loadButton.removeAttribute('aria-disabled');
-  message('trial.failure');
+  model.hidden = true;
+  styleControl.hidden = true;
+  posterLink.hidden = false;
+  showViewerStatus('failed');
+  if (moveFocus) posterLink.focus();
+  try { failedViewer?.destroy(); } catch { /* A lost context can prevent disposal. */ }
 }
 
-function renderStyle() {
-  try {
-    viewer.setStyle({}, styles[styleControl.value]);
-    viewer.render();
-  } catch {
-    fail();
+function updateMoleculeStyle() {
+  viewer.setStyle({}, moleculeStyles[modelStyle.value]);
+  viewer.render();
+}
+
+async function activateMolecule(event) {
+  if (viewerState === 'failed' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (viewerState === 'ready') {
+    model.focus();
+    return;
   }
-}
-
-loadButton.addEventListener('click', async () => {
-  if (loadButton.hasAttribute('aria-disabled')) return;
-  loadButton.setAttribute('aria-disabled', 'true');
-  message('trial.loading');
+  if (viewerState === 'loading') return;
+  showViewerStatus('loading');
   try {
-    const [{ createViewer }, response] = await Promise.all([
-      import('./3Dmol-3.0.0.min.js'),
-      fetch(new URL('./aspirin.sdf', import.meta.url)),
-    ]);
-    if (!response.ok) throw new Error('Model unavailable');
+    const probe = document.createElement('canvas');
+    const context = probe.getContext('webgl2') || probe.getContext('webgl');
+    if (!context) {
+      restorePoster();
+      return;
+    }
+    context.getExtension('WEBGL_lose_context')?.loseContext();
+    const { createViewer } = await import('./3Dmol-3.0.0.min.js');
+    const response = await fetch(new URL('./aspirin.sdf', import.meta.url));
+    if (!response.ok) throw new Error('Aspirin model unavailable');
     const sdf = await response.text();
-    container.hidden = false;
-    viewer = createViewer(container, { backgroundColor: '#0a0f24' });
+    model.hidden = false;
+    viewer = createViewer(model, { backgroundColor: '#0a0f24' });
     viewer.addModel(sdf, 'sdf', { keepH: true });
     viewer.zoomTo();
-    viewer.getRenderer().getContext().canvas.addEventListener('webglcontextlost', fail, { once: true });
-    viewer.setStyle({}, styles[styleControl.value]);
-    viewer.render();
-    const moveFocus = document.activeElement === loadButton;
-    loadButton.hidden = true;
-    styleControl.parentElement.hidden = false;
-    if (moveFocus) styleControl.focus();
-    message('trial.ready');
+    updateMoleculeStyle();
+    viewer.getRenderer().getContext().canvas.addEventListener('webglcontextlost', restorePoster, { once: true });
+    posterLink.hidden = true;
+    styleControl.hidden = false;
+    showViewerStatus('ready');
+    modelSize.observe(model);
+    model.focus();
   } catch {
-    fail();
+    restorePoster();
   }
+}
+
+document.querySelectorAll('[data-try-aspirin]').forEach(link => link.addEventListener('click', activateMolecule));
+modelStyle.addEventListener('change', () => {
+  try { updateMoleculeStyle(); } catch { restorePoster(); }
+});
+model.addEventListener('keydown', event => {
+  if (!viewer || !['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  const angle = event.key === 'ArrowUp' || event.key === 'ArrowLeft' ? -15 : 15;
+  const axis = event.key === 'ArrowUp' || event.key === 'ArrowDown' ? 'x' : 'y';
+  viewer.rotate(angle, axis);
 });
 
-styleControl.addEventListener('change', renderStyle);
+function translateViewer() {
+  model.setAttribute('aria-label', document.documentElement.lang === 'es'
+    ? 'Molécula interactiva de aspirina' : 'Interactive aspirin molecule');
+  showViewerStatus(viewerState);
+}
+document.addEventListener('languagechange', translateViewer);
+translateViewer();

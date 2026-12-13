@@ -19,4 +19,4 @@ class DiscoveryTests(unittest.TestCase):
         self.assertIn(f"Sitemap: {canonical}sitemap.xml", (ROOT / "robots.txt").read_text())
         self.assertIn(f"Canonical: {canonical}.well-known/security.txt",
                       (ROOT / ".well-known/security.txt").read_text())
-        self.assertIn(f"[`{canonical}`]({canonical})", (ROOT / "llms.txt").read_text())
+        self.assertIn(f"[George Builds portfolio]({canonical})", (ROOT / "llms.txt").read_text())
