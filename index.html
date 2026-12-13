@@ -2164,9 +2164,9 @@
       .molecule-trial {
         display: grid;
         gap: .65rem;
-        margin-top: 1rem;
-        padding-top: 1rem;
-        border-top: 1px solid var(--accent-line);
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--accent-line);
         line-height: 1.5;
       }
       .molecule-trial [hidden] { display: none; }
@@ -2241,6 +2241,27 @@
               <span class="panel-meta"><span class="dot green"></span>/usr/local/georgebuilds</span>
             </div>
             <div class="panel-body">
+              <section class="molecule-trial" aria-labelledby="molecule-title" id="aspirin">
+                <h3 id="molecule-title">Livewire Molecule</h3>
+                <p data-i18n="trial.invitation">Rotate an aspirin molecule in your browser. Then copy the component into your own app.</p>
+                <div class="trial-actions">
+                  <a class="btn primary" href="/livewire-molecule/#dmol-container" data-i18n="trial.open">Open the molecule viewer</a>
+                  <button class="btn" type="button" id="load-aspirin" data-i18n="trial.load" hidden>Load the 3D model</button>
+                </div>
+                <a class="trial-trace" href="/anneal/visualizer-demo/" data-i18n="trial.trace">Explore Anneal’s captured compiler trace</a>
+                <p role="status" id="aspirin-status"></p>
+                <div id="aspirin-model" role="img" aria-label="C₉H₈O₄" aria-describedby="aspirin-description" hidden></div>
+                <label hidden><span data-i18n="trial.style">Display style</span>
+                  <select id="aspirin-style">
+                    <option value="ball-and-stick" data-i18n="trial.ball">Ball and stick</option>
+                    <option value="stick" data-i18n="trial.stick">Sticks</option>
+                    <option value="sphere" data-i18n="trial.sphere">Spheres</option>
+                  </select>
+                </label>
+                <p id="aspirin-description" data-i18n="trial.description">Aspirin (C₉H₈O₄). The model shows how its carbon, hydrogen and oxygen atoms are connected.</p>
+                <small><span data-i18n="trial.credit">Aspirin · 3D structure from</span> <a href="https://pubchem.ncbi.nlm.nih.gov/compound/2244#section=3D-Conformer">PubChem (CID 2244)</a></small>
+                <p class="trial-code">PHP / Livewire <code>&lt;livewire:molecule pubchem-cid="2244" /&gt;</code></p>
+              </section>
               <p class="prompt-line">
                 <span class="prompt">george@station:~$</span>
                 <span id="typed-cmd"></span><span class="caret" id="caret"></span>
@@ -2254,27 +2275,6 @@
                   a senior software engineer at <a href="https://ludus.com" target="_blank" rel="noopener">Ludus</a>.
                 </p>
               </div>
-              <section class="molecule-trial" aria-labelledby="molecule-title" id="aspirin">
-                <h3 id="molecule-title">Livewire Molecule</h3>
-                <p data-i18n="trial.invitation">Rotate an aspirin molecule in your browser. Then copy the component into your own app.</p>
-                <div class="trial-actions">
-                  <a class="btn primary" href="/livewire-molecule/#dmol-container" data-i18n="trial.open">Open the molecule viewer</a>
-                  <button class="btn" type="button" id="load-aspirin" data-i18n="trial.load" hidden>Load the 3D model</button>
-                </div>
-                <p role="status" id="aspirin-status"></p>
-                <div id="aspirin-model" role="img" aria-label="C₉H₈O₄" aria-describedby="aspirin-description" hidden></div>
-                <label hidden><span data-i18n="trial.style">Display style</span>
-                  <select id="aspirin-style">
-                    <option value="ball-and-stick" data-i18n="trial.ball">Ball and stick</option>
-                    <option value="stick" data-i18n="trial.stick">Sticks</option>
-                    <option value="sphere" data-i18n="trial.sphere">Spheres</option>
-                  </select>
-                </label>
-                <p id="aspirin-description" data-i18n="trial.description">Aspirin (C₉H₈O₄). The model shows how its carbon, hydrogen and oxygen atoms are connected.</p>
-                <small><span data-i18n="trial.credit">Aspirin · 3D structure from</span> <a href="https://pubchem.ncbi.nlm.nih.gov/compound/2244#section=3D-Conformer">PubChem (CID 2244)</a></small>
-                <p class="trial-code">PHP / Livewire <code>&lt;livewire:molecule pubchem-cid="2244" /&gt;</code></p>
-                <a class="trial-trace" href="/anneal/visualizer-demo/" data-i18n="trial.trace">Explore Anneal’s captured compiler trace</a>
-              </section>
             </div>
           </section>
 
