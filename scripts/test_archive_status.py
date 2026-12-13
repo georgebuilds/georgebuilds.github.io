@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from archive_status import BADGE, BADGE_SLOT, github_archived, render
+from archive_status import GROUP, ROW, github_archived, render
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,35 +26,25 @@ class ArchiveStatusTests(unittest.TestCase):
 
     def test_current_state(self):
         render(self.site, lambda repo: repo in {"georgebuilds/kalos", "georgebuilds/wrangle"})
-        html, notes = self.outputs()
-        self.assertEqual(html.count(BADGE), 2)
-        self.assertRegex(html, r'data-tool="kalos"[^\n]*\n(?:[^\n]*\n){0,5}\s*' + re.escape(BADGE))
-        self.assertIn("### kalos — self-hosted coding agent orchestrator (archived)", notes)
-        self.assertIn("[kalos repo (archived)]", notes)
-        self.assertIn("### wrangle — multi-harness routing skill (archived)", notes)
-        self.assertIn("[wrangle repo (archived)]", notes)
+        self.assertEqual(self.outputs(), tuple(self.sources.values()))
 
-    def test_unarchive_and_archive(self):
-        requested = []
-        def lookup(repo):
-            requested.append(repo)
-            return repo in {"georgebuilds/wrangle", "georgebuilds/knopher", "georgebuilds/camavel"}
-
+    def test_move_rows_and_update_index_without_touching_other_markup(self):
+        archived = {"wrangle", "knopher", "camavel"}
+        lookup = lambda repo: repo.split("/")[1] in archived
         render(self.site, lookup)
         html, notes = self.outputs()
-        self.assertIn("georgebuilds/kalos", requested)
-        self.assertEqual(len(requested), 12)
-        self.assertRegex(html, r'data-tool="kalos"[^\n]*\n(?:[^\n]*\n){0,5}\s*'
-                         r'<span class="tool-status status-inbound">')
-        self.assertEqual(html.count(BADGE), 3)
-        self.assertIn("tool.status.archived': 'archivado'", html)
-        self.assertIn('data-i18n="tool.status.published">published', html)
-        self.assertIn("### wrangle — multi-harness routing skill (archived)", notes)
-        self.assertIn("- **Status:** Archived / Legacy", notes)
-        self.assertIn("[knopher repo (archived)]", notes)
-        self.assertIn("[camavel repo (archived)]", notes)
-        self.assertNotIn("[kalos repo (archived)]", notes)
-        self.assertIsNone(BADGE_SLOT.search(html))
+        groups = {group[2]: {row[1] for row in ROW.finditer(group[3])}
+                  for group in GROUP.finditer(html)}
+        self.assertEqual(groups["archive"], archived)
+        self.assertIn("kalos", groups["tools"])
+        self.assertIn("[camavel](https://github.com/georgebuilds/camavel) (archived)", notes)
+        self.assertNotIn("[kalos](https://github.com/georgebuilds/kalos) (archived)", notes)
+        strip_rows = lambda page: GROUP.sub(lambda g: g[1] + g[4], page)
+        self.assertEqual(strip_rows(html), strip_rows(self.sources["index.html"]))
+        self.assertEqual(sorted(m[0] for m in ROW.finditer(html)),
+                         sorted(m[0] for m in ROW.finditer(self.sources["index.html"])))
+        render(self.site, lookup)
+        self.assertEqual(self.outputs(), (html, notes))
 
     def test_failed_lookup_leaves_checkout_untouched(self):
         def lookup(repo):
@@ -66,25 +56,10 @@ class ArchiveStatusTests(unittest.TestCase):
             render(self.site, lookup)
         self.assertEqual(self.outputs(), tuple(self.sources.values()))
 
-    def test_swapped_slots_rejected_before_lookup(self):
-        swapped = {"degu": "kalos", "kalos": "degu"}
-        html = re.sub(r"<!-- status:(degu|kalos) -->",
-                      lambda match: f"<!-- status:{swapped[match[1]]} -->",
-                      self.sources["index.html"])
+    def test_invalid_directory_rejected_before_lookup(self):
+        html = self.sources["index.html"].replace('data-project="kalos"', 'data-project="degu"')
         (self.site / "index.html").write_text(html, encoding="utf-8")
-        with self.assertRaisesRegex(ValueError, "status slot"):
-            render(self.site, lambda repo: self.fail(f"Unexpected lookup of {repo}"))
-
-    def test_slot_cannot_close_outside_owning_card(self):
-        html = re.sub(
-            r"(<!-- status:kalos -->.*?)<!-- /status -->(.*?</a>)",
-            lambda match: match[1] + match[2].replace("\n", "") + "<!-- /status -->",
-            self.sources["index.html"],
-            flags=re.DOTALL,
-        )
-        self.assertNotEqual(html, self.sources["index.html"])
-        (self.site / "index.html").write_text(html, encoding="utf-8")
-        with self.assertRaisesRegex(ValueError, "status slot"):
+        with self.assertRaisesRegex(ValueError, "project rows"):
             render(self.site, lambda repo: self.fail(f"Unexpected lookup of {repo}"))
 
     @patch("archive_status.time.sleep")

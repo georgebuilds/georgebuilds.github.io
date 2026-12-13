@@ -35,13 +35,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/archive_status.py
 
+      - name: assemble public site
+        run: |
+          mkdir -p _site
+          cp -R index.html about writing assets favicon.svg manifest.webmanifest robots.txt llms.txt sitemap.xml .well-known googlec54ea53a8476cbc6.html _site/
+
       - name: upload artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
-          # publish the entire repo root — index.html, assets/, robots.txt,
-          # llms.txt, sitemap.xml, CNAME, manifest, etc.
-          path: '.'
+          path: _site
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

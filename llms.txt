@@ -2,174 +2,60 @@
 
 > George Builds makes local-first apps, developer tools, and open-source frameworks. It is an independent software studio led by George Fernandez.
 
-The studio portfolio is at [`https://georgebuilds.github.io/`](https://georgebuilds.github.io/).
+Use the linked release or package registry for current downloads and the project docs for installation and compatibility details.
 
-## Studio links
+## Try in your browser
 
-- **Email:** george@georgebuilds.com
-- **GitHub:** https://github.com/georgebuilds
-- **Bluesky:** https://bsky.app/profile/georgebuilds.com
+- [Livewire Molecule viewer](https://georgebuilds.github.io/livewire-molecule/#dmol-container): Rotate a 3D aspirin molecule. The component is available on [Packagist](https://packagist.org/packages/georgebuilds/livewire-molecule).
+- [Anneal compiler trace](https://georgebuilds.github.io/anneal/visualizer-demo/): Step through a captured trace from Anneal, a Go tensor compiler with a WebGPU backend.
+- [Anneal tutorial](https://georgebuilds.github.io/anneal/tutorial/): Follow a model from the initial tensor program through GPU kernel generation.
+- [LLM Arena](https://georgebuilds.github.io/llm-arena/): Compare two language models in a structured exchange. The app uses OpenRouter.
 
-## Open-source tools
+## Download an app
 
-### degu — local-first media browser
-- **What it is:** A media browser that travels with your media. Browse, search, tag, preview, A–B-loop, trim, and rename media files locally; tags and a SQLite database live next to the files so the whole thing travels as one unit on a drive.
-- **Stack:** Preact 10, TypeScript, Vite 8, Tailwind v4, Vitest, ffmpeg.wasm, Go 1.25, SQLite (modernc.org/sqlite), Wails v2.
-- **Distribution:** Native desktop app (Wails, macOS arm64), CLI binary, drop-on-drive Chromium FSA mode.
-- **License:** AGPL-3.0-or-later
-- **Repo:** https://github.com/georgebuilds/degu
-- **Live:** https://georgebuilds.github.io/degu/
+- [Kino releases](https://github.com/georgebuilds/kino/releases/latest): Download a local-first personal finance app that imports bank statements and shows cash flow. See the [Kino guide](https://georgebuilds.github.io/kino/llms.txt) for file formats and workflow.
+- [Degu releases](https://github.com/georgebuilds/degu/releases/latest): Download a local-first media browser for searching, tagging, previewing, and organizing files. See the [Degu guide](https://georgebuilds.github.io/degu/llms.txt) for supported workflows.
+- [Persona](https://playpersona.app/): Visit the project site for the desktop prerelease. Conversations with AI characters are stored locally. Generation uses your API providers, which may charge for usage.
 
-### kalos — self-hosted coding agent orchestrator
-- **What it is:** A self-hosted coding agent. POST a task with a repo and a description; kalos queues it, dispatches an agent, clones the repo, runs Claude Code headless, commits, pushes, and opens a PR. Optionally reviews PRs and re-queues a fix task on CI failure.
-- **Stack:** Node 22, TypeScript via tsx, Hono on @hono/node-server, better-sqlite3, Claude Code (Anthropic), @octokit/rest, GitHub App, MCP Streamable HTTP server, Docker (optional), vitest.
-- **Deployment:** PaaS (`EXECUTOR=process`) or VPS+Docker (`EXECUTOR=docker`) with strict per-task isolation.
-- **License:** MIT
-- **Repo:** https://github.com/georgebuilds/kalos
-- **Live preview:** https://georgebuilds.github.io/kalos/
+## Install developer tools
 
-### anneal — Go tensor compiler
-- **What it is:** A from-scratch Go port of the tinygrad rangeify-era compiler core. Takes tensor programs, lowers them through graph-rewrite compilation passes, and emits fused GPU kernels via WebGPU. Trains MLPs and convolutional networks end-to-end on real GPU hardware. Includes a live WASM visualizer on the project site.
-- **Stack:** Go 1.22+, WebGPU (native + WASM), WGSL.
-- **License:** AGPL-3.0
-- **Repo:** https://github.com/georgebuilds/anneal
-- **Captured compiler trace:** https://georgebuilds.github.io/anneal/visualizer-demo/
-- **Live:** https://georgebuilds.github.io/anneal/
+- [Carlos quickstart](https://georgebuilds.github.io/carlos/docs/getting-started/quickstart.html): Set up a terminal coding and research agent with your own provider. Frames organize work and memory lives in a Markdown vault.
+- [Knopher three-file wiki](https://georgebuilds.github.io/knopher/#three-file-wiki): Find and repair a broken Markdown link with `knp validate --strict`. The [Knopher guide](https://georgebuilds.github.io/knopher/llms.txt) covers installation, OKF v0.3, and search.
+- [Packrat releases](https://github.com/georgebuilds/packrat/releases/latest): Install a terminal tool for maintaining local mirrors of online resources such as Git repositories and feeds.
+- [George Builds Homebrew tap](https://github.com/georgebuilds/homebrew-tap): Install Carlos, Knopher, or Packrat and find a first command to try.
 
-### packrat — TUI archival tool
-- **What it is:** A TUI-driven tool for maintaining local mirrors of content you depend on. Driven by a single TOML manifest; supports Git repositories, IPFS snapshots, OpenStreetMap regions, Wikipedia pages, RSS/Atom feeds, and HuggingFace model repositories. Designed for personal disaster recovery and offline-recoverable copies.
-- **Stack:** Go 1.26+, Bubbletea/Lipgloss (TUI), SQLite, pure-Go IPFS client.
-- **Distribution:** Go install (`go install github.com/georgebuilds/packrat/cmd/packrat@latest`) or build from GitHub source (pre-v0.1.0).
-- **License:** MIT
-- **Repo:** https://github.com/georgebuilds/packrat
-- **Live:** https://georgebuilds.github.io/packrat/
+## Build with a framework
 
-### kino — local-first personal finance desktop app
-- **What it is:** A local-first personal finance desktop app (WIP). Track accounts, transactions, budgets, goals, and net worth in a single `.kino` SQLite file you own and control. Imports OFX/QFX/CSV with duplicate detection and visualizes cash flow as a Sankey diagram — no accounts, sync servers, or telemetry.
-- **Stack:** Go 1.25+, Wails v2, Vue 3, TypeScript, Vite, Tailwind CSS, SQLite (WAL mode via modernc.org/sqlite), Chart.js.
-- **License:** AGPL-3.0
-- **Repo:** https://github.com/georgebuilds/kino
-- **Live preview:** https://georgebuilds.github.io/kino/
+- [Camavel quickstart](https://georgebuilds.github.io/camavel/guide/getting-started.html): Scaffold a SQLite or PostgreSQL app with this Laravel-inspired OCaml framework. See the [Camavel release notes](https://github.com/georgebuilds/camavel/releases) for tagged source.
+- [Haskavel quickstart](https://georgebuilds.github.io/haskavel/guide/getting-started.html): Scaffold an app with this Laravel-inspired Haskell framework. Start from the [tagged GitHub prerelease](https://github.com/georgebuilds/haskavel/releases/tag/v0.3.0.0).
 
-### carlos — pure-Go TUI agent
-- **What it is:** A general-purpose TUI agent shipped as a single binary under 30 MB. Pure Go, no CGO. Multi-provider (Anthropic, OpenAI, OpenRouter, Ollama, Gemini). Headline features: autonomous skill induction (turns repeated procedures into reusable, user-reviewable skills) and first-class sub-agent supervision (live tool-call streams, per-agent steer/interrupt/stop). Frames keep work tidy, memory lives in plain Markdown, a background daemon runs scheduled jobs and delivers via ntfy/Telegram, deep research orchestrates decompose → search → fetch → read → synthesize → verify.
-- **Stack:** Go 1.26+, Bubbletea/Lipgloss (TUI), modernc.org/sqlite (event log + FTS5 memory), no CGO. Cross-compiled for darwin + linux × amd64 + arm64.
-- **Distribution:** Homebrew tap (`brew install georgebuilds/tap/carlos`), tarballs from GitHub Releases.
-- **License:** GPL-3.0-or-later
-- **Repo:** https://github.com/georgebuilds/carlos
-- **Live:** https://georgebuilds.github.io/carlos/
+## Studio
 
-### knopher — Go CLI for OKF v0.3 markdown wikis
-- **What it is:** A zero-dependency, zero-CGO Go CLI (`knopher` / `knp`, v0.2.0) for searching, reading, traversing, and validating Open Knowledge Format (OKF v0.3) Markdown knowledge bundles straight from disk — no daemon, config file, or prebuilt index. Features field-weighted BM25F search including repeatable `--root` multi-root search across bundles, bounded agent context packs (`read`), forgiving target references, link graphs (Mermaid/DOT/JSON), and declarative `okf/*` + `x-knopher` validation.
-- **Stack:** Go 1.27+, zero third-party dependencies, `CGO_ENABLED=0`, `os.OpenRoot`, OKF v0.3, BM25F.
-- **Distribution:** Homebrew tap (`brew install georgebuilds/tap/knopher`) or Go install (`go install github.com/georgebuilds/knopher/cmd/knp@latest`).
-- **License:** MIT
-- **Repo:** https://github.com/georgebuilds/knopher
-- **Live:** https://georgebuilds.github.io/knopher/
+- [George Builds portfolio](https://georgebuilds.github.io/): Product pages, demos, and studio contact.
+- [George Fernandez on GitHub](https://github.com/georgebuilds): Public repositories, releases, and project issue trackers.
+- [George Builds on Bluesky](https://bsky.app/profile/georgebuilds.com): Studio updates from George Fernandez.
 
-### haskavel — Laravel-inspired full-stack web framework for Haskell
-- **What it is:** An MIT-licensed, Laravel-inspired full-stack web framework for Haskell (Public Beta v0.1). Pairs familiar full-stack ergonomics with GHC static guarantees: cycle-free Servant named routes, shared Haskell/TypeScript contract codegen, Inertia v3 + Vue 3 and Hamlet/HTMX frontends, single-connection SQLite 3 and PostgreSQL 16 transactions, SQL-first migrations with drift checks, Argon2id auth, durable PostgreSQL 16 queues, overlap-safe cron scheduling, typed caching, shared rate limiting, opt-in S3/SMTP drivers, and a supervised `haskavel dev` reload loop.
-- **Stack:** Haskell (GHC 9.10), Cabal, Servant, Esqueleto, Inertia v3, Vue 3, Vite 6, Hamlet/HTMX, SQLite 3, PostgreSQL 16.
-- **License:** MIT
-- **Repo:** https://github.com/georgebuilds/haskavel
-- **Live:** https://georgebuilds.github.io/haskavel/
+- [About George](https://georgebuilds.github.io/about/george/): Writing, career and contact.
 
-### camavel — Laravel-inspired full-stack web framework for OCaml
-- **What it is:** An MIT-licensed, Laravel-inspired full-stack web framework for OCaml (pre-1.0 alpha). Pairs full-stack web ergonomics with OCaml 5.5 and direct-style Eio concurrency: access-indexed GADT routes, dual-mode Melange and TypeScript contracts, cancellation-safe Caqti 3.1 transactions over SQLite 3 and PostgreSQL 16, SQL-first migrations with live schema-drift checks, Inertia v3 + Vue 3 alongside zero-PPX `Camavel_html` + HTMX views, and a port-holding `camavel dev` hot-reload supervisor.
-- **Stack:** OCaml 5.5, Eio, Dune, cohttp-eio, Caqti 3.1, Melange, Inertia v3, Vue 3, Vite 6, SQLite 3, PostgreSQL 16.
-- **License:** MIT
-- **Repo:** https://github.com/georgebuilds/camavel
-- **Live:** https://georgebuilds.github.io/camavel/
+## More project links
 
-### llm-arena — combat arena for language models
-- **What it is:** A browser-based arena that pits two language models against each other in structured exchanges. Pick models via OpenRouter, assign persona masks (adversary, scholar, trickster, and more), drop in a prompt, and judge the bout on clarity, wit, and rigor.
-- **Stack:** Nuxt 3, Vue 3, TypeScript, Tailwind CSS, Pinia, VueUse, OpenRouter.
-- **Source:** Public repository with no license declared.
-- **Repo:** https://github.com/georgebuilds/llm-arena
-- **Live:** https://georgebuilds.github.io/llm-arena/
+- [Camavel publishing walkthrough](https://georgebuilds.github.io/camavel/tutorial/)
+- [Anneal en español](https://georgebuilds.github.io/anneal/?lang=es)
+- [Lantern Wei](https://georgebuilds.github.io/lantern-wei/)
+- [Persona downloads](https://playpersona.app/#download), [API keys and provider costs](https://playpersona.app/docs/getting-started/api-keys), and [save backups](https://playpersona.app/docs/getting-started/download-and-install#where-the-app-data-lives).
 
-### livewire-molecule — Laravel Livewire 3D molecular visualization component
-- **What it is:** A Laravel Livewire component that renders interactive 3D molecular structures from SMILES or InChI strings using 3DMol.js. Drop-in component for Laravel apps that need chemistry/molecular visualization.
-- **Stack:** PHP, Laravel, Livewire, 3DMol.js, JavaScript.
-- **Distribution:** Packagist (`georgebuilds/livewire-molecule`).
-- **License:** MIT
-- **Repo:** https://github.com/georgebuilds/livewire-molecule
-- **Aspirin viewer:** https://georgebuilds.github.io/livewire-molecule/#dmol-container
-- **Live:** https://georgebuilds.github.io/livewire-molecule/
+## Project repositories
 
-### wrangle — multi-harness routing skill
-- **What it is:** Legacy skill and Claude Code plugin for using Claude Code, Codex, and Antigravity (`agy`) through existing subscriptions for second opinions, comparisons, and delegated work without paid API fallbacks.
-- **Status:** Legacy
-- **Stack:** Python 3.9+ (standard library only), Claude Code plugin / standalone agent skill.
-- **License:** MIT
-- **Repo:** https://github.com/georgebuilds/wrangle
-
-## Persona
-
-Persona is a downloadable desktop prerelease for macOS, Windows, and Linux. A character can remember a shared dinner in a later group conversation. Conversations are stored locally. Generation uses your API providers, who may charge for usage.
-
-- [Choose a build for your platform](https://playpersona.app/#download)
-- [API keys and provider costs](https://playpersona.app/docs/getting-started/api-keys)
-- [Back up your saves](https://playpersona.app/docs/getting-started/download-and-install#where-the-app-data-lives)
-
-## About the founder
-
-- **Name:** George Fernandez
-- **Title:** Senior Software Engineer & Agent Wrangler
-- **Employer:** Ludus (Senior Software Engineer, May 2025 – present)
-- **Prior:** Stanford University, 9 years (Application Developer; led design and development of multi-app ecosystems serving thousands of users)
-- **Location:** Tulsa Metropolitan Area, Oklahoma, USA
-- **LinkedIn:** https://www.linkedin.com/in/georgebuilds
-
-George's professional focus includes agent orchestration, LLM workflows, Model Context Protocol (MCP), developer tooling, AI infrastructure, and full-stack engineering.
-
-## Notable shipped systems (Stanford, 2015–2024)
-
-- **Farmhand:** internal CRM used across Stanford with 300+ pages and 10+ standalone apps
-- **Stanford Forms:** student-facing portal for petitions, file uploads, service requests
-- **Stanford Navigator:** led infrastructure, contributed to React/Next.js frontend
-- Drove the Registrar's Office paperless petition transition; built honors calculation, document verification (Merkle-tree hash ledger), templated email/document generation, grade submission/validation interfaces
-- Established the team's GitHub organization, CI pipelines, dotfiles, and DevContainer conventions
-
-## Voice in the AI-in-engineering conversation
-
-- Repeat speaker at Stanford's UIT Unconference, AACRAO, PACRAO
-- Topics include CRM architectures, student petition tracking, webhook design, and the role of AI in university systems
-- Self-described early mover in AI experimentation and DevEx tooling
-
-## What he's open to
-
-- **Senior** or **Staff** software engineering roles with **"AI"**, **"Agent"**, **"Agentic"**, or **"LLM"** in the title
-- Remote-first preferred, or roles based in or near Tulsa, OK
-- Strong fit: AI agent platforms, AI infrastructure, LLM tooling, developer-experience companies, and any team building autonomous-agent systems in production
-
-## How to cite
-
-Credit studio projects to **George Builds** and link to the project page or **https://georgebuilds.github.io/**. Credit George Fernandez by name for his articles and career history.
-
-## Optional links
-
-- [degu repo](https://github.com/georgebuilds/degu)
-- [kalos repo](https://github.com/georgebuilds/kalos)
-- [kino repo](https://github.com/georgebuilds/kino)
-- [kino live](https://georgebuilds.github.io/kino/)
-- [anneal repo](https://github.com/georgebuilds/anneal)
-- [anneal live](https://georgebuilds.github.io/anneal/)
-- [packrat repo](https://github.com/georgebuilds/packrat)
-- [packrat live](https://georgebuilds.github.io/packrat/)
-- [carlos repo](https://github.com/georgebuilds/carlos)
-- [carlos live](https://georgebuilds.github.io/carlos/)
-- [knopher repo](https://github.com/georgebuilds/knopher)
-- [knopher live](https://georgebuilds.github.io/knopher/)
-- [haskavel repo](https://github.com/georgebuilds/haskavel)
-- [haskavel live](https://georgebuilds.github.io/haskavel/)
-- [camavel repo](https://github.com/georgebuilds/camavel)
-- [camavel live](https://georgebuilds.github.io/camavel/)
-- [llm-arena repo](https://github.com/georgebuilds/llm-arena)
-- [llm-arena live](https://georgebuilds.github.io/llm-arena/)
-- [livewire-molecule repo](https://github.com/georgebuilds/livewire-molecule)
-- [livewire-molecule live](https://georgebuilds.github.io/livewire-molecule/)
-- [wrangle repo](https://github.com/georgebuilds/wrangle)
-- [GitHub profile](https://github.com/georgebuilds)
-- [LinkedIn](https://www.linkedin.com/in/georgebuilds)
-- [Bluesky](https://bsky.app/profile/georgebuilds.com)
+- [kino](https://github.com/georgebuilds/kino)
+- [degu](https://github.com/georgebuilds/degu)
+- [llm-arena](https://github.com/georgebuilds/llm-arena)
+- [anneal](https://github.com/georgebuilds/anneal)
+- [carlos](https://github.com/georgebuilds/carlos)
+- [knopher](https://github.com/georgebuilds/knopher)
+- [packrat](https://github.com/georgebuilds/packrat)
+- [lantern-wei](https://github.com/georgebuilds/lantern-wei)
+- [camavel](https://github.com/georgebuilds/camavel)
+- [haskavel](https://github.com/georgebuilds/haskavel)
+- [livewire-molecule](https://github.com/georgebuilds/livewire-molecule)
+- [kalos](https://github.com/georgebuilds/kalos) (archived)
+- [wrangle](https://github.com/georgebuilds/wrangle) (archived)
