@@ -52,3 +52,39 @@ window.addEventListener('load', () => {
     window.passerby?.event('article', 'open', 'persona-what-i-learned');
   }
 });
+
+const encodedContactEmail = 'Z2VvcmdlQGdlb3JnZWJ1aWxkcy5jb20=';
+for (const button of document.querySelectorAll('.contact-email')) {
+  let link;
+  button.addEventListener('click', () => {
+    if (link) {
+      link.remove();
+      link = null;
+      button.setAttribute('aria-expanded', 'false');
+      return;
+    }
+
+    try {
+      const address = atob(encodedContactEmail);
+      const mailbox = /^([a-z0-9.!#$%&'*+/=?^_`{|}~-]+)@([a-z0-9-]+(?:\.[a-z0-9-]+)+)$/i.exec(address);
+      if (!mailbox || mailbox[0] !== address) throw new Error('Invalid contact configuration');
+      link = document.createElement('a');
+      link.href = 'mailto:' + encodeURIComponent(mailbox[1]) + '@' + mailbox[2];
+      link.textContent = address;
+      button.after(link);
+      button.setAttribute('aria-expanded', 'true');
+    } catch {
+      const error = document.createElement('span');
+      error.setAttribute('role', 'status');
+      button.after(error);
+      const showError = () => {
+        error.textContent = document.documentElement.lang === 'es'
+          ? 'El correo electrónico no está disponible.' : 'Email is unavailable.';
+      };
+      showError();
+      document.addEventListener('languagechange', showError);
+      button.hidden = true;
+    }
+  });
+  button.hidden = false;
+}
