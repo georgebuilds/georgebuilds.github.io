@@ -176,14 +176,19 @@
               <a href="https://sfo3.digitaloceanspaces.com/persona-builds/releases/v1.1.2/Persona_1.1.2_aarch64.AppImage">Linux ARM64 · AppImage <small>v1.1.2</small></a>
             </div>
           </details>
-          <div class="persona-guides" lang="en">
-            <a href="https://playpersona.app/docs/getting-started/api-keys/">Provider costs</a>
-            <a href="https://playpersona.app/docs/how-it-works/local-first/#back-up-a-city">Back up your saves</a>
-          </div>
-          <div class="persona-guides" lang="es">
-            <a href="https://playpersona.app/docs/es/getting-started/api-keys/">Costos de los proveedores</a>
-            <a href="https://playpersona.app/docs/es/how-it-works/local-first/#copia-de-seguridad-de-una-ciudad">Copia de seguridad</a>
-          </div>
+          <details class="persona-backup">
+            <summary data-en="Back up your saves" data-es="Hacer una copia de las partidas">Hacer una copia de las partidas</summary>
+            <p data-en="Quit Persona and copy the entire data directory, including hidden files, to protected storage. Keep the matching database key from your system keyring or the hidden .persona-dbkey file." data-es="Cierra Persona y copia toda la carpeta de datos, incluidos los archivos ocultos, a un lugar protegido. Conserva la clave de la base de datos del llavero del sistema o del archivo oculto .persona-dbkey.">Cierra Persona y copia toda la carpeta de datos, incluidos los archivos ocultos, a un lugar protegido. Conserva la clave de la base de datos del llavero del sistema o del archivo oculto .persona-dbkey.</p>
+            <dl>
+              <dt>macOS</dt><dd><code>~/Library/Application Support/com.georgebuilds.persona/</code></dd>
+              <dt>Windows</dt><dd><code>%APPDATA%\com.georgebuilds.persona\</code></dd>
+              <dt>Linux</dt><dd><code>$XDG_DATA_HOME/com.georgebuilds.persona/</code> <span data-en="or" data-es="o">o</span> <code>~/.local/share/com.georgebuilds.persona/</code></dd>
+            </dl>
+            <div class="persona-guides" lang="en"><a href="https://playpersona.app/docs/how-it-works/local-first/#back-up-a-city">Full backup guide</a></div>
+            <div class="persona-guides" lang="es"><a href="https://playpersona.app/docs/es/how-it-works/local-first/#copia-de-seguridad-de-una-ciudad">Guía de copia de seguridad</a></div>
+          </details>
+          <div class="persona-guides" lang="en"><a href="https://playpersona.app/docs/getting-started/api-keys/">Provider costs</a></div>
+          <div class="persona-guides" lang="es"><a href="https://playpersona.app/docs/es/getting-started/api-keys/">Costos de los proveedores</a></div>
         </li>
         <li><a data-project="llm-arena" data-group="apps" href="https://georgebuilds.github.io/llm-arena/">LLM Arena <span class="purpose" data-en="AI model comparisons" data-es="Comparador de modelos de IA">Comparador de modelos de IA</span></a></li>
       </ul></div>
