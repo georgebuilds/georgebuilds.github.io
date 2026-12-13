@@ -12,6 +12,8 @@ body {margin:0;font:16px/1.55 var(--body);background:var(--paper);color:var(--in
 [hidden] {display:none!important}
 a {color:inherit;text-underline-offset:.23em}
 button {font:inherit;color:inherit;cursor:pointer}
+.contact-email {background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:.23em}
+.contact-email + a {margin-inline-start:.4em}
 :focus-visible {outline:2px solid var(--studio-accent);outline-offset:4px}
 img {display:block;max-width:100%}
 h1,h2,h3,p,figure {margin:0}
