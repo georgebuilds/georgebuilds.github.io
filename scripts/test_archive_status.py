@@ -25,14 +25,14 @@ class ArchiveStatusTests(unittest.TestCase):
         return tuple((self.site / name).read_text(encoding="utf-8") for name in self.sources)
 
     def test_current_state(self):
-        render(self.site, lambda repo: repo == "georgebuilds/kalos")
+        render(self.site, lambda repo: repo in {"georgebuilds/kalos", "georgebuilds/wrangle"})
         html, notes = self.outputs()
-        self.assertEqual(html.count(BADGE), 1)
+        self.assertEqual(html.count(BADGE), 2)
         self.assertRegex(html, r'data-tool="kalos"[^\n]*\n(?:[^\n]*\n){0,5}\s*' + re.escape(BADGE))
         self.assertIn("### kalos — self-hosted coding agent orchestrator (archived)", notes)
         self.assertIn("[kalos repo (archived)]", notes)
-        self.assertIn("### wrangle — multi-harness routing skill\n", notes)
-        self.assertNotIn("[wrangle repo (archived)]", notes)
+        self.assertIn("### wrangle — multi-harness routing skill (archived)", notes)
+        self.assertIn("[wrangle repo (archived)]", notes)
 
     def test_unarchive_and_archive(self):
         requested = []

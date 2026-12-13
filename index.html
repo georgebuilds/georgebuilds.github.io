@@ -2161,6 +2161,24 @@
         .top { flex-direction: column; gap: 10px; }
       }
 
+      .molecule-trial {
+        display: grid;
+        gap: .65rem;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--accent-line);
+        line-height: 1.5;
+      }
+      .molecule-trial [hidden] { display: none; }
+      .molecule-trial a { color: var(--accent); }
+      .molecule-trial p { font-size: .85rem; }
+      .molecule-trial small, .trial-code { color: var(--muted); }
+      .trial-code code { display: block; color: var(--bone); overflow-wrap: anywhere; }
+      .trial-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+      .trial-actions .btn, #aspirin-style { min-height: 44px; }
+      #aspirin-model { position: relative; height: 195px; min-width: 0; }
+      #aspirin-status:empty { display: none; }
+      .persona-meta a { color: #f2c1a8; }
       /* reduced motion */
       @media (prefers-reduced-motion: reduce) {
         .stars circle, .shoot, .top, .status, .panel, .panel.boot,
@@ -2171,7 +2189,7 @@
           animation: none !important;
         }
         .bg-fade { opacity: 1; }
-        .panel { opacity: 1; }
+        .panel { opacity: 1 !important; }
         .panel.boot { transform: none; }
         .panel.boot > * { opacity: 1; }
         .stream { clip-path: inset(0); }
@@ -2236,6 +2254,27 @@
                   a senior software engineer at <a href="https://ludus.com" target="_blank" rel="noopener">Ludus</a>.
                 </p>
               </div>
+              <section class="molecule-trial" aria-labelledby="molecule-title" id="aspirin">
+                <h3 id="molecule-title">Livewire Molecule</h3>
+                <p data-i18n="trial.invitation">Rotate an aspirin molecule in your browser. Then copy the component into your own app.</p>
+                <div class="trial-actions">
+                  <a class="btn primary" href="/livewire-molecule/#dmol-container" data-i18n="trial.open">Open the molecule viewer</a>
+                  <button class="btn" type="button" id="load-aspirin" data-i18n="trial.load" hidden>Load the 3D model</button>
+                </div>
+                <p role="status" id="aspirin-status"></p>
+                <div id="aspirin-model" role="img" aria-label="C₉H₈O₄" aria-describedby="aspirin-description" hidden></div>
+                <label hidden><span data-i18n="trial.style">Display style</span>
+                  <select id="aspirin-style">
+                    <option value="ball-and-stick" data-i18n="trial.ball">Ball and stick</option>
+                    <option value="stick" data-i18n="trial.stick">Sticks</option>
+                    <option value="sphere" data-i18n="trial.sphere">Spheres</option>
+                  </select>
+                </label>
+                <p id="aspirin-description" data-i18n="trial.description">Aspirin (C₉H₈O₄). The model shows how its carbon, hydrogen and oxygen atoms are connected.</p>
+                <small><span data-i18n="trial.credit">Aspirin · 3D structure from</span> <a href="https://pubchem.ncbi.nlm.nih.gov/compound/2244#section=3D-Conformer">PubChem (CID 2244)</a></small>
+                <p class="trial-code">PHP / Livewire <code>&lt;livewire:molecule pubchem-cid="2244" /&gt;</code></p>
+                <a class="trial-trace" href="/anneal/visualizer-demo/" data-i18n="trial.trace">Explore Anneal’s captured compiler trace</a>
+              </section>
             </div>
           </section>
 
@@ -2345,12 +2384,12 @@
           </section>
 
           <!-- persona — "porthole" panel: side project with its own brand (Hearth) -->
-          <section class="panel persona p3" aria-labelledby="lbl-persona">
+          <section id="persona" class="panel persona p3" aria-labelledby="lbl-persona">
             <span class="bracket tl"></span><span class="bracket tr"></span>
             <span class="bracket bl"></span><span class="bracket br"></span>
             <div class="panel-header">
               <h2 class="panel-label" id="lbl-persona" data-i18n="panel.persona.label">also building</h2>
-              <span class="panel-meta"><span class="dot peach"></span><span data-i18n="panel.persona.meta">private beta · own brand</span></span>
+              <span class="panel-meta"><span class="dot peach"></span><span data-i18n="panel.persona.meta">desktop prerelease</span></span>
             </div>
             <div class="panel-body persona-body">
               <div class="persona-porthole">
@@ -2358,11 +2397,12 @@
                 <div class="persona-content">
                   <span class="persona-wordmark">Persona</span>
                   <p class="persona-tagline" data-i18n="persona.tagline">Characters who remember.</p>
-                  <p class="persona-blurb" data-i18n="persona.blurb">a local-first ai roleplaying app — build a city, populate it with a cast that has personalities, relationships, and persistent memory across every chat, group room, and scene.</p>
-                  <a class="persona-cta" href="https://playpersona.app" target="_blank" rel="noopener">
-                    <span data-i18n="persona.cta">step inside</span> <span class="arrow">↗</span>
+                  <p class="persona-blurb" data-i18n="persona.blurb">Tell a character about your first dinner together. In a later group chat, they can recall that night. Conversations stay on your computer. Your API providers handle generation and may charge for usage.</p>
+                  <a class="persona-cta" href="https://playpersona.app/#download" target="_blank" rel="noopener">
+                    <span data-i18n="persona.cta">Choose your installer</span> <span class="arrow">↗</span>
                   </a>
-                  <p class="persona-meta" data-i18n="persona.meta">side project · own world · playpersona.app</p>
+                  <p class="persona-meta" data-i18n="persona.meta">macOS · Windows · Linux</p>
+                  <p class="persona-meta"><a href="https://playpersona.app/docs/getting-started/api-keys" data-i18n="persona.costs">API keys and provider costs</a> · <a href="https://playpersona.app/docs/getting-started/download-and-install#where-the-app-data-lives" data-i18n="persona.backup">Back up your saves</a></p>
                 </div>
               </div>
             </div>
@@ -2454,7 +2494,7 @@
                 </div>
               </a>
 
-              <a class="tool-card streaming t7" href="https://github.com/georgebuilds/wrangle" target="_blank" rel="noopener" data-tool="wrangle" aria-haspopup="dialog">
+              <a id="wrangle" class="tool-card streaming t7" href="https://github.com/georgebuilds/wrangle" target="_blank" rel="noopener" data-tool="wrangle" aria-haspopup="dialog">
                 <img class="tool-icon" src="assets/wrangle.svg" alt="wrangle mark" loading="lazy" />
                 <div class="tool-main">
                   <div class="tool-row">
@@ -2462,7 +2502,7 @@
                     <h3 class="tool-name">wrangle</h3>
                     <span class="btn tool-launch" data-i18n="pkg.launch.repo">repo ↗</span>
                   </div>
-                  <p class="tool-tag" data-i18n-html="tool.wrangle.tag">legacy multi-harness skill for routing claude code, codex, and antigravity through existing subscriptions.</p>
+                  <p class="tool-tag" data-i18n-html="tool.wrangle.tag">archived multi-harness skill for routing claude code, codex, and antigravity through existing subscriptions.</p>
                 </div>
               </a>
 
@@ -2756,6 +2796,7 @@
       </div>
     </div>
 
+    <script type="module" src="assets/molecule/trial.js"></script>
     <!-- ===== I18N =====
          Two-locale (en/es) text swap. English is the source of truth in markup
          (SEO + no-JS fallback); Spanish overlays via this script. Detection:
@@ -2771,6 +2812,21 @@
             'page.title': 'George Builds | Independent Software Studio',
             'brand.tag': 'station online',
             'studio.label': 'studio',
+            'trial.invitation': "Rotate an aspirin molecule in your browser. Then copy the component into your own app.",
+            'trial.open': "Open the molecule viewer",
+            'trial.load': "Load the 3D model",
+            'trial.loading': "Loading the aspirin model…",
+            'trial.failure': "The 3D model couldn’t load here. You can still open the molecule viewer.",
+            'trial.description': "Aspirin (C₉H₈O₄). The model shows how its carbon, hydrogen and oxygen atoms are connected.",
+            'trial.style': "Display style",
+            'trial.ball': "Ball and stick",
+            'trial.stick': "Sticks",
+            'trial.sphere': "Spheres",
+            'trial.credit': "Aspirin · 3D structure from",
+            'trial.ready': "Drag to rotate aspirin.",
+            'trial.trace': "Explore Anneal’s captured compiler trace",
+            'persona.costs': "API keys and provider costs",
+            'persona.backup': "Back up your saves",
             'studio.lede': 'Local-first apps, developer tools, and open-source frameworks.',
             'studio.founder':
               'George Builds is an independent software studio led by <strong>George Fernandez</strong>, ' +
@@ -2828,10 +2884,10 @@
             'tool.knopher.desc':
               'search, read, traverse, and validate Open Knowledge Format (OKF v0.3) Markdown knowledge bundles straight from disk — no daemon, config file, or prebuilt index. ships <code>knopher</code> and <code>knp</code> (v0.2.0) with repeatable <code>--root</code> multi-root search via Homebrew or <code>go install</code>.',
             'tool.wrangle.tag':
-              'legacy multi-harness skill for routing claude code, codex, and antigravity through existing subscriptions.',
-            'tool.wrangle.tagline': 'legacy multi-harness routing skill for coding agents.',
+              'archived multi-harness skill for routing claude code, codex, and antigravity through existing subscriptions.',
+            'tool.wrangle.tagline': 'archived multi-harness routing skill for coding agents.',
             'tool.wrangle.desc':
-              'legacy Python stdlib skill and Claude Code plugin for delegating second opinions and comparisons across Claude Code, Codex, and Antigravity (<code>agy</code>) using existing subscriptions without paid API fallbacks.',
+              'archived Python stdlib skill and Claude Code plugin for delegating second opinions and comparisons across Claude Code, Codex, and Antigravity (<code>agy</code>) using existing subscriptions without paid API fallbacks.',
             'tool.modal.launch': 'launch ↗',
             'tool.modal.preview': 'preview ↗',
             'tool.modal.repo': 'repo ↗',
@@ -2844,12 +2900,12 @@
             'pkg.livewire.tag':
               'a laravel livewire component for 3d molecular visualization — drop in a smiles or inchi string, get an interactive 3dmol.js viewer.',
             'panel.persona.label': 'also building',
-            'panel.persona.meta': 'private beta · own brand',
+            'panel.persona.meta': 'desktop prerelease',
             'persona.tagline': 'Characters who remember.',
             'persona.blurb':
-              'a local-first ai roleplaying app — build a city, populate it with a cast that has personalities, relationships, and persistent memory across every chat, group room, and scene.',
-            'persona.cta': 'step inside',
-            'persona.meta': 'side project · own world · playpersona.app',
+              'Tell a character about your first dinner together. In a later group chat, they can recall that night. Conversations stay on your computer. Your API providers handle generation and may charge for usage.',
+            'persona.cta': 'Choose your installer',
+            'persona.meta': 'macOS · Windows · Linux',
             'panel.carlos.label': 'on deck',
             'panel.carlos.meta': 'alpha · own brand',
             'carlos.tagline': 'the most committed coding agent.',
@@ -2889,6 +2945,21 @@
             'page.title': 'George Builds | Estudio independiente de software',
             'brand.tag': 'estación en línea',
             'studio.label': 'estudio',
+            'trial.invitation': "Gira una molécula de aspirina en el navegador. Después, copia el componente en tu propia aplicación.",
+            'trial.open': "Abrir el visor molecular",
+            'trial.load': "Cargar el modelo 3D",
+            'trial.loading': "Cargando el modelo de aspirina…",
+            'trial.failure': "No se pudo cargar el modelo 3D aquí. Puedes abrir el visor molecular.",
+            'trial.description': "Aspirina (C₉H₈O₄). El modelo muestra cómo se unen los átomos de carbono, hidrógeno y oxígeno.",
+            'trial.style': "Estilo de visualización",
+            'trial.ball': "Bolas y varillas",
+            'trial.stick': "Varillas",
+            'trial.sphere': "Esferas",
+            'trial.credit': "Aspirina · Estructura 3D de",
+            'trial.ready': "Arrastra para girar la aspirina.",
+            'trial.trace': "Explorar la traza capturada del compilador Anneal",
+            'persona.costs': "Claves de API y costes de los proveedores",
+            'persona.backup': "Cómo respaldar tus partidas",
             'studio.lede': 'Aplicaciones que priorizan el trabajo local, herramientas para desarrolladores y frameworks de código abierto.',
             'studio.founder':
               'George Builds es un estudio independiente de software dirigido por <strong>George Fernandez</strong>, ' +
@@ -2946,10 +3017,10 @@
             'tool.knopher.desc':
               'busca, lee, recorre y valida paquetes de conocimiento Markdown en formato Open Knowledge Format (OKF v0.3) directo del disco — sin demonio, archivo de configuración ni índice previo. instala <code>knopher</code> y <code>knp</code> (v0.2.0) con búsqueda multi-raíz <code>--root</code> vía Homebrew o <code>go install</code>.',
             'tool.wrangle.tag':
-              'skill heredado para enrutar claude code, codex y antigravity usando suscripciones existentes.',
-            'tool.wrangle.tagline': 'skill heredado de enrutamiento multi-harness para agentes.',
+              'skill archivado para enrutar claude code, codex y antigravity usando suscripciones existentes.',
+            'tool.wrangle.tagline': 'skill archivado de enrutamiento multi-harness para agentes.',
             'tool.wrangle.desc':
-              'skill heredado en Python (solo stdlib) y plugin de Claude Code para pedir segundas opiniones y comparaciones entre Claude Code, Codex y Antigravity (<code>agy</code>) mediante suscripciones existentes sin recurrir a APIs de pago.',
+              'skill archivado en Python (solo stdlib) y plugin de Claude Code para pedir segundas opiniones y comparaciones entre Claude Code, Codex y Antigravity (<code>agy</code>) mediante suscripciones existentes sin recurrir a APIs de pago.',
             'tool.modal.launch': 'iniciar ↗',
             'tool.modal.preview': 'vista previa ↗',
             'tool.modal.repo': 'repo ↗',
@@ -2962,12 +3033,12 @@
             'pkg.livewire.tag':
               'un componente livewire de laravel para visualización molecular 3d — pasa una cadena smiles o inchi y obtén un visor interactivo con 3dmol.js.',
             'panel.persona.label': 'también construyendo',
-            'panel.persona.meta': 'beta privada · marca propia',
+            'panel.persona.meta': 'versión preliminar de escritorio',
             'persona.tagline': 'Personajes que recuerdan.',
             'persona.blurb':
-              'una app de rol con ia local-first — construye una ciudad, puéblala con un elenco con personalidades, relaciones y memoria persistente en cada chat, sala grupal y escena.',
-            'persona.cta': 'pasa adentro',
-            'persona.meta': 'proyecto paralelo · mundo propio · playpersona.app',
+              'Cuéntale a un personaje cómo fue su primera cena juntos. En otro chat de grupo, podrá recordar aquella noche. Las conversaciones se guardan en tu ordenador. Tus proveedores de API generan las respuestas y pueden cobrar por el uso.',
+            'persona.cta': 'Elegir un instalador',
+            'persona.meta': 'macOS · Windows · Linux',
             'panel.carlos.label': 'al bate',
             'panel.carlos.meta': 'alpha · marca propia',
             'carlos.tagline': 'el agente de código más comprometido.',
@@ -3006,6 +3077,8 @@
         };
 
         const detect = () => {
+          const requested = new URLSearchParams(location.search).get('lang');
+          if (requested === 'en' || requested === 'es') return requested;
           try {
             const saved = localStorage.getItem(STORE);
             if (saved === 'en' || saved === 'es') return saved;
@@ -3041,6 +3114,11 @@
           if (next !== 'en' && next !== 'es') return;
           if (next === locale) return;
           locale = next;
+          const url = new URL(location.href);
+          if (url.searchParams.has('lang')) {
+            url.searchParams.set('lang', next);
+            window.history.replaceState(window.history.state, '', url);
+          }
           try { localStorage.setItem(STORE, locale); } catch (_) {}
           apply();
         };
@@ -3937,14 +4015,15 @@
           run: () => {
             print(
               `drwxr-xr-x  degu     ${link('https://georgebuilds.github.io/degu/', 'georgebuilds.github.io/degu')}${terminalArchive('degu')}\n` +
-                `drwxr-xr-x  kalos    ${link('https://georgebuilds.github.io/kalos/', 'georgebuilds.github.io/kalos')}${terminalArchive('kalos')}`,
+                `drwxr-xr-x  kalos    ${link('https://georgebuilds.github.io/kalos/', 'georgebuilds.github.io/kalos')}${terminalArchive('kalos')}\n` +
+                `dr-xr-xr-x  wrangle  ${link(TOOLS_DATA.wrangle.repo.href, TOOLS_DATA.wrangle.repo.label)}${terminalArchive('wrangle')}`,
               'out', { gap: true }
             );
           },
         },
         tools: { desc: 'alias of ls', run: () => COMMANDS.ls.run(), hidden: true },
         cat: {
-          desc: 'cat &lt;degu|kalos&gt;',
+          desc: 'cat &lt;degu|kalos|wrangle&gt;',
           run: (args) => {
             const t = (args[0] || '').toLowerCase();
             if (t === 'degu') {
@@ -3965,20 +4044,23 @@
                   `→ ${link('https://georgebuilds.github.io/kalos/', 'launch')}`,
                 'out', { gap: true }
               );
+            } else if (t === 'wrangle') {
+              print(`# wrangle${terminalArchive('wrangle')}\n${i18n.t(TOOLS_DATA.wrangle.taglineKey)}\n→ ${link(TOOLS_DATA.wrangle.repo.href)}`, 'out', { gap: true });
             } else if (!t) {
-              print('usage: cat &lt;degu|kalos&gt;', 'err');
+              print('usage: cat &lt;degu|kalos|wrangle&gt;', 'err');
             } else {
               print(`cat: ${esc(t)}: no such file in tools`, 'err');
             }
           },
         },
         open: {
-          desc: 'open &lt;degu|kalos|github|bluesky|linkedin|persona|ludus&gt;',
+          desc: 'open &lt;degu|kalos|wrangle|github|bluesky|linkedin|persona|ludus&gt;',
           run: (args) => {
             const t = (args[0] || '').toLowerCase();
             const map = {
               degu: 'https://georgebuilds.github.io/degu/',
               kalos: 'https://georgebuilds.github.io/kalos/',
+              wrangle: TOOLS_DATA.wrangle.repo.href,
               github: 'https://github.com/georgebuilds',
               bluesky: 'https://bsky.app/profile/georgebuilds.com',
               linkedin: 'https://www.linkedin.com/in/georgebuilds',

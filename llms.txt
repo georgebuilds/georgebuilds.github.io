@@ -33,6 +33,7 @@ The studio portfolio is at [`https://georgebuilds.github.io/`](https://georgebui
 - **Stack:** Go 1.22+, WebGPU (native + WASM), WGSL.
 - **License:** AGPL-3.0
 - **Repo:** https://github.com/georgebuilds/anneal
+- **Captured compiler trace:** https://georgebuilds.github.io/anneal/visualizer-demo/
 - **Live:** https://georgebuilds.github.io/anneal/
 
 ### packrat — TUI archival tool
@@ -93,6 +94,7 @@ The studio portfolio is at [`https://georgebuilds.github.io/`](https://georgebui
 - **Distribution:** Packagist (`georgebuilds/livewire-molecule`).
 - **License:** MIT
 - **Repo:** https://github.com/georgebuilds/livewire-molecule
+- **Aspirin viewer:** https://georgebuilds.github.io/livewire-molecule/#dmol-container
 - **Live:** https://georgebuilds.github.io/livewire-molecule/
 
 ### wrangle — multi-harness routing skill
@@ -101,6 +103,14 @@ The studio portfolio is at [`https://georgebuilds.github.io/`](https://georgebui
 - **Stack:** Python 3.9+ (standard library only), Claude Code plugin / standalone agent skill.
 - **License:** MIT
 - **Repo:** https://github.com/georgebuilds/wrangle
+
+## Persona
+
+Persona is a downloadable desktop prerelease for macOS, Windows, and Linux. A character can remember a shared dinner in a later group conversation. Conversations are stored locally. Generation uses your API providers, who may charge for usage.
+
+- [Choose a build for your platform](https://playpersona.app/#download)
+- [API keys and provider costs](https://playpersona.app/docs/getting-started/api-keys)
+- [Back up your saves](https://playpersona.app/docs/getting-started/download-and-install#where-the-app-data-lives)
 
 ## About the founder
 
