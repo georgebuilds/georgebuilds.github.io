@@ -38,6 +38,10 @@ h1 {font:730 clamp(55px,6.1vw,86px)/.97 var(--display);letter-spacing:-.05em;tex
 .hero-actions {margin-top:29px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .primary {display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:9px 17px;background:var(--green);color:var(--on-green);font-weight:600;text-decoration:none;border-radius:7px}
 .primary:hover {background:var(--green-hover)}
+.primary:has(.viewer-action) > [data-es] {display:none}
+.primary:has(.viewer-action[data-state="ready"]) {color:var(--green);background:var(--studio-card);box-shadow:inset 0 0 0 1px currentColor}
+.primary:has(.viewer-action[data-state="ready"]):hover {background:var(--frame)}
+.viewer-action {display:inline-flex;align-items:center;gap:.5em}
 .text-link {font-size:14px;font-weight:650;text-decoration:none;display:inline-flex;align-items:center;gap:7px;min-height:38px}
 .specimen {border:1px solid var(--frame-line);background:var(--frame);border-radius:15px;padding:13px;box-shadow:0 13px 38px var(--shadow)}
 .specimen-stage {position:relative;aspect-ratio:2.22;border-radius:9px;background:var(--stage) url("/assets/molecule/aspirin-poster.webp") center / cover no-repeat}
