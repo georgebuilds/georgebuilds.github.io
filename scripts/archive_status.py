@@ -37,25 +37,21 @@ def github_archived(repo):
             time.sleep(2 ** attempt)
 
 
-def render(site, lookup=github_archived):
-    homepage = site / "index.html"
-    summary = site / "llms.txt"
-    html = homepage.read_text(encoding="utf-8")
-    notes = summary.read_text(encoding="utf-8")
+def group_rows(html, slugs):
     groups = list(GROUP.finditer(html))
     names = [group[2] for group in groups]
-    repos = REPO.findall(notes)
     rows = [row for group in groups for row in ROW.finditer(group[3])]
-    slugs = [slug for slug, _ in repos]
     if (sorted(names) != ["apps", "archive", "frameworks", "tools"]
             or not slugs or len(slugs) != len(set(slugs))
             or sorted(row[1] for row in rows) != sorted(slugs)
             or any(row[2] not in {"apps", "frameworks", "tools"} for row in rows)):
         raise ValueError("Directory groups and project rows must match the public repository index")
 
-    # Complete the snapshot before changing either file. Only project list items
-    # can move, and each retains its visitor copy, translations and destination.
-    archived = {slug for slug, repo in repos if lookup(repo)}
+    return groups
+
+
+def render_directory(html, groups, archived):
+    names = [group[2] for group in groups]
     moved = {name: [] for name in names}
     contents = {}
     for group in groups:
@@ -71,12 +67,28 @@ def render(site, lookup=github_archived):
         additions = "".join("\n        " + row for row in moved[group[2]])
         return group[1] + contents[group[2]] + additions + group[4]
 
+    return GROUP.sub(render_group, html)
+
+
+def render(site, lookup=github_archived):
+    summary = site / "llms.txt"
+    notes = summary.read_text(encoding="utf-8")
+    repos = REPO.findall(notes)
+    slugs = [slug for slug, _ in repos]
+    pages = [site / "index.html"]
+    if (site / "es/index.html").exists():
+        pages.append(site / "es/index.html")
+    documents = [(path, path.read_text(encoding="utf-8")) for path in pages]
+    checked = [(path, html, group_rows(html, slugs)) for path, html in documents]
+    archived = {slug for slug, repo in repos if lookup(repo)}
+
     def mark_repo(repo):
         return f"- [{repo[1]}](https://github.com/{repo[2]})" + (
             " (archived)" if repo[1] in archived else ""
         )
 
-    homepage.write_text(GROUP.sub(render_group, html), encoding="utf-8")
+    for path, html, groups in checked:
+        path.write_text(render_directory(html, groups, archived), encoding="utf-8")
     summary.write_text(REPO.sub(mark_repo, notes), encoding="utf-8")
 
 

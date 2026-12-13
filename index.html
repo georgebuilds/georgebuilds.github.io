@@ -83,9 +83,8 @@
     </script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="/assets/studio.css">
-    <script defer src="/assets/studio.js"></script>
+    <script type="module" src="/build/assets/index-DUQHiyMN.js"></script>
     <script defer src="https://analytics.georgebuilds.com/b.js" data-site="9kwyx1"></script>
-    <script type="module" src="/assets/molecule/trial.js"></script>
   </head>
 <body>
 <a class="skip" href="#content" data-es="Saltar al contenido">Skip to content</a>
@@ -98,6 +97,7 @@
       <a class="nav-github" href="https://github.com/georgebuilds" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
     <div class="top-tools">
+      <noscript><a class="language" href="/es/" lang="es">Español</a></noscript>
       <button class="language" type="button" id="language" hidden aria-label="Ver en español" lang="es">ES</button>
     </div>
   </div>
@@ -117,20 +117,13 @@
     <figure class="specimen" id="molecule">
       <div class="specimen-stage">
         <a class="specimen-activate" data-try-aspirin href="https://georgebuilds.github.io/livewire-molecule/#dmol-container"><span data-es="Girar en 3D">Rotate in 3D</span></a>
-        <div class="specimen-model" id="aspirin-model" role="region" aria-label="Interactive aspirin molecule" aria-describedby="aspirin-status" tabindex="0" hidden></div>
+        <div id="aspirin-stage"></div>
       </div>
       <figcaption>
-        <div><a class="specimen-name" href="https://georgebuilds.github.io/livewire-molecule/#dmol-container" data-es="Abrir el visor de Livewire Molecule">Open Livewire Molecule viewer</a><small data-es="Aspirina · PubChem CID 2244">Aspirin · PubChem CID 2244</small></div>
+        <div><a class="specimen-name" href="https://georgebuilds.github.io/livewire-molecule/#dmol-container" data-es="Abrir el visor de Livewire Molecule">Open Livewire Molecule viewer</a><small><a href="https://pubchem.ncbi.nlm.nih.gov/compound/2244#section=3D-Conformer" data-es="Aspirina · PubChem CID 2244">Aspirin · PubChem CID 2244</a></small></div>
         <code>&lt;livewire:molecule pubchem-cid="2244" /&gt;</code>
       </figcaption>
-      <div class="specimen-tools">
-        <label id="aspirin-style-control" hidden><span data-es="Estilo">Style</span> <select id="aspirin-style">
-          <option value="ball-and-stick" data-es="Bolas y varillas">Ball and stick</option>
-          <option value="stick" data-es="Varillas">Stick</option>
-          <option value="sphere" data-es="Esferas">Sphere</option>
-        </select></label>
-        <p id="aspirin-status" role="status"></p>
-      </div>
+      <div id="aspirin-tools"></div>
     </figure>
   </section>
   <section class="work wrap" id="projects" aria-labelledby="projects-heading">
