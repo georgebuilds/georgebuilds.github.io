@@ -7,7 +7,7 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 test('studio routes point to the published projects and writing', () => {
   for (const page of ['index.html', 'es/index.html']) {
     const home = read(page);
-    assert.deepEqual([...home.matchAll(/<h3>(Anneal|Carlos|Knopher)<\/h3>/g)].map(m => m[1]),
+    assert.deepEqual([...home.matchAll(/<h3(?:\s[^>]*)?>(Anneal|Carlos|Knopher)<\/h3>/g)].map(m => m[1]),
       ['Anneal', 'Carlos', 'Knopher']);
     assert.match(home, /href="https:\/\/georgebuilds.github.io\/camavel\/tutorial\/"/);
     assert.match(home, /href="\/about\/george\/"/);
