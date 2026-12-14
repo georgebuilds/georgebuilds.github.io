@@ -3,6 +3,7 @@
   --studio-accent:#a24d29; --green:#263e33; --on-green:#fffaf0; --navy:#0a0f24;
   --green-hover:#345545; --frame-line:#d9d2c5; --frame:#ede5d7; --shadow:#3b2f1c0e;
   --stage:#101527; --code:#5d452f; --bone:#efe7d7; --night-muted:#c7c7c5; --amber:#d4a24c;
+  --status-ink:#6e451d; --status-fill:#f4ebd8;
   --star-near:#efe7d766; --star-far:#a4b2d449;
   --display:"Bricolage Grotesque",Georgia,serif; --body:Geist,Arial,sans-serif; --mono:"IBM Plex Mono",monospace;
   color-scheme:light;
@@ -72,11 +73,26 @@ h2 {font:730 clamp(32px,4vw,49px)/1.05 var(--display);letter-spacing:-.045em}
 .framework-story h3 {font:700 clamp(22px,2.5vw,32px)/1.12 var(--display);letter-spacing:-.035em}
 .framework-story p {max-width:67ch;margin-top:5px;color:var(--soft);font-size:15px}
 .framework-story .text-link {margin-left:auto;flex:none}
+.lantern-umbrella {margin-top:22px;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:#f3ede0}
+.lantern-umbrella-head {display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-bottom:12px}
+.lantern-umbrella-head h3 {display:inline-flex;align-items:flex-start;gap:9px;font:730 19px/1.2 var(--display);letter-spacing:-.025em}
+.lantern-dot {width:8px;height:8px;margin-top:.42em;border-radius:50%;background:var(--amber);box-shadow:0 0 0 2px #d4a24c38;flex:none}
+.lantern-note {font:500 12px/1.4 var(--mono);color:var(--soft)}
+.lantern-pkg-grid {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.lantern-pkg-grid li {display:flex;min-width:0}
+.lantern-pkg {width:100%;background:var(--studio-card);border:1px solid var(--line);border-radius:8px;padding:13px 15px;text-decoration:none;display:flex;flex-direction:column;gap:4px}
+a.lantern-pkg:hover {border-color:var(--studio-accent)}
+a.lantern-pkg:hover .lantern-pkg-title {color:var(--studio-accent)}
+.lantern-pkg-title {display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;line-height:1.25}
+.lantern-summary {font-size:13.5px;line-height:1.45;color:var(--soft)}
+.lantern-meta {margin-top:auto;padding-top:6px;font:500 11.5px/1.3 var(--mono);color:var(--soft);overflow-wrap:anywhere}
+.status-badge {display:inline-flex;align-items:center;padding:2px 7px;border-radius:5px;background:var(--status-fill);color:var(--status-ink);font:600 11px/1.35 var(--mono);white-space:nowrap}
 .directory {gap:30px;margin-top:26px}
 .directory h3 {font:700 17px/1.25 var(--display);margin-bottom:7px}
 .directory ul {padding:0;margin:0;list-style:none}
 .directory li {border-bottom:1px solid var(--line)}
-.directory a,.archive-links a {display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;font-size:14px;text-decoration:none;font-weight:550}
+.directory a,.directory .directory-row,.archive-links a {display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;font-size:14px;text-decoration:none;font-weight:550}
+.directory-name {display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
 #persona {scroll-margin-top:1rem}
 .persona-memory {max-width:44ch;color:var(--soft);font-size:14px}
 #persona summary {width:fit-content;min-height:32px;padding-block:6px;font-size:14px;font-weight:600;cursor:pointer}
@@ -151,6 +167,8 @@ html[lang="en"] .persona-guides[lang="es"],html[lang="es"] .persona-guides[lang=
   .framework-story {display:grid;grid-template-columns:34px minmax(0,1fr);gap:5px 13px;align-items:start;padding-block:17px}
   .framework-story img {width:34px;height:39px}
   .framework-story .text-link {grid-column:2;margin-left:0;justify-self:start}
+  .lantern-umbrella {padding:14px;margin-top:18px}
+  .lantern-pkg-grid {grid-template-columns:1fr;gap:10px}
   .cards,.directory {grid-template-columns:1fr;gap:9px}
   .directory {gap:20px}
   .card {min-height:0;padding:14px 15px}
