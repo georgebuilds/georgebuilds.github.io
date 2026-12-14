@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from archive_status import GROUP, ROW, github_archived, render
+from archive_status import GROUP, LANTERN, LANTERN_ROW, ROW, github_archived, render
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,8 +16,9 @@ class ArchiveStatusTests(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.site = Path(temporary.name)
+        (self.site / "es").mkdir()
         self.sources = {}
-        for name in ("index.html", "llms.txt"):
+        for name in ("index.html", "es/index.html", "llms.txt"):
             self.sources[name] = (ROOT / name).read_text(encoding="utf-8")
             (self.site / name).write_text(self.sources[name], encoding="utf-8")
 
@@ -32,19 +33,36 @@ class ArchiveStatusTests(unittest.TestCase):
         archived = {"wrangle", "knopher", "camavel"}
         lookup = lambda repo: repo.split("/")[1] in archived
         render(self.site, lookup)
-        html, notes = self.outputs()
-        groups = {group[2]: {row[1] for row in ROW.finditer(group[3])}
-                  for group in GROUP.finditer(html)}
-        self.assertEqual(groups["archive"], archived)
-        self.assertIn("kalos", groups["tools"])
+        html, es_html, notes = self.outputs()
+        for source_name, page in (("index.html", html), ("es/index.html", es_html)):
+            groups = {group[2]: {row[1] for row in ROW.finditer(group[3])}
+                      for group in GROUP.finditer(page)}
+            self.assertEqual(groups["archive"], archived)
+            self.assertIn("kalos", groups["tools"])
+            lantern = [row[1] for section in LANTERN.finditer(page)
+                       for row in LANTERN_ROW.finditer(section[2])]
+            self.assertEqual(lantern, ["lantern-wei"])
+            strip_rows = lambda doc: GROUP.sub(lambda g: g[1] + g[4], doc)
+            self.assertEqual(strip_rows(page), strip_rows(self.sources[source_name]))
+            self.assertEqual(sorted(m[0] for m in ROW.finditer(page)),
+                             sorted(m[0] for m in ROW.finditer(self.sources[source_name])))
         self.assertIn("[camavel](https://github.com/georgebuilds/camavel) (archived)", notes)
         self.assertNotIn("[kalos](https://github.com/georgebuilds/kalos) (archived)", notes)
-        strip_rows = lambda page: GROUP.sub(lambda g: g[1] + g[4], page)
-        self.assertEqual(strip_rows(html), strip_rows(self.sources["index.html"]))
-        self.assertEqual(sorted(m[0] for m in ROW.finditer(html)),
-                         sorted(m[0] for m in ROW.finditer(self.sources["index.html"])))
         render(self.site, lookup)
-        self.assertEqual(self.outputs(), (html, notes))
+        self.assertEqual(self.outputs(), (html, es_html, notes))
+
+    def test_lantern_umbrella_mismatch_rejected_before_lookup(self):
+        html = self.sources["index.html"].replace('data-project="lantern-wei"', 'data-project="repo-watch"')
+        (self.site / "index.html").write_text(html, encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "project rows"):
+            render(self.site, lambda repo: self.fail(f"Unexpected lookup of {repo}"))
+
+    def test_lantern_archive_updates_llms_without_altering_umbrella_markup(self):
+        render(self.site, lambda repo: repo == "georgebuilds/lantern-wei")
+        html, es_html, notes = self.outputs()
+        self.assertIn("[lantern-wei](https://github.com/georgebuilds/lantern-wei) (archived)", notes)
+        self.assertIn('data-project="lantern-wei"', html)
+        self.assertIn('data-project="lantern-wei"', es_html)
 
     def test_failed_lookup_leaves_checkout_untouched(self):
         def lookup(repo):

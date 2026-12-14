@@ -16,6 +16,7 @@ Use the linked release or package registry for current downloads and the project
 - [Kino releases](https://github.com/georgebuilds/kino/releases/latest): Download a local-first personal finance app that imports bank statements and shows cash flow. See the [Kino guide](https://georgebuilds.github.io/kino/llms.txt) for file formats and workflow.
 - [Degu releases](https://github.com/georgebuilds/degu/releases/latest): Download a local-first media browser for searching, tagging, previewing, and organizing files. See the [Degu guide](https://georgebuilds.github.io/degu/llms.txt) for supported workflows.
 - [Persona](https://playpersona.app/): Visit the project site for the desktop prerelease. Conversations with AI characters are stored locally. Generation uses your API providers, which may charge for usage.
+- Mirror (in development): Offline-first Android TV launcher built in Kotlin and Android platform Views. Currently in development; no public repository or download URL is published yet.
 
 ## Install developer tools
 
@@ -24,10 +25,15 @@ Use the linked release or package registry for current downloads and the project
 - [Packrat releases](https://github.com/georgebuilds/packrat/releases/latest): Install a terminal tool for maintaining local mirrors of online resources such as Git repositories and feeds.
 - [George Builds Homebrew tap](https://github.com/georgebuilds/homebrew-tap): Install Carlos, Knopher, or Packrat and find a first command to try.
 
+## Lantern (OCaml Ethereum)
+
+- [Lantern Wei](https://georgebuilds.github.io/lantern-wei/): Pure core, typed ABI, Eio provider, and optional Camavel overlay for Ethereum in OCaml 5. Source at [georgebuilds/lantern-wei](https://github.com/georgebuilds/lantern-wei).
+- Lantern Restrike (in development): Offline deterministic EVM call replay against explicit snapshots for OCaml. Currently in development; no public repository or site URL is published yet.
+
 ## Build with a framework
 
 - [Camavel quickstart](https://georgebuilds.github.io/camavel/guide/getting-started.html): Scaffold a SQLite or PostgreSQL app with this Laravel-inspired OCaml framework. See the [Camavel release notes](https://github.com/georgebuilds/camavel/releases) for tagged source.
-- [Haskavel quickstart](https://georgebuilds.github.io/haskavel/guide/getting-started.html): Scaffold an app with this Laravel-inspired Haskell framework. Start from the [tagged GitHub prerelease](https://github.com/georgebuilds/haskavel/releases/tag/v0.3.0.0).
+- [Haskavel quickstart](https://georgebuilds.github.io/haskavel/guide/getting-started.html): Scaffold an app with this Laravel-inspired Haskell framework. Start from the [tagged GitHub prerelease](https://github.com/georgebuilds/haskavel/releases/tag/v0.3.0.1).
 
 ## Studio
 
@@ -41,7 +47,6 @@ Use the linked release or package registry for current downloads and the project
 
 - [Camavel publishing walkthrough](https://georgebuilds.github.io/camavel/tutorial/)
 - [Anneal en español](https://georgebuilds.github.io/anneal/?lang=es)
-- [Lantern Wei](https://georgebuilds.github.io/lantern-wei/)
 - [Persona downloads](https://playpersona.app/#download), [API keys and provider costs](https://playpersona.app/docs/getting-started/api-keys), and [save backups](https://playpersona.app/docs/getting-started/download-and-install#where-the-app-data-lives).
 
 ## Project repositories
