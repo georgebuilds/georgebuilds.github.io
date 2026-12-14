@@ -60,13 +60,18 @@ h1 {font:730 clamp(55px,6.1vw,86px)/.97 var(--display);letter-spacing:-.05em;tex
 .heading {display:flex;gap:12px 22px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
 h2 {font:730 clamp(32px,4vw,49px)/1.05 var(--display);letter-spacing:-.045em}
 .cards,.directory {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.card {min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--studio-card);padding:20px;display:flex;flex-direction:column;min-height:187px}
+.card {position:relative;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--studio-card);padding:20px;display:flex;flex-direction:column;min-height:187px}
 .card-top {display:flex;align-items:center;gap:11px;margin-bottom:13px}
 .card-top img {width:42px;height:42px;object-fit:contain;border-radius:8px}
 .card h3 {font:750 23px/1.05 var(--display);letter-spacing:-.035em}
 .card p {color:var(--soft);font-size:14px;line-height:1.5;margin-bottom:9px}
 .card .category {font:400 11px/1.4 var(--mono);margin:3px 0 0}
 .card .text-link {margin-top:auto;align-self:flex-start}
+.card .text-link::after {content:"";position:absolute;inset:0;border-radius:10px}
+.card:has(.text-link):hover,.card:has(.text-link:focus-visible) {border-color:var(--studio-accent)}
+.card:has(.text-link:focus-visible) {outline:2px solid var(--studio-accent);outline-offset:4px}
+.card:has(.text-link):hover .text-link,.card:has(.text-link:focus-visible) .text-link {color:var(--studio-accent)}
+.card:has(.text-link:focus-visible) .text-link {outline:none}
 .collection {border-top:1px solid var(--line);padding-block:38px 57px}
 .framework-story {display:flex;align-items:center;gap:20px 28px;margin-top:23px;padding-block:22px;border-block:1px solid var(--line)}
 .framework-story img {width:48px;height:52px;object-fit:contain;flex:none}
