@@ -16,7 +16,7 @@ Use the linked release or package registry for current downloads and the project
 - [Kino releases](https://github.com/georgebuilds/kino/releases/latest): Download a local-first personal finance app that imports bank statements and shows cash flow. See the [Kino guide](https://georgebuilds.github.io/kino/llms.txt) for file formats and workflow.
 - [Degu releases](https://github.com/georgebuilds/degu/releases/latest): Download a local-first media browser for searching, tagging, previewing, and organizing files. See the [Degu guide](https://georgebuilds.github.io/degu/llms.txt) for supported workflows.
 - [Persona](https://playpersona.app/): Visit the project site for the desktop prerelease. Conversations with AI characters are stored locally. Generation uses your API providers, which may charge for usage.
-- Mirror (in development): Offline-first Android TV launcher built in Kotlin and Android platform Views. Currently in development; no public repository or download URL is published yet.
+- [Mirror (beta)](https://georgebuilds.github.io/mirror-tv-launcher/): Offline-first Android TV launcher built in Kotlin and Android platform Views. MIT-licensed source at [georgebuilds/mirror-tv-launcher](https://github.com/georgebuilds/mirror-tv-launcher); signed APK downloads are pending.
 
 ## Install developer tools
 
@@ -54,6 +54,7 @@ Use the linked release or package registry for current downloads and the project
 - [kino](https://github.com/georgebuilds/kino)
 - [degu](https://github.com/georgebuilds/degu)
 - [llm-arena](https://github.com/georgebuilds/llm-arena)
+- [mirror-tv-launcher](https://github.com/georgebuilds/mirror-tv-launcher)
 - [anneal](https://github.com/georgebuilds/anneal)
 - [carlos](https://github.com/georgebuilds/carlos)
 - [knopher](https://github.com/georgebuilds/knopher)
