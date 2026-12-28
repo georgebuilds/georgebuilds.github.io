@@ -28,8 +28,8 @@ class StudioBrowserTests(unittest.TestCase):
                 origin = f"http://127.0.0.1:{server.server_port}"
                 with tempfile.TemporaryDirectory() as profile:
                     for url, expected in [
-                        ("/?lang=es", ">Software para gente curiosa<"),
-                        ("/es/?lang=en", ">Software for curious people<"),
+                        ("/?lang=es", ">Explorar la traza de Anneal<"),
+                        ("/es/?lang=en", ">Explore the Anneal trace<"),
                         ("/?lang=es#article/persona-what-i-learned", "<h1>What I Learned Making Persona</h1>"),
                     ]:
                         with self.subTest(url=url):
@@ -47,8 +47,8 @@ class StudioBrowserTests(unittest.TestCase):
 
     def test_server_shutdown_precedes_socket_close(self):
         stub_html = (
-            ">Software para gente curiosa<"
-            ">Software for curious people<"
+            ">Explorar la traza de Anneal<"
+            ">Explore the Anneal trace<"
             "<h1>What I Learned Making Persona</h1>"
         )
         for label, check_output_kwargs, expect_success in [

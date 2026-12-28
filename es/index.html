@@ -94,6 +94,7 @@
     <nav class="nav" aria-label="Navegación principal">
       <a href="#projects" data-en="Projects" data-es="Proyectos">Proyectos</a>
       <a href="#directory" data-en="Directory" data-es="Directorio">Directorio</a>
+      <a href="/about/george/" data-en="About George" data-es="Sobre George">Sobre George</a>
       <a class="nav-github" href="https://github.com/georgebuilds" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
     <div class="top-tools">
@@ -107,24 +108,17 @@
 <section class="hero wrap" aria-labelledby="studio-heading">
     <div>
       <p class="origin" data-en="Independent software studio" data-es="Estudio independiente de software">Estudio independiente de software</p>
-      <h1 id="studio-heading"><span data-en="Software for curious people" data-es="Software para gente curiosa">Software para gente curiosa</span><span class="dot">.</span></h1>
-      <p class="lede" data-en="Local-first apps, developer tools, and open-source frameworks." data-es="Aplicaciones que funcionan en local, herramientas para desarrolladores y frameworks de código abierto.">Aplicaciones que funcionan en local, herramientas para desarrolladores y frameworks de código abierto.</p>
+      <h1 id="studio-heading">Anneal<span class="dot">.</span></h1>
+      <p class="lede" data-en="Follow a tensor program through three stages of this Go compiler, right in your browser." data-es="Recorre tres etapas del compilador de tensores en Go con una traza real en tu navegador.">Recorre tres etapas del compilador de tensores en Go con una traza real en tu navegador.</p>
       <div class="hero-actions">
-        <a class="primary" data-try-aspirin href="https://georgebuilds.github.io/livewire-molecule/#dmol-container"><span data-en="Rotate aspirin in 3D" data-es="Girar la aspirina en 3D">Girar la aspirina en 3D</span></a>
-        <a class="text-link" href="#projects"><span data-en="Explore projects" data-es="Explorar proyectos">Explorar proyectos</span><span aria-hidden="true">↓</span></a>
+        <a class="primary" href="https://georgebuilds.github.io/anneal/visualizer-demo/" data-en="Explore the Anneal trace" data-es="Explorar la traza de Anneal">Explorar la traza de Anneal</a>
+        <a class="text-link" href="https://georgebuilds.github.io/carlos/docs/getting-started/quickstart.html"><span data-en="Start with Carlos" data-es="Empezar con Carlos">Empezar con Carlos</span><span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <figure class="specimen" id="molecule">
-      <div class="specimen-stage">
-        <a class="specimen-activate" data-try-aspirin href="https://georgebuilds.github.io/livewire-molecule/#dmol-container"><span data-en="Rotate in 3D" data-es="Girar en 3D">Girar en 3D</span></a>
-        <div id="aspirin-stage"></div>
-      </div>
-      <figcaption>
-        <div><a class="specimen-name" href="https://georgebuilds.github.io/livewire-molecule/#dmol-container" data-en="Open Livewire Molecule viewer" data-es="Abrir el visor de Livewire Molecule">Abrir el visor de Livewire Molecule</a><small><a href="https://pubchem.ncbi.nlm.nih.gov/compound/2244#section=3D-Conformer" data-en="Aspirin · PubChem CID 2244" data-es="Aspirina · PubChem CID 2244">Aspirina · PubChem CID 2244</a></small></div>
-        <code>&lt;livewire:molecule pubchem-cid="2244" /&gt;</code>
-      </figcaption>
-      <div id="aspirin-tools"></div>
-    </figure>
+    <a class="trace-preview" href="https://georgebuilds.github.io/anneal/visualizer-demo/">
+      <img src="/assets/anneal-trace.png" width="960" height="540" alt="">
+      <span><img src="/assets/anneal.svg" width="24" height="24" alt=""><span data-en="Anneal · Compiler trace" data-es="Anneal · Traza del compilador">Anneal · Traza del compilador</span><code>mlp</code></span>
+    </a>
   </section>
   <section class="work wrap" id="projects" aria-labelledby="projects-heading">
     <div class="heading"><h2 id="projects-heading" data-en="Selected projects" data-es="Proyectos destacados">Proyectos destacados</h2><a class="text-link" href="#directory"><span data-en="Browse the directory" data-es="Ver el directorio">Ver el directorio</span><span aria-hidden="true">↓</span></a></div>
@@ -145,6 +139,27 @@
         <a class="text-link" id="card-knopher-link" aria-labelledby="card-knopher-title card-knopher-link" href="https://georgebuilds.github.io/knopher/#three-file-wiki" data-en="Try the three-file wiki" data-es="Probar la wiki de tres archivos">Probar la wiki de tres archivos</a>
       </article>
     </div>
+  </section>
+  <section class="molecule-demo wrap" aria-labelledby="molecule-heading">
+    <div>
+      <h2 id="molecule-heading">Livewire Molecule</h2>
+      <p class="lede" data-en="Rotate an aspirin molecule and switch styles to see its atoms and bonds." data-es="Gira la molécula de aspirina y cambia el estilo para ver sus átomos y enlaces.">Gira la molécula de aspirina y cambia el estilo para ver sus átomos y enlaces.</p>
+      <div class="hero-actions">
+        <a class="primary" data-try-aspirin href="https://georgebuilds.github.io/livewire-molecule/#dmol-container"><span data-en="Rotate aspirin in 3D" data-es="Girar la aspirina en 3D">Girar la aspirina en 3D</span></a>
+        <a class="text-link" href="#projects"><span data-en="Explore projects" data-es="Explorar proyectos">Explorar proyectos</span><span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <figure class="specimen" id="molecule">
+      <div class="specimen-stage">
+        <a class="specimen-activate" data-try-aspirin href="https://georgebuilds.github.io/livewire-molecule/#dmol-container"><span data-en="Rotate in 3D" data-es="Girar en 3D">Girar en 3D</span></a>
+        <div id="aspirin-stage"></div>
+      </div>
+      <figcaption>
+        <div><a class="specimen-name" href="https://georgebuilds.github.io/livewire-molecule/#dmol-container" data-en="Open Livewire Molecule viewer" data-es="Abrir el visor de Livewire Molecule">Abrir el visor de Livewire Molecule</a><small><a href="https://pubchem.ncbi.nlm.nih.gov/compound/2244#section=3D-Conformer" data-en="Aspirin · PubChem CID 2244" data-es="Aspirina · PubChem CID 2244">Aspirina · PubChem CID 2244</a></small></div>
+        <code>&lt;livewire:molecule pubchem-cid="2244" /&gt;</code>
+      </figcaption>
+      <div id="aspirin-tools"></div>
+    </figure>
   </section>
   <section class="collection wrap" id="directory" aria-labelledby="directory-heading">
     <h2 id="directory-heading" data-en="Project directory" data-es="Directorio de proyectos">Directorio de proyectos</h2>
@@ -207,7 +222,7 @@
 </main>
 <footer class="about" id="about">
   <div class="about-inner wrap">
-    <div><h2>George Builds<span class="dot">.</span></h2><p data-en="An independent software studio led by George Fernandez." data-es="Un estudio independiente de software dirigido por George Fernandez.">Un estudio independiente de software dirigido por George Fernandez.</p><a class="founder-link" href="/about/george/" data-en="About George" data-es="Sobre George">Sobre George</a></div>
+    <div><h2>George Builds<span class="dot">.</span></h2><p data-en="Software for curious people." data-es="Software para gente curiosa.">Software para gente curiosa.</p><p data-en="An independent software studio led by George Fernandez." data-es="Un estudio independiente de software dirigido por George Fernandez.">Un estudio independiente de software dirigido por George Fernandez.</p><a class="founder-link" href="/about/george/" data-en="About George" data-es="Sobre George">Sobre George</a></div>
     <div class="foot-links"><a href="https://github.com/georgebuilds" target="_blank" rel="noopener">GitHub</a><a href="https://bsky.app/profile/georgebuilds.com" target="_blank" rel="noopener">Bluesky</a><button type="button" class="contact-email" hidden aria-expanded="false" data-en="Show email" data-es="Mostrar correo electrónico">Mostrar correo electrónico</button></div>
   </div>
 </footer>

@@ -16,7 +16,7 @@ test('studio routes point to the published projects and writing', () => {
     const entry = home.match(/<script type="module" src="\/(build\/assets\/[\w.-]+\.js)"/)[1];
     assert.match(read(entry), /import\(["']\.\/viewer-[\w-]+\.js["']\)/);
   }
-  assert.match(read('es/index.html'), /<html lang="es">[\s\S]*>Software para gente curiosa</);
+  assert.match(read('es/index.html'), /<html lang="es">[\s\S]*>Explorar la traza de Anneal</);
   assert.match(read('about/george/index.html'), /href="\/writing\/persona-what-i-learned\/"/);
   assert.match(read('writing/persona-what-i-learned/index.html'), /Global Narrate/);
 });

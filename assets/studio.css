@@ -31,7 +31,14 @@ h1,h2,h3,p,figure {margin:0}
 .top-tools {gap:8px}
 .skip {position:absolute;top:4px;left:4px;transform:translateY(-160%);background:var(--studio-card);padding:10px;z-index:3}
 .skip:focus {transform:none}
-.hero {display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:clamp(26px,5vw,78px);padding-block:70px 64px}
+.hero,.molecule-demo {display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:clamp(26px,5vw,78px);padding-block:70px 64px}
+.molecule-demo {border-top:1px solid var(--line)}
+.molecule-demo h2 {margin-bottom:14px}
+.trace-preview {display:block;background:var(--frame);border:1px solid var(--frame-line);padding:12px;border-radius:15px;box-shadow:0 13px 38px var(--shadow);text-decoration:none}
+.trace-preview:hover {border-color:var(--studio-accent)}
+.trace-preview > img {width:100%;height:auto;border-radius:8px}
+.trace-preview > span {display:flex;align-items:center;gap:9px;margin-top:12px;font-size:14px;font-weight:650}
+.trace-preview code {margin-left:auto;font:12px var(--mono);color:var(--code)}
 .origin {display:flex;align-items:center;gap:10px;font:500 12px/1.4 var(--mono);letter-spacing:.01em;color:var(--soft);margin-bottom:23px}
 .origin::before {content:"";width:7px;height:7px;background:var(--studio-accent);border-radius:50%;flex:none}
 h1 {font:730 clamp(55px,6.1vw,86px)/.97 var(--display);letter-spacing:-.05em;text-wrap:balance;margin-bottom:23px}
@@ -147,7 +154,7 @@ html[lang="en"] .persona-guides[lang="es"],html[lang="es"] .persona-guides[lang=
 .founder .writing-title {font:650 19px/1.4 var(--display)}
 @media (max-width:850px) {
   .wrap {width:calc(100% - 48px)}
-  .hero {padding-block:63px 52px;gap:30px}
+  .hero,.molecule-demo {padding-block:63px 52px;gap:30px}
   h1 {font-size:clamp(51px,7.6vw,75px)}
   .hero-actions {gap:12px}
   .specimen {padding:9px}
@@ -162,7 +169,7 @@ html[lang="en"] .persona-guides[lang="es"],html[lang="es"] .persona-guides[lang=
   .nav a {padding-block:8px;font-size:13px}
   .nav .nav-github {display:none}
   .language {min-height:38px;padding:0 8px}
-  .hero {display:grid;grid-template-columns:1fr;padding-block:42px 34px;gap:26px}
+  .hero,.molecule-demo {display:grid;grid-template-columns:1fr;padding-block:42px 34px;gap:26px}
   .origin {margin-bottom:17px}
   h1 {font-size:clamp(46px,12.7vw,70px);margin-bottom:17px;max-width:13ch}
   .hero-actions {margin-top:20px;gap:13px}
